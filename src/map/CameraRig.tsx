@@ -5,9 +5,11 @@ import { useMap } from '../state/store'
 import type { SceneData } from './scene'
 
 /*
- * Telecamera ortografica isometrica a orientamento fisso.
- * Consente solo: spostamento, zoom (rotella, pinch, pulsanti), avvicinamento
- * morbido a una postazione e ritorno alla vista generale. Nessuna rotazione libera.
+ * Telecamera ortografica isometrica.
+ * Consente: spostamento, zoom (rotella, pinch, pulsanti), avvicinamento morbido a una
+ * postazione e ritorno alla vista generale. L'inclinazione resta fissa: a ruotare è solo
+ * l'azimut, e solo con due dita sul touch (vedi ROTATE_START). Con il mouse l'orientamento
+ * non cambia mai; "vista generale" e la chiusura di una scheda riportano all'azimut standard.
  */
 
 const DEG = Math.PI / 180
@@ -15,6 +17,8 @@ export const AZIMUTH = 30 * DEG
 export const ELEVATION = 40 * DEG
 const FOCUS_ELEVATION = 46 * DEG
 const DIST = 400
+/** rotazione minima delle due dita prima di far girare la mappa: evita che il pinch la faccia ballare */
+const ROTATE_START = 5 * DEG
 
 interface View {
   x: number
@@ -198,11 +202,11 @@ export function CameraRig({ scene }: { scene: SceneData }) {
     }
   }, [camera, gl])
 
-  // gesti: trascinamento, rotella, pinch
+  // gesti: trascinamento, rotella, pinch, rotazione a due dita
   useEffect(() => {
     const el = gl.domElement
-    const pts = new Map<number, { x: number; y: number }>()
-    let pinch: { d: number; mx: number; my: number } | null = null
+    const pts = new Map<number, { x: number; y: number; touch: boolean }>()
+    let pinch: { d: number; mx: number; my: number; a: number; acc: number; rot: boolean } | null = null
 
     const panPx = (dx: number, dy: number) => {
       const v = view.current
@@ -232,10 +236,17 @@ export function CameraRig({ scene }: { scene: SceneData }) {
       if (mode.current === 'overview') mode.current = 'free'
     }
     const down = (e: PointerEvent) => {
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' })
       if (pts.size === 2) {
         const [a, b] = [...pts.values()]
-        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }
+        pinch = {
+          d: Math.hypot(a.x - b.x, a.y - b.y),
+          mx: (a.x + b.x) / 2,
+          my: (a.y + b.y) / 2,
+          a: Math.atan2(b.y - a.y, b.x - a.x),
+          acc: 0,
+          rot: false,
+        }
       }
     }
     const move = (e: PointerEvent) => {
@@ -255,10 +266,18 @@ export function CameraRig({ scene }: { scene: SceneData }) {
         const [a, b] = [...pts.values()]
         const d = Math.hypot(a.x - b.x, a.y - b.y)
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2
+        const ang = Math.atan2(b.y - a.y, b.x - a.x)
         interrupt()
         panPx(mx - pinch.mx, my - pinch.my)
         zoomAt(d / pinch.d, mx, my)
-        pinch = { d, mx, my }
+        // la mappa gira solo sotto le dita: con il mouse (o un dito solo) l'orientamento resta quello standard
+        if (a.touch && b.touch) {
+          const da = Math.atan2(Math.sin(ang - pinch.a), Math.cos(ang - pinch.a))
+          pinch.acc += da
+          if (!pinch.rot && Math.abs(pinch.acc) > ROTATE_START) pinch.rot = true
+          if (pinch.rot) view.current.az += da
+        }
+        pinch = { d, mx, my, a: ang, acc: pinch.acc, rot: pinch.rot }
       }
       apply()
       invalidate()

@@ -67,7 +67,7 @@ src/
       parts.ts           finestre, portoni, tetti, balconi, tende, festoni...
       houses.ts          modelli di casetta e case di contorno
       props.ts, decor.ts pacchi regalo, abeti, lampioni, luminarie, bici, Babbo Natale, chiesa
-    CameraRig.tsx        telecamera ortografica: pan, zoom, avvicinamento, vista generale
+    CameraRig.tsx        telecamera ortografica: pan, zoom, rotazione a due dita (solo touch), avvicinamento, vista generale
     Stands.tsx           portoni interattivi, targhe e segnaposto numerati
     MapCanvas.tsx        luci, ombre, occlusione ambientale, post-produzione
   ui/                    intestazione, controlli, scheda, elenco postazioni
