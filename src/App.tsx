@@ -8,6 +8,8 @@ import { MapControls } from './ui/MapControls'
 import { StandList } from './ui/StandList'
 import { StandPanel } from './ui/StandPanel'
 
+/* Compone la pagina: mappa 3D + strati dell'interfaccia */
+
 export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

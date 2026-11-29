@@ -1,3 +1,4 @@
+/* Per capire quale postazione è selezionata, quale ha il mouse sopra e quali comandi deve eseguire la telecamera */
 import { create } from 'zustand'
 
 export interface Insets {

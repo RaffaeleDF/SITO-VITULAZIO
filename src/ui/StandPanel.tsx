@@ -1,39 +1,13 @@
-import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { POSTAZIONI, type TipoVoce } from '../map/layout'
 import { useMap } from '../state/store'
 import { categoriaLabel, luogo, medalClass, pad } from './labels'
 
-/* Icone delle voci di menu: solo tratto, nessun riempimento (lo stile è in .ico svg). */
-const ICONE: Record<TipoVoce, { label: string; path: ReactNode }> = {
-  piatto: {
-    label: 'Da mangiare nel piatto',
-    path: (
-      <>
-        <path d="M6 14.4a6 6 0 0 1 12 0" />
-        <path d="M3.8 14.4h16.4" />
-      </>
-    ),
-  },
-  bevanda: {
-    label: 'Da bere',
-    path: (
-      <>
-        <path d="M5.8 4h12.4l-2.2 15.2a2 2 0 0 1-2 1.8h-4a2 2 0 0 1-2-1.8z" />
-        <path d="M7.3 9.4h9.4" />
-      </>
-    ),
-  },
-  strada: {
-    label: 'Da mangiare in mano',
-    path: (
-      <>
-        <path d="M12 20.8 5.6 8.3a1.2 1.2 0 0 1 .5-1.7 14 14 0 0 1 11.8 0 1.2 1.2 0 0 1 .5 1.7z" />
-        <path d="M9.5 11.2h.01" />
-        <path d="M14.5 11.2h.01" />
-        <path d="M12 15.6h.01" />
-      </>
-    ),
-  },
+/* Icone delle voci di menu: file in public/icone (lo stile è in .ico img). */
+const ICONE: Record<TipoVoce, { label: string; file: string }> = {
+  piatto: { label: 'Da mangiare nel piatto', file: 'food.png' },
+  bevanda: { label: 'Da bere', file: 'glass.png' },
+  strada: { label: 'Da mangiare in mano', file: 'take_away.png' },
 }
 
 const useIsMobile = () => {
@@ -124,7 +98,7 @@ export function StandPanel() {
                       <span>{v.nome}</span>
                       {v.tipo && (
                         <span className="ico">
-                          <svg viewBox="0 0 24 24" role="img" aria-label={ICONE[v.tipo].label}>{ICONE[v.tipo].path}</svg>
+                          <img src={`icone/${ICONE[v.tipo].file}`} alt={ICONE[v.tipo].label} width="22" height="22" />
                         </span>
                       )}
                     </li>
