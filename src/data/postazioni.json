@@ -117,8 +117,12 @@
         "portone": "rosso"
       },
       "modello3d": null,
-      "descrizione": "Descrizione provvisoria dell’attrazione.",
-      "menu": []
+      "descrizione": "Durante Natale ’Ndo Purton diventa il punto d’incontro dedicato ai più piccoli per conoscere Babbo Natale e scattare una foto ricordo dell’evento.",
+      "menu": [],
+      "attivita": [
+        "Incontro con Babbo Natale",
+        "Foto ricordo dell’evento"
+      ]
     },
     {
       "id": "vico-modena",
@@ -160,7 +164,10 @@
       },
       "modello3d": null,
       "descrizione": "",
-      "menu": []
+      "menu": [],
+       "attivita": [
+        "Lavorazioni in vimini live"
+      ]
     },
     {
       "id": "vico-flacco",
@@ -212,7 +219,7 @@
     {
       "id": "vico-gesuiti",
       "numero": 10,
-      "nome": "Vico Gesuiti — Mostra fotografica",
+      "nome": "Vico Gesuiti — Il mio viaggio a Vitulazio",
       "categoria": "evento",
       "posizione": {
         "strada": "via-agnena",
@@ -225,8 +232,17 @@
         "portone": "verde"
       },
       "modello3d": null,
-      "descrizione": "Descrizione provvisoria dell’attrazione.",
-      "menu": []
+      "descrizione": "",
+      "menu": [],
+      "attivita": [
+        "Mostra fotografica d’autore"
+      ],
+      "foto": [
+        { "src": "foto/mostra/arco.jpg", "titolo": "Il vicolo sotto l’arco" },
+        { "src": "foto/mostra/corte.jpg", "titolo": "La corte con il limone" },
+        { "src": "foto/mostra/vico-35.jpg", "titolo": "Vico 35" },
+        { "src": "foto/mostra/sera.jpg", "titolo": "Il paese di sera" }
+      ]
     },
     {
       "id": "vico-san-vincenzo",
@@ -318,8 +334,12 @@
         "portone": "noce"
       },
       "modello3d": null,
-      "descrizione": "Descrizione provvisoria dell’attrazione.",
-      "menu": []
+      "descrizione": "",
+      "menu": [],
+      "attivita": [
+        "Presepe vivente nel cortile",
+        "Scene della Natività con i figuranti del paese"
+      ]
     },
     {
       "id": "vico-sant-alfonso",
@@ -362,7 +382,7 @@
         "portone": "noce"
       },
       "modello3d": null,
-      "descrizione": "Descrizione provvisoria della sede dell’associazione.",
+      "descrizione": "Ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
       "menu": []
     }
   ]

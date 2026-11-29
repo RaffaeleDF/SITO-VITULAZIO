@@ -19,6 +19,12 @@ export interface VoceMenu {
   note?: string | null
 }
 
+/** Immagine mostrata nella scheda di un evento (percorso relativo dentro public/). */
+export interface Foto {
+  src: string
+  titolo?: string
+}
+
 export interface Postazione {
   id: string
   numero: number
@@ -28,7 +34,12 @@ export interface Postazione {
   casetta: { modello: StandModel; muro: string; portone: string }
   modello3d: string | null
   descrizione: string
+  /** solo per gli stand enogastronomici */
   menu: VoceMenu[]
+  /** eventi e associazione: cosa si fa in questa postazione */
+  attivita?: string[]
+  /** eventi e associazione: immagini mostrate in fondo alla scheda */
+  foto?: Foto[]
 }
 
 export interface Strada {

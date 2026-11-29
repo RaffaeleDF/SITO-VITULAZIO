@@ -89,6 +89,38 @@ export function StandPanel() {
           <div className="panel-body">
             <span className="draft">Il ricavato sarà interamente devoluto in beneficenza!</span>
             <p className="desc">{p.descrizione}</p>
+            {p.categoria !== 'enogastronomia' ? (
+              /* eventi e associazione: al posto del menu, cosa si fa e qualche immagine */
+              <section className="menu" aria-label="Attività">
+                <h3>Attività</h3>
+                {(p.attivita?.length ?? 0) > 0 && (
+                  <ul className="attivita">
+                    {p.attivita!.map((a, i) => (
+                      <li key={i}>{a}</li>
+                    ))}
+                  </ul>
+                )}
+                {(p.foto?.length ?? 0) > 0 && (
+                  <div className="gallery">
+                    {p.foto!.map((f, i) => (
+                      <figure key={i}>
+                        <img src={f.src} alt={f.titolo ?? `${p.nome}, immagine ${i + 1}`} loading="lazy" decoding="async" />
+                        {f.titolo && <figcaption>{f.titolo}</figcaption>}
+                      </figure>
+                    ))}
+                  </div>
+                )}
+                {!p.attivita?.length && !p.foto?.length && (
+                  <div className="menu-empty">
+                    <ul aria-hidden>
+                      <li><span className="ph" style={{ width: '58%' }} /></li>
+                      <li><span className="ph" style={{ width: '44%' }} /></li>
+                    </ul>
+                    <p>Le attività di questa postazione non sono ancora state inserite.</p>
+                  </div>
+                )}
+              </section>
+            ) : (
             <section className="menu" aria-label="Menu">
               <h3>Menu</h3>
               {p.menu.length > 0 ? (
@@ -115,6 +147,7 @@ export function StandPanel() {
                 </div>
               )}
             </section>
+            )}
           </div>
           <footer className="panel-foot">
             <button type="button" className="step" onClick={() => go(-1)} aria-label="Postazione precedente">

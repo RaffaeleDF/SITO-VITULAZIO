@@ -171,6 +171,20 @@ svg { display: block; }
 .ico { flex: none; color: var(--ink); }
 .ico img { width: 22px; height: 22px; display: block; }
 .menu-empty p { font-size: 13.5px; color: var(--ink-faint); margin: 14px 0 0; }
+/* eventi e associazione: elenco delle attività e galleria di immagini */
+.attivita li { display: flex; gap: 10px; align-items: baseline; justify-content: flex-start; }
+.attivita li::before {
+  content: ''; flex: none; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); transform: translateY(-1px);
+}
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.gallery figure { margin: 0; }
+.gallery img {
+  /* 7/10 è la proporzione delle opere: taglia pochissimo e tiene la griglia allineata */
+  display: block; width: 100%; aspect-ratio: 7 / 10; object-fit: cover; border-radius: 12px;
+  background: #efe6d6; box-shadow: 0 6px 16px -10px rgba(60, 38, 18, 0.55), inset 0 0 0 1px var(--line);
+}
+.gallery figcaption { margin-top: 6px; font-size: 11.5px; line-height: 1.3; color: var(--ink-faint); }
 .ph { display: block; height: 10px; border-radius: 6px; background: linear-gradient(90deg, #efe6d6, #f6efe3); }
 .ph-price { width: 38px; }
 .panel-foot { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-top: 1px solid var(--line); }
@@ -281,7 +295,8 @@ svg { display: block; }
   .legend-row { padding: 8px 12px; }
   .hint { margin: 6px auto 0; }
   .panel, .list {
-    left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 56%;
+    /* 68%: con le gallerie degli eventi il 56% costringeva a scorrere troppo */
+    left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 68%;
     border-radius: 22px 22px 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom);
   }
   .panel.is-open, .list.is-open { transform: none; }

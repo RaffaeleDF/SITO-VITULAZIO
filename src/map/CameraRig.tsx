@@ -235,19 +235,32 @@ export function CameraRig({ scene }: { scene: SceneData }) {
       }
       if (mode.current === 'overview') mode.current = 'free'
     }
-    const down = (e: PointerEvent) => {
-      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' })
-      if (pts.size === 2) {
-        const [a, b] = [...pts.values()]
-        pinch = {
-          d: Math.hypot(a.x - b.x, a.y - b.y),
-          mx: (a.x + b.x) / 2,
-          my: (a.y + b.y) / 2,
-          a: Math.atan2(b.y - a.y, b.x - a.x),
-          acc: 0,
-          rot: false,
-        }
+    /**
+     * Il riferimento del gesto a due dita va ricalcolato a ogni dito che tocca o si stacca:
+     * altrimenti resta appeso al vecchio dito e il dito rimasto finisce per ruotare la mappa
+     * invece di trascinarla (o la fa saltare quando se ne alza uno di tre).
+     */
+    const syncPinch = () => {
+      const two = [...pts.values()].slice(0, 2)
+      if (two.length < 2) {
+        pinch = null
+        return
       }
+      const [a, b] = two
+      pinch = {
+        d: Math.hypot(a.x - b.x, a.y - b.y),
+        mx: (a.x + b.x) / 2,
+        my: (a.y + b.y) / 2,
+        a: Math.atan2(b.y - a.y, b.x - a.x),
+        acc: 0,
+        rot: false,
+      }
+    }
+    const down = (e: PointerEvent) => {
+      // un gesto nuovo parte sempre pulito: se un tocco precedente è andato perso, lo scarto
+      if (e.isPrimary) pts.clear()
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' })
+      syncPinch()
     }
     const move = (e: PointerEvent) => {
       const p = pts.get(e.pointerId)
@@ -262,8 +275,8 @@ export function CameraRig({ scene }: { scene: SceneData }) {
       }
       p.x = nx
       p.y = ny
-      if (pts.size === 2 && pinch) {
-        const [a, b] = [...pts.values()]
+      if (pts.size >= 2 && pinch) {
+        const [a, b] = [...pts.values()].slice(0, 2)
         const d = Math.hypot(a.x - b.x, a.y - b.y)
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2
         const ang = Math.atan2(b.y - a.y, b.x - a.x)
@@ -284,7 +297,7 @@ export function CameraRig({ scene }: { scene: SceneData }) {
     }
     const up = (e: PointerEvent) => {
       pts.delete(e.pointerId)
-      if (pts.size < 2) pinch = null
+      syncPinch()
     }
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
