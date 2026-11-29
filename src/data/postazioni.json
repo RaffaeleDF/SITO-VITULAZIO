@@ -13,7 +13,7 @@
         
       },
       "casetta": {
-        "modello": "bottega",
+        "modello": "casetta",
         "muro": "crema",
         "portone": "verde"
       },
@@ -36,7 +36,7 @@
         "progressiva": 11
       },
       "casetta": {
-        "modello": "corte",
+        "modello": "casetta",
         "muro": "avorio",
         "portone": "rosso"
       },
@@ -62,7 +62,7 @@
         "progressiva": 25.5
       },
       "casetta": {
-        "modello": "portico",
+        "modello": "casetta",
         "muro": "beige",
         "portone": "noce"
       },
@@ -87,7 +87,7 @@
         "progressiva": 35
       },
       "casetta": {
-        "modello": "timpano",
+        "modello": "casetta",
         "muro": "burro",
         "portone": "verde"
       },
@@ -131,7 +131,7 @@
         "progressiva": 56
       },
       "casetta": {
-        "modello": "torretta",
+        "modello": "casetta",
         "muro": "salvia",
         "portone": "rosso"
       },
@@ -154,7 +154,7 @@
         "progressiva": 61
       },
       "casetta": {
-        "modello": "timpano",
+        "modello": "casetta",
         "muro": "salvia",
         "portone": "noce"
       },
@@ -173,7 +173,7 @@
         "progressiva": 70
       },
       "casetta": {
-        "modello": "bottega",
+        "modello": "casetta",
         "muro": "pesca",
         "portone": "verde"
       },
@@ -197,7 +197,7 @@
         "progressiva": 70
       },
       "casetta": {
-        "modello": "corte",
+        "modello": "casetta",
         "muro": "crema",
         "portone": "blu"
       },
@@ -220,7 +220,7 @@
         "progressiva": 18.6
       },
       "casetta": {
-        "modello": "mostra",
+        "modello": "evento",
         "muro": "beige",
         "portone": "verde"
       },
@@ -239,7 +239,7 @@
         "progressiva": 25.9
       },
       "casetta": {
-        "modello": "timpano",
+        "modello": "casetta",
         "muro": "avorio",
         "portone": "rosso"
       },
@@ -265,7 +265,7 @@
         "progressiva": 30.4
       },
       "casetta": {
-        "modello": "torretta",
+        "modello": "casetta",
         "muro": "crema",
         "portone": "noce"
       },
@@ -291,7 +291,7 @@
         "progressiva": 43
       },
       "casetta": {
-        "modello": "corte",
+        "modello": "casetta",
         "muro": "pesca",
         "portone": "verde"
       },
@@ -313,7 +313,7 @@
         "progressiva": 50.8
       },
       "casetta": {
-        "modello": "oratorio",
+        "modello": "eventoCorte",
         "muro": "avorio",
         "portone": "noce"
       },
@@ -332,7 +332,7 @@
         "progressiva": 56.2
       },
       "casetta": {
-        "modello": "portico",
+        "modello": "casetta",
         "muro": "burro",
         "portone": "rosso"
       },

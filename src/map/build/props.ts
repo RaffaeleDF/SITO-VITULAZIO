@@ -11,6 +11,27 @@ export function potTree(b: Builder, pos: V3, s = 1) {
   b.sphere(M.gold(), 0.04 * s, [x, y + 1.27 * s, z], 0)
 }
 
+/** Cassette di legno della merce, accatastate accanto all'ingresso di una bottega. */
+export function crates(b: Builder, pos: V3, seed = 3) {
+  const r = seeded(seed)
+  const [x, y, z] = pos
+  // due cassette affiancate più una sopra, leggermente ruotate
+  const s0 = 0.46 + r() * 0.06
+  const put = (cx: number, cy: number, cz: number, s: number, ry: number) =>
+    b.at([x + cx, y + cy, z + cz], ry, () => {
+      b.boxOn(M.wood(C.wood), [s, s * 0.6, s * 0.72], [0, 0, 0])
+      b.box(M.wood(C.woodDark), [s + 0.02, 0.055, s * 0.74], [0, s * 0.5, 0])
+      b.box(M.wood(C.woodDark), [s + 0.02, 0.055, s * 0.74], [0, s * 0.14, 0])
+    })
+  put(-s0 * 0.55, 0, 0, s0, 0.12)
+  put(s0 * 0.55, 0, -0.06, s0, -0.2)
+  put(0, s0 * 0.6, -0.02, s0 * 0.88, 0.5)
+  // qualche arancia e un rametto di pino sulla cassetta alta
+  for (let i = 0; i < 4; i++)
+    b.sphere(M.matte('#d98b3a'), 0.07, [x + (r() - 0.5) * 0.3, y + s0 * 1.14, z - 0.02 + (r() - 0.5) * 0.24], 0)
+  b.sphere(M.foliage(C.pineDark), 0.12, [x + 0.16, y + s0 * 1.16, z + 0.06], 0, [1.4, 0.5, 1])
+}
+
 export function gifts(b: Builder, pos: V3, n: number, s = 1, seed = 3) {
   const r = seeded(seed)
   const palette: [string, string][] = [

@@ -2,7 +2,8 @@ import * as THREE from 'three'
 import { Builder, type BuiltPart, type V3, seeded } from './build/builder'
 import { C, M, MURI, PORTONI } from './build/materials'
 import { STAND_BODY, STAND_FOOTPRINT, STAND_MODELS, fillerEave, fillerHouse } from './build/houses'
-import { bench, bicycle, bigTree, church, hedge, kiosk, lamp, lightString, pine, shrub } from './build/decor'
+import { bench, bicycle, bigTree, brazier, church, hedge, kiosk, lamp, lightString, pine, shrub, snowman } from './build/decor'
+import { gifts } from './build/props'
 import {
   type Lato, type Lotto, type Postazione, type Strada, LATO_NORMALE, PUNTI, STRADE, axisPoint, computeLayout, lati, rotFromNormal,
 } from './layout'
@@ -173,7 +174,14 @@ function garden(b: Builder, L: number, seed: number) {
     b.sphere(M.gold(), 0.1, [s * (w / 2), 1.05, -0.2], 1)
   }
   hedge(b, [-w / 2 + 0.3, -0.8], [w / 2 - 0.3, -0.8], 0.9, 0.6)
-  pine(b, [0, 0, -2.3], 3.2, seed, true)
+  // nei giardinetti larghi l'abete si sposta di lato e lascia spazio a una scenetta
+  const roomy = L >= 3.4
+  pine(b, [roomy ? w * 0.22 : 0, 0, -2.3], roomy ? 2.9 : 3.2, seed, true)
+  if (!roomy) return
+  const qx = -w * 0.26
+  if (seed % 3 === 0) snowman(b, [qx, 0, -1.9], 0.5)
+  else if (seed % 3 === 1) gifts(b, [qx, 0, -2.0], 3, 0.95, seed)
+  else bench(b, [qx, 0, -1.7], 0)
 }
 
 export function buildScene(): SceneData {
@@ -237,6 +245,8 @@ export function buildScene(): SceneData {
             door: (PORTONI as Record<string, string>)[st.casetta.portone] ?? st.casetta.portone,
             enamel: st.categoria === 'evento' ? C.pineDark : st.categoria === 'associazione' ? C.goldDeep : C.redDark,
             doorBuilder: door,
+            // il numero della postazione sceglie le varianti decorative della casetta
+            seed: st.numero,
           })
           render.plaque = { pos: b.toWorld(info.plaque), size: info.plaqueSize }
           render.marker[1] = info.top + 1.5
@@ -320,6 +330,7 @@ export function buildScene(): SceneData {
     const blockedP = (lato: Lato, p: number) =>
       branchesOn(s, lato).some(({ t, along }) => Math.abs(p - along) < t.larghezza / 2 + 0.8) ||
       (parentOf(s) !== null && p < 1.2)
+    let flames = 0
     lati(s).forEach((lato, i) => {
       const n = LATO_NORMALE[lato]
       const step = isBar(s) ? 12 : 10
@@ -330,6 +341,11 @@ export function buildScene(): SceneData {
         if (blockedP(lato, q) || q > s.len - 1) continue
         const ax = axisPoint(s, q)
         lamp(b, [ax[0] - n[0] * (road / 2 + 0.32), 0.15, ax[1] - n[1] * (road / 2 + 0.32)])
+        // un braciere ogni tre lampioni, sul bordo del marciapiede
+        if (flames++ % 3 === 1 && q + 1.8 < s.len - 1) {
+          const bx = axisPoint(s, q + 1.8)
+          brazier(b, [bx[0] - n[0] * (road / 2 + 0.3), 0.15, bx[1] - n[1] * (road / 2 + 0.3)], Math.round(q * 7) + 3)
+        }
       }
     })
     // luminarie tra le facciate opposte
@@ -411,7 +427,8 @@ export function buildScene(): SceneData {
       const px = x + (veg() - 0.5) * 1.2, pz = z + (veg() - 0.5) * 1.2
       if (!free(px, pz)) continue
       const r = veg()
-      if (r < 0.42) pine(b, [px, 0, pz], 2.2 + veg() * 2.2, Math.floor(veg() * 100))
+      // un abete su quattro è addobbato: punti di colore anche dietro le case
+      if (r < 0.42) pine(b, [px, 0, pz], 2.2 + veg() * 2.2, Math.floor(veg() * 100), veg() < 0.25)
       else if (r < 0.66) shrub(b, [px, 0, pz], 0.45 + veg() * 0.35, Math.floor(veg() * 100))
     }
 

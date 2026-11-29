@@ -460,6 +460,33 @@ export function banner(b: Builder, pos: V3, color: string) {
   for (const s of [-1, 1]) b.sphere(M.gold(), 0.05, [x + s * 0.42, y + 1.95, z + 0.02], 0)
 }
 
+/** Insegna in legno con filetti dorati: ci va sopra la targa del numero. */
+export function signBoard(b: Builder, w: number, h: number, pos: V3, wood: string = C.woodDark) {
+  const [x, y, z] = pos
+  b.box(M.wood(wood), [w, h, 0.08], [x, y, z])
+  for (const s of [-1, 1]) b.box(M.gold(), [w + 0.08, 0.04, 0.11], [x, y + s * (h / 2 - 0.03), z])
+  for (const s of [-1, 1]) b.box(M.wood(C.woodDark), [0.07, h + 0.1, 0.1], [x + s * (w / 2 - 0.04), y, z])
+}
+
+/**
+ * Festone teso sulla facciata tra due punti alla stessa quota, con fiocchi alle estremità.
+ * Origine e quote nel sistema locale della facciata (z = superficie del muro).
+ */
+export function festoonRun(b: Builder, half: number, y: number, z: number, sag = 0.38, bows = true) {
+  garland(
+    b,
+    [
+      [-half, y, z],
+      [-half * 0.5, y - sag * 0.85, z + 0.05],
+      [0, y - sag, z + 0.06],
+      [half * 0.5, y - sag * 0.85, z + 0.05],
+      [half, y, z],
+    ],
+    0.075,
+  )
+  if (bows) for (const s of [-1, 1]) bow(b, [s * half, y + 0.04, z + 0.09], 0.85)
+}
+
 /** Balcone con mensole e ringhiera in ferro. */
 export function balcony(b: Builder, w: number, depth: number, y: number) {
   b.box(M.stone(), [w, 0.14, depth], [0, y, depth / 2])

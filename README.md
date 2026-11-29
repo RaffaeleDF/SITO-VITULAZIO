@@ -27,7 +27,7 @@ Il codice grafico non contiene dati dell'evento: tutto arriva da due file JSON.
 | `posizione.strada` | id della strada in `percorso.json` |
 | `posizione.lato` | `nord`, `sud` (vie est-ovest) oppure `est`, `ovest` (vie nord-sud) |
 | `posizione.progressiva` | metri dall'inizio della strada al centro del portone |
-| `casetta.modello` | `corte`, `timpano`, `bottega`, `torretta`, `portico`, `campanile` per gli stand; `babbo`, `oratorio`, `mostra` per gli eventi speciali; `sede` per l'associazione |
+| `casetta.modello` | una per categoria: `casetta` (stand enogastronomici), `evento` / `eventoCorte` (attrazioni; la seconda aggiunge la corte del presepe), `babbo` (Casa di Babbo Natale), `sede` (associazione). `campanile` è per i monumenti senza numero. Restano disponibili i vecchi modelli `corte`, `timpano`, `bottega`, `torretta`, `portico`, `mostra`, `oratorio` |
 | `casetta.muro` / `casetta.portone` | nome del colore (vedi `MURI` e `PORTONI` in `src/map/build/materials.ts`) o un colore esadecimale |
 | `menu` | elenco di voci `{ "nome": "...", "prezzo": "..." }` (vuoto = segnaposto "menu non ancora inserito") |
 | `modello3d` | percorso di un file GLB che sostituisce la casetta procedurale (vedi sotto) |

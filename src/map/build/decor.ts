@@ -125,6 +125,45 @@ export function bench(b: Builder, pos: V3, rotY: number) {
   })
 }
 
+/** Pupazzo di neve con cilindro, sciarpa rossa e naso di carota. */
+export function snowman(b: Builder, pos: V3, rotY = 0) {
+  b.at(pos, rotY, () => {
+    const snow = M.matte(C.white)
+    b.sphere(snow, 0.42, [0, 0.4, 0], 1)
+    b.sphere(snow, 0.3, [0, 1.0, 0], 1)
+    b.sphere(snow, 0.22, [0, 1.44, 0], 1)
+    b.cyl(M.fabric(C.red), 0.24, 0.24, 0.13, 10, [0, 1.24, 0])
+    b.box(M.fabric(C.red), [0.12, 0.4, 0.06], [0.15, 1.06, 0.19], [0.18, 0, 0.12])
+    b.cyl(M.matte(C.black), 0.29, 0.29, 0.04, 12, [0, 1.6, 0])
+    b.cyl(M.matte(C.black), 0.18, 0.18, 0.3, 12, [0, 1.75, 0])
+    b.cyl(M.matte(C.pineDark), 0.185, 0.185, 0.07, 12, [0, 1.65, 0])
+    for (const s of [-1, 1]) b.sphere(M.matte(C.black), 0.034, [s * 0.085, 1.48, 0.19], 0)
+    for (let i = 0; i < 3; i++) b.sphere(M.matte(C.black), 0.038, [0, 0.82 + i * 0.15, 0.28 - i * 0.03], 0)
+    b.cyl(M.matte('#e08a3c'), 0.02, 0.055, 0.22, 7, [0, 1.42, 0.25], [HP, 0, 0])
+    for (const s of [-1, 1]) b.rod(M.wood(C.woodDark), [s * 0.26, 1.06, 0], [s * 0.7, 1.28, -0.04], 0.03, 4)
+  })
+}
+
+/** Braciere del mercatino: ghisa, legna e bagliore caldo. */
+export function brazier(b: Builder, pos: V3, seed = 1) {
+  const r = seeded(seed)
+  b.at(pos, r() * Math.PI, () => {
+    const iron = M.iron()
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2
+      b.rod(iron, [Math.cos(a) * 0.3, 0, Math.sin(a) * 0.3], [Math.cos(a) * 0.14, 0.5, Math.sin(a) * 0.14], 0.035, 4)
+    }
+    b.cyl(iron, 0.34, 0.25, 0.3, 12, [0, 0.64, 0])
+    b.add(iron, new THREE.TorusGeometry(0.34, 0.035, 5, 14), [0, 0.78, 0], [HP, 0, 0])
+    for (let i = 0; i < 4; i++) {
+      const a = r() * Math.PI
+      b.rod(M.wood(C.woodDark), [Math.cos(a) * 0.19, 0.7, Math.sin(a) * 0.19], [-Math.cos(a) * 0.17, 0.84, -Math.sin(a) * 0.15], 0.045, 4)
+    }
+    b.sphere(M.glow(3.0, '#ff9a3c'), 0.2, [0, 0.82, 0], 0, [1, 0.75, 1])
+    b.sphere(M.glow(2.2, '#ffd27a'), 0.12, [0, 0.93, 0], 0, [0.8, 1.3, 0.8])
+  })
+}
+
 /** Bicicletta d'epoca con cestino di regali. Asse X locale lungo la bici. */
 export function bicycle(b: Builder, pos: V3, rotY: number, color: string) {
   b.at(pos, rotY, () => {
