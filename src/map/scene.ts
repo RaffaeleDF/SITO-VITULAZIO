@@ -167,6 +167,14 @@ function hitBox(origin: [number, number], rotY: number, x0: number, x1: number, 
 
 function garden(b: Builder, L: number, seed: number) {
   const w = L - 0.5
+  if (L < 2.4) {
+    // striscia stretta tra l'ultima casa e l'incrocio: verde e basta, senza muretto
+    hedge(b, [-w / 2, -0.7], [w / 2, -0.7], 0.7, Math.min(0.65, w))
+    pine(b, [0, 0, -2.2], 2.4, seed, true)
+    pine(b, [0, 0, -4.3], 2.0, seed + 5)
+    shrub(b, [0, 0, -5.6], 0.5, seed + 9)
+    return
+  }
   b.boxOn(M.stone(), [w, 0.62, 0.3], [0, 0, -0.2])
   b.boxOn(M.trim(), [w + 0.08, 0.08, 0.38], [0, 0.62, -0.2])
   for (const s of [-1, 1]) {
@@ -278,7 +286,7 @@ export function buildScene(): SceneData {
       b.at([l.origin[0], 0, l.origin[1]], l.rotY, () => fillerHouse(b, f))
     } else {
       const L = l.span[1] - l.span[0]
-      rect = worldRect(l.origin, l.rotY, -L / 2, L / 2, -3.6, 0.2)
+      rect = worldRect(l.origin, l.rotY, -L / 2, L / 2, -l.depth, 0.2)
       b.at([l.origin[0], 0, l.origin[1]], l.rotY, () => garden(b, L, Math.round(l.p * 10)))
     }
     blockers.push(rect)
@@ -322,9 +330,9 @@ export function buildScene(): SceneData {
     stem = stem ? union(stem, rect) : rect
   }
 
-  // ---- archi di benvenuto alle due testate della strada principale
+  // ---- archi di benvenuto, il più possibile alle testate della strada principale
   const main0 = STRADE.find(isBar)!
-  for (const p of [2.6, main0.len - 2.6]) {
+  for (const p of [0.9, main0.len - 0.9]) {
     const ax = axisPoint(main0, p)
     archway(b, [ax[0], 0.15, ax[1]], Math.atan2(-main0.dir[1], main0.dir[0]) + Math.PI / 2, main0.larghezza - 0.8)
   }

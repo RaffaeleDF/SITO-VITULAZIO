@@ -124,7 +124,6 @@ function corte(b: Builder, p: HouseParams): HouseInfo {
   const ridge = gableRoof(b, { span: d, length: w, eaveY: H, pitch, axis: 'x', center: [0, -d / 2] })
   chimney(b, [2.0, H + 0.6, -d * 0.74], 1.7, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.1, 2.3, C.wood)
     for (const x of [-2.2, 2.2]) win(b, x, 1.8, { w: 0.8, h: 1.1 })
     for (const x of [-2.2, 0, 2.2]) win(b, x, G + 1.35, { w: 0.8, h: 1.35, shutters: true, lit: x === 2.2 })
   })
@@ -155,12 +154,13 @@ function timpano(b: Builder, p: HouseParams): HouseInfo {
   oculus(0, false)
   oculus(-d, true)
   const top = portone(b, { w: 2.2, h: 3.0, rise: 0.5, color: p.door, lanterns: false, festoon: true, door: p.doorBuilder })
-  const pl = plaque(b, [0, top + 0.3, 0.02], 0.78, 0.45, p.enamel)
+  // senza numero (casa di contorno messa a mano fra i 'monumenti') niente targa
+  const plPos: V3 = [0, top + 0.3, 0.02]
+  const pl = p.numbered === false ? plPos : plaque(b, plPos, 0.78, 0.45, p.enamel)
   for (const s of [-1, 1]) win(b, s * 2.05, 1.75, { w: 0.68, h: 1.1, grille: true })
   for (const s of [-1, 1]) win(b, s * 1.3, G + 1.3, { w: 0.84, h: 1.45, shutters: true, lit: s === 1, flowers: true })
   chimney(b, [-1.6, H + 0.5, -d * 0.7], 1.6, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.0, 2.2, C.wood)
     for (const s of [-1, 1]) win(b, s * 1.4, G + 1.3, { w: 0.8, h: 1.35, shutters: true })
   })
   for (const s of [-1, 1] as const)
@@ -192,7 +192,6 @@ function bottega(b: Builder, p: HouseParams): HouseInfo {
   const ridge = hipRoof(b, { w, d, eaveY: H, pitch, center: [0, -d / 2] })
   chimney(b, [-1.9, H + 0.4, -d * 0.62], 1.3, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.0, 2.2, C.wood)
     for (const x of [-2.1, 2.1]) win(b, x, 1.9, { w: 0.85, h: 1.15, shutters: true })
   })
   for (const s of [-1, 1] as const) onSide(b, s, w, d, () => win(b, 0, 1.9, { w: 0.85, h: 1.15, shutters: true, lit: s > 0 }))
@@ -218,7 +217,6 @@ function torretta(b: Builder, p: HouseParams): HouseInfo {
   const ridge = hipRoof(b, { w, d, eaveY: H, pitch, center: [0, -d / 2] })
   chimney(b, [1.5, H + 0.6, -d * 0.66], 1.5, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.0, 2.2, C.wood)
     for (const x of [-1.5, 1.5]) win(b, x, G + 1.3, { w: 0.8, h: 1.35, shutters: true, lit: x < 0 })
   })
   for (const s of [-1, 1] as const)
@@ -257,7 +255,6 @@ function portico(b: Builder, p: HouseParams): HouseInfo {
   const ridge = gableRoof(b, { span: d, length: w, eaveY: H, pitch, axis: 'x', center: [0, -d / 2] })
   chimney(b, [-2.1, H + 0.5, -d * 0.72], 1.5, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.0, 2.2, C.wood)
     for (const x of [-2.2, 2.2]) win(b, x, 1.8, { w: 0.8, h: 1.1, shutters: true })
     for (const x of [-1.4, 1.4]) win(b, x, 4.6, { w: 0.7, h: 0.8, lit: x > 0 })
   })
@@ -414,7 +411,6 @@ function mostra(b: Builder, p: HouseParams): HouseInfo {
   const ridge = hipRoof(b, { w, d, eaveY: H, pitch, center: [0, -d / 2] })
   chimney(b, [-2.3, H + 0.6, -d * 0.6], 1.4, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.1, 2.3, C.wood)
     for (const x of [-2.5, 2.5]) win(b, x, 1.8, { w: 0.85, h: 1.15 })
     for (const x of [-2.5, 0, 2.5]) win(b, x, G + 1.3, { w: 0.82, h: 1.35, shutters: true, lit: x < 0 })
   })
@@ -457,7 +453,6 @@ function sede(b: Builder, p: HouseParams): HouseInfo {
   b.extrude(M.gold(), starShape(0.32, 0.14), 0.08, [0, H + 0.62, 0.21], [0, 0, 0], 0.025)
   chimney(b, [-2.1, H + 0.5, -d * 0.68], 1.5, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.1, 2.3, C.wood)
     for (const x of [-2.3, 2.3]) win(b, x, 1.8, { w: 0.85, h: 1.15 })
     for (const x of [-2.3, 0, 2.3]) win(b, x, G + 1.3, { w: 0.82, h: 1.35, shutters: true, lit: x === 0 })
   })
@@ -525,9 +520,7 @@ function casetta(b: Builder, p: HouseParams): HouseInfo {
   potTree(b, [-side * 2.95, 0, 0.72], 0.8)
   crates(b, [side * 2.9, 0, 0.72], Math.floor(r() * 90) + 7)
   onBack(b, d, () => {
-    // metà delle file mostra il retro alla vista principale: anche lì corona e finestre illuminate
-    plainDoor(b, 1.05, 2.25, C.wood)
-    wreath(b, [0, 1.55, 0.14], 0.24)
+    // metà delle file mostra il retro alla vista principale: anche qui finestre illuminate
     for (const x of [-2.2, 2.2]) win(b, x, 1.8, { w: 0.8, h: 1.1, shutters: true, shutterColor: shutter })
     for (const x of [-2.2, 0, 2.2]) win(b, x, 5.25, { w: 0.8, h: 1.3, shutters: true, shutterColor: shutter, lit: x === 2.2 })
   })
@@ -592,7 +585,6 @@ function eventoBase(b: Builder, p: HouseParams, o: EventoOpts = {}): HouseInfo {
   for (const s of [-1, 1]) banner(b, [s * 2.75, 4.3, 0.08], (s < 0) === first ? C.redDark : C.pineDark)
   chimney(b, [-2.3, H + 0.4, -d * 0.72], 1.3, p.wall)
   onBack(b, d, () => {
-    plainDoor(b, 1.1, 2.3, C.wood)
     for (const s of [-1, 1]) win(b, s * 2.3, 3.5, { w: 0.85, h: 1.6, arch: true, lit: true })
   })
   for (const s of [-1, 1] as const)
@@ -771,9 +763,13 @@ export function fillerHouse(b: Builder, f: FillerSpec) {
   }
   const facade = (front: boolean) => {
     const dx = front ? f.doorX : -f.doorX * 0.6
-    b.at([dx, 0, 0], 0, () => plainDoor(b, 1.05, 2.3, front ? C.woodDark : C.wood))
-    // anche le case senza numero partecipano alla festa: corona su ogni portone
-    wreath(b, [dx, 1.56, 0.14], 0.24)
+    // la porta sta solo sulla strada: sul retro al suo posto una finestra
+    if (front) {
+      b.at([dx, 0, 0], 0, () => plainDoor(b, 1.05, 2.3, C.woodDark))
+      wreath(b, [dx, 1.56, 0.14], 0.24)
+    } else {
+      win(b, dx, 1.75, { w: 0.72, h: 1.05, shutters: w > 5.2, shutterColor: f.shutter })
+    }
     const other = dx > 0 ? -w / 4 - 0.2 : w / 4 + 0.2
     if (Math.abs(other - dx) > 1.5 && Math.abs(other) < w / 2 - 0.7) win(b, other, 1.75, { w: 0.72, h: 1.05, shutters: w > 5.2, shutterColor: f.shutter })
     if (f.floors === 2) {

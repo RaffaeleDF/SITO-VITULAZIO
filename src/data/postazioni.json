@@ -102,8 +102,30 @@
       ]
     },
     {
-      "id": "casa-babbo-natale",
+      "id": "lavori-in-midollino",
       "numero": 5,
+      "nome": "Laboratorio bimbi",
+      "categoria": "evento",
+      "posizione": {
+        "strada": "via-agnena",
+        "lato": "ovest",
+        "progressiva": 10.9
+      },
+      "casetta": {
+        "modello": "evento",
+        "muro": "crema",
+        "portone": "noce"
+      },
+      "modello3d": null,
+      "descrizione": "",
+      "menu": [],
+      "attivita": [
+        "Laboratorio in midollino con Duo Creativo"
+      ]
+    },
+    {
+      "id": "casa-babbo-natale",
+      "numero": 6,
       "nome": "Casa di Babbo Natale",
       "categoria": "evento",
       "posizione": {
@@ -126,13 +148,13 @@
     },
     {
       "id": "vico-modena",
-      "numero": 6,
+      "numero": 7,
       "nome": "Vico Modena",
       "categoria": "enogastronomia",
       "posizione": {
         "strada": "via-roma",
         "lato": "nord",
-        "progressiva": 56
+        "progressiva": 66.6
       },
       "casetta": {
         "modello": "casetta",
@@ -149,13 +171,13 @@
     },
     {
       "id": "vico-del-vimini",
-      "numero": 7,
+      "numero": 8,
       "nome": "Vico del Vimini",
       "categoria": "evento",
       "posizione": {
         "strada": "via-roma",
         "lato": "sud",
-        "progressiva": 61
+        "progressiva": 67.3
       },
       "casetta": {
         "modello": "evento",
@@ -171,13 +193,13 @@
     },
     {
       "id": "vico-flacco",
-      "numero": 8,
+      "numero": 9,
       "nome": "Vico Flacco",
       "categoria": "enogastronomia",
       "posizione": {
         "strada": "via-roma",
         "lato": "sud",
-        "progressiva": 70
+        "progressiva": 81
       },
       "casetta": {
         "modello": "casetta",
@@ -195,13 +217,13 @@
     },
     {
       "id": "vico-cuccari",
-      "numero": 9,
+      "numero": 10,
       "nome": "Vico Cuccari",
       "categoria": "enogastronomia",
       "posizione": {
         "strada": "via-roma",
         "lato": "nord",
-        "progressiva": 70
+        "progressiva": 81
       },
       "casetta": {
         "modello": "casetta",
@@ -218,7 +240,7 @@
     },
     {
       "id": "vico-gesuiti",
-      "numero": 10,
+      "numero": 11,
       "nome": "Vico Gesuiti — Il mio viaggio a Vitulazio",
       "categoria": "evento",
       "posizione": {
@@ -238,27 +260,29 @@
         "Mostra fotografica d’autore"
       ],
       "foto": [
+        { "src": "foto/mostra/orologio.jpg", "titolo": "Orologio Piazza Croce" },
         { "src": "foto/mostra/firenze.jpg", "titolo": "Vico Firenze" },
         { "src": "foto/mostra/arezzo.jpg", "titolo": "Vico Arezzo" },
         { "src": "foto/mostra/flacco.jpg", "titolo": "Vico Flacco" },
         { "src": "foto/mostra/stefano.jpg", "titolo": "Vico Santo Stefano" },
-        { "src": "foto/mostra/1.jpg", "titolo": "1" },
-        { "src": "foto/mostra/2.jpg", "titolo": "2" },
-        { "src": "foto/mostra/3.jpg", "titolo": "3" },
-        { "src": "foto/mostra/4.jpg", "titolo": "4" },
-        { "src": "foto/mostra/5.jpg", "titolo": "5" },
-        { "src": "foto/mostra/6.jpg", "titolo": "6" }
+        { "src": "foto/mostra/grosseto.jpg", "titolo": "Vico Grosseto" },
+        { "src": "foto/mostra/cuccari.jpg", "titolo": "Vico Cuccari" },
+        { "src": "foto/mostra/vincenzo.jpg", "titolo": "Vico San Vincenzo" },
+        { "src": "foto/mostra/bernardo.jpg", "titolo": "Vico San Bernardo" },
+        { "src": "foto/mostra/alfonso.jpg", "titolo": "Vico Sant’Alfonso" },
+        { "src": "foto/mostra/modena.jpg", "titolo": "Vico Modena" },
+        { "src": "foto/mostra/gesuiti.jpg", "titolo": "Vico Gesuiti" }
       ]
     },
     {
       "id": "vico-san-vincenzo",
-      "numero": 12,
+      "numero": 13,
       "nome": "Vico San Vincenzo",
       "categoria": "enogastronomia",
       "posizione": {
         "strada": "via-agnena",
         "lato": "ovest",
-        "progressiva": 25.9
+        "progressiva": 38.4
       },
       "casetta": {
         "modello": "casetta",
@@ -278,7 +302,7 @@
     },
     {
       "id": "vico-san-bernardo",
-      "numero": 13,
+      "numero": 14,
       "nome": "Vico San Bernardo",
       "categoria": "enogastronomia",
       "posizione": {
@@ -304,7 +328,7 @@
     },
     {
       "id": "vico-san-francesco",
-      "numero": 14,
+      "numero": 15,
       "nome": "Vico San Francesco",
       "categoria": "enogastronomia",
       "posizione": {
@@ -326,7 +350,7 @@
     },
     {
       "id": "presepe-vivente",
-      "numero": 15,
+      "numero": 16,
       "nome": "Presepe Vivente — Oratorio San Francesco",
       "categoria": "evento",
       "posizione": {
@@ -349,7 +373,7 @@
     },
     {
       "id": "vico-sant-alfonso",
-      "numero": 16,
+      "numero": 17,
       "nome": "Vico Sant’Alfonso",
       "categoria": "enogastronomia",
       "posizione": {
@@ -374,7 +398,7 @@
     },
     {
       "id": "sede-associazione",
-      "numero": 11,
+      "numero": 12,
       "nome": "Sede dell’Associazione",
       "categoria": "associazione",
       "posizione": {

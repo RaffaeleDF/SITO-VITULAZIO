@@ -13,6 +13,9 @@ const table = src.split('STAND_FOOTPRINT: Record<StandModel, Footprint> = {')[1]
 const FP = Object.fromEntries(
   [...table.matchAll(/(\w+): \{ x0: (-?[\d.]+), x1: (-?[\d.]+)/g)].map((m) => [m[1], [+m[2], +m[3]]]),
 )
+const DEPTH = Object.fromEntries(
+  [...table.matchAll(/(\w+): \{ x0: -?[\d.]+, x1: -?[\d.]+, d: ([\d.]+)/g)].map((m) => [m[1], +m[2]]),
+)
 
 const GAP = 0.3, ROW_DEPTH = 7.2
 const N = { nord: [0, 1], sud: [0, -1], ovest: [1, 0], est: [-1, 0] }
@@ -45,8 +48,24 @@ for (const s of pc.strade) {
       const rel = [t.da[0] - s.da[0], t.da[1] - s.da[1]]
       const along = rel[0] * dir[0] + rel[1] * dir[1]
       if (along >= 0 && along <= len && Math.abs(Math.abs(rel[0] * -dir[1] + rel[1] * dir[0]) - s.larghezza / 2) < 0.6
-        && g.dir[0] * N[lato][0] + g.dir[1] * N[lato][1] < -0.5)
+        && g.dir[0] * N[lato][0] + g.dir[1] * N[lato][1] < -0.5) {
         excl.push([along - t.larghezza / 2 - 0.2, along + t.larghezza / 2 + 0.2])
+        // edifici nell'angolo della strada che si innesta: tolgono spazio anche a questa fila
+        const sulla = [
+          ...ps.postazioni.filter((p) => p.posizione.strada === t.id).map((p) => ({ lato: p.posizione.lato, p: p.posizione.progressiva, m: p.casetta.modello })),
+          ...(pc.monumenti ?? []).filter((m) => m.strada === t.id).map((m) => ({ lato: m.lato, p: m.progressiva, m: m.modello })),
+        ]
+        for (const e of sulla) {
+          const [x0, x1] = FP[e.m]
+          const d = DEPTH[e.m]
+          if (e.p - Math.max(-x0, x1) > ROW_DEPTH) continue
+          const ne = N[e.lato]
+          const verso = -ne[0] * dir[0] - ne[1] * dir[1]
+          if (Math.abs(verso) < 0.5) continue
+          const a = along + verso * (t.larghezza / 2), b = along + verso * (t.larghezza / 2 + d)
+          excl.push([Math.min(a, b) - 0.3, Math.max(a, b) + 0.3])
+        }
+      }
       const rel2 = [s.da[0] - t.da[0], s.da[1] - t.da[1]]
       const a2 = rel2[0] * g.dir[0] + rel2[1] * g.dir[1]
       if (a2 >= 0 && a2 <= g.len && Math.abs(Math.abs(rel2[0] * -g.dir[1] + rel2[1] * g.dir[0]) - t.larghezza / 2) < 0.6)
@@ -63,8 +82,8 @@ for (const s of pc.strade) {
     const riempimenti = []
     for (const [g0, g1] of gaps) {
       const L = g1 - g0
-      if (L < 2.2) continue
-      if (L < 4.4) { riempimenti.push({ p: g0, t: `giardinetto (${L.toFixed(1)} m)` }); continue }
+      if (L < 1.6) continue
+      if (L < 4.4) { riempimenti.push({ p: g0, t: `${L < 2.4 ? 'striscia verde' : 'giardinetto'} (${L.toFixed(1)} m)` }); continue }
       let n = Math.max(1, Math.round(L / 6.2))
       let w = (L - (n - 1) * GAP) / n
       if (w > 7.8 && (L - n * GAP) / (n + 1) >= 4.4) { n++; w = (L - (n - 1) * GAP) / n }

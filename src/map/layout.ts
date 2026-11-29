@@ -152,6 +152,14 @@ function lotto(kind: Lotto['kind'], s: Strada, lato: Lato, p: number, x0: number
   return { kind, strada: s, lato, p, span: [Math.min(e0, e1), Math.max(e0, e1)], origin, normal, rotY, depth }
 }
 
+/** Edifici (postazioni e monumenti) allineati su una strada, con il loro modello. */
+function edificiSu(id: string) {
+  return [
+    ...POSTAZIONI.filter((p) => p.posizione.strada === id).map((p) => ({ lato: p.posizione.lato, p: p.posizione.progressiva, modello: p.casetta.modello })),
+    ...MONUMENTI.filter((m) => m.strada === id).map((m) => ({ lato: m.lato, p: m.progressiva, modello: m.modello })),
+  ]
+}
+
 /** Tratti di una fila di case occupati da altre strade che si innestano. */
 function esclusioni(s: Strada, lato: Lato): [number, number][] {
   const out: [number, number][] = []
@@ -163,7 +171,20 @@ function esclusioni(s: Strada, lato: Lato): [number, number][] {
     const across = Math.abs(rel[0] * -s.dir[1] + rel[1] * s.dir[0])
     if (along >= 0 && along <= s.len && Math.abs(across - s.larghezza / 2) < 0.6) {
       const n = LATO_NORMALE[lato]
-      if (t.dir[0] * n[0] + t.dir[1] * n[1] < -0.5) out.push([along - t.larghezza / 2 - 0.2, along + t.larghezza / 2 + 0.2])
+      if (t.dir[0] * n[0] + t.dir[1] * n[1] < -0.5) {
+        out.push([along - t.larghezza / 2 - 0.2, along + t.larghezza / 2 + 0.2])
+        // un edificio piazzato nell'angolo della strada che si innesta occupa anche
+        // la fascia di questa fila: senza questa esclusione ci finirebbe sopra una casa di contorno
+        for (const e of edificiSu(t.id)) {
+          const fp = STAND_FOOTPRINT[e.modello]
+          if (e.p - Math.max(-fp.x0, fp.x1) > ROW_DEPTH) continue
+          const ne = LATO_NORMALE[e.lato]
+          const verso = -ne[0] * s.dir[0] - ne[1] * s.dir[1]
+          if (Math.abs(verso) < 0.5) continue
+          const a = along + verso * (t.larghezza / 2), b = along + verso * (t.larghezza / 2 + fp.d)
+          out.push([Math.min(a, b) - 0.3, Math.max(a, b) + 0.3])
+        }
+      }
     }
     // s parte dal bordo di t: le sue file iniziano oltre la profondità delle case di t
     const rel2 = [s.a[0] - t.a[0], s.a[1] - t.a[1]]
@@ -213,9 +234,10 @@ export function computeLayout(): Layout {
       if (s.len - 0.3 > cursor) gaps.push([cursor, s.len - 0.3])
       for (const [g0, g1] of gaps) {
         const L = g1 - g0
-        if (L < 2.2) continue
+        if (L < 1.6) continue
         if (L < 4.4) {
-          const l = lotto('garden', s, lato, (g0 + g1) / 2, -L / 2, L / 2, 4)
+          // le strisce strette (angoli, testate) diventano verde profondo quanto le case vicine
+          const l = lotto('garden', s, lato, (g0 + g1) / 2, -L / 2, L / 2, L < 2.4 ? 6 : 4)
           row.push(l)
           continue
         }

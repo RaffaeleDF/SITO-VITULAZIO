@@ -9,7 +9,7 @@
         0
       ],
       "a": [
-        33,
+        48.5,
         0
       ],
       "larghezza": 10,
@@ -53,6 +53,16 @@
     }
   ],
   "monumenti": [
+    {
+      "id": "casa-angolo-agnena",
+      "nome": "Casa d’angolo",
+      "modello": "timpano",
+      "strada": "via-agnena",
+      "lato": "est",
+      "progressiva": 4,
+      "muro": "sabbia",
+      "portone": "noce"
+    },
     {
       "id": "campanile",
       "nome": "Campanile",
