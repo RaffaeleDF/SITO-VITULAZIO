@@ -7,9 +7,12 @@ export function Header() {
   const listOpen = useMap((s) => s.listOpen)
   const night = useMap((s) => s.night)
   const toggleNight = useMap((s) => s.toggleNight)
+  const programOpen = useMap((s) => s.programOpen)
+  const setProgramOpen = useMap((s) => s.setProgramOpen)
   const [menu, setMenu] = useState(false)
   const openList = () => {
     useMap.getState().select(null)
+    setProgramOpen(false)
     setListOpen(!listOpen)
     setMenu(false)
   }
@@ -19,7 +22,17 @@ export function Header() {
       <nav className={`nav ${menu ? 'is-open' : ''}`} aria-label="Navigazione principale">
         <a className="nav-link is-active" href="#" aria-current="page">Mappa</a>
         <button className="nav-link" type="button" onClick={openList} aria-expanded={listOpen}>Postazioni</button>
-        <a className="nav-link is-soon" href="#" aria-disabled="true" title="In arrivo" onClick={(e) => e.preventDefault()}>Programma</a>
+        <button
+          className="nav-link"
+          type="button"
+          aria-expanded={programOpen}
+          onClick={() => {
+            setProgramOpen(!programOpen)
+            setMenu(false)
+          }}
+        >
+          Programma
+        </button>
         <button
           className="nav-link nav-toggle"
           type="button"

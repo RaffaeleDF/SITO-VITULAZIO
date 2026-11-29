@@ -17,6 +17,7 @@ interface MapState {
   hoveredId: string | null
   ready: boolean
   listOpen: boolean
+  programOpen: boolean
   /** vista notturna: luci basse, finestre e luminarie accese */
   night: boolean
   /** porzione di schermo coperta da intestazione e pannelli, in px */
@@ -26,6 +27,7 @@ interface MapState {
   hover: (id: string | null) => void
   setReady: () => void
   setListOpen: (open: boolean) => void
+  setProgramOpen: (open: boolean) => void
   toggleNight: () => void
   setInsets: (i: Insets) => void
   send: (c: CameraCommand) => void
@@ -38,6 +40,7 @@ export const useMap = create<MapState>((set, get) => ({
   hoveredId: null,
   ready: false,
   listOpen: false,
+  programOpen: false,
   night: false,
   insets: { top: 84, right: 0, bottom: 0 },
   command: null,
@@ -48,6 +51,8 @@ export const useMap = create<MapState>((set, get) => ({
   hover: (id) => set({ hoveredId: id }),
   setReady: () => set({ ready: true }),
   setListOpen: (listOpen) => set({ listOpen }),
+  // il programma copre la mappa: aprendolo si chiudono scheda ed elenco
+  setProgramOpen: (programOpen) => set(programOpen ? { programOpen, listOpen: false, selectedId: null } : { programOpen }),
   toggleNight: () => set({ night: !get().night }),
   setInsets: (insets) => {
     const c = get().insets

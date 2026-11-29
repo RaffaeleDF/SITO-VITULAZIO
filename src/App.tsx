@@ -5,6 +5,7 @@ import { Header } from './ui/Header'
 import { Legend } from './ui/Legend'
 import { Loader } from './ui/Loader'
 import { MapControls } from './ui/MapControls'
+import { Programme } from './ui/Programme'
 import { StandList } from './ui/StandList'
 import { StandPanel } from './ui/StandPanel'
 
@@ -15,7 +16,8 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       const s = useMap.getState()
-      if (s.listOpen) s.setListOpen(false)
+      if (s.programOpen) s.setProgramOpen(false)
+      else if (s.listOpen) s.setListOpen(false)
       else if (s.selectedId) s.select(null)
     }
     window.addEventListener('keydown', onKey)
@@ -35,6 +37,7 @@ export function App() {
       <MapControls />
       <StandList />
       <StandPanel />
+      <Programme />
       <Loader />
     </div>
   )

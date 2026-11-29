@@ -504,7 +504,9 @@ function casetta(b: Builder, p: HouseParams): HouseInfo {
   // piano terra: portone con lunetta, due vetrine sotto le tende, insegna illuminata
   portone(b, { w: 2.2, h: 2.8, rise: 0, transom: true, color: p.door, door: p.doorBuilder, frameW: 0.26, studs: true })
   signBoard(b, 2.9, 0.56, [0, 3.33, 0.06], signWood)
-  const pl = plaque(b, [0, 3.33, 0.11], 0.76, 0.44, p.enamel)
+  // senza numero (edificio di contorno messo a mano fra i 'monumenti') l'insegna resta vuota
+  const plPos: V3 = [0, 3.33, 0.11]
+  const pl = p.numbered === false ? plPos : plaque(b, plPos, 0.76, 0.44, p.enamel)
   for (const s of [-1, 1]) {
     b.at([s * 2.25, 1.65, 0], 0, () => {
       windowPart(b, { w: 1.15, h: 1.6, lit: true, frame: p.door })
@@ -571,7 +573,8 @@ function eventoBase(b: Builder, p: HouseParams, o: EventoOpts = {}): HouseInfo {
   const slope = Math.atan2(0.38, cz + 0.3)
   b.box(M.roof(), [5.1, 0.14, Math.hypot(cz + 0.3, 0.38)], [0, cy + 0.44, (cz + 0.3) / 2 - 0.1], [slope, 0, 0])
   b.box(M.ridge(), [5.1, 0.12, 0.17], [0, cy + 0.66, -0.12])
-  const pl = plaque(b, [0, cy, cz + 0.18], 0.8, 0.46, p.enamel)
+  const plPos: V3 = [0, cy, cz + 0.18]
+  const pl = p.numbered === false ? plPos : plaque(b, plPos, 0.8, 0.46, p.enamel)
   garland(b, [
     [-2.35, cy + 0.22, cz + 0.2], [-1.2, cy - 0.14, cz + 0.26], [0, cy - 0.24, cz + 0.28],
     [1.2, cy - 0.14, cz + 0.26], [2.35, cy + 0.22, cz + 0.2],

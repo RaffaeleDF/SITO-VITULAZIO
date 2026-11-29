@@ -197,6 +197,55 @@ svg { display: block; }
 .list-name { font-weight: 600; font-size: 15px; }
 .list-cat { font-size: 12.5px; color: var(--ink-faint); }
 
+/* ---------- programma ---------- */
+.program-scrim {
+  position: absolute; inset: 0; z-index: 18; border: 0; padding: 0; cursor: pointer;
+  background: rgba(38, 25, 13, 0.42); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+  opacity: 0; pointer-events: none; transition: opacity 0.35s;
+}
+.program-scrim.is-open { opacity: 1; pointer-events: auto; }
+.program-card {
+  position: absolute; z-index: 40; left: 50%; top: calc(var(--top) + var(--sat) + 10px);
+  width: min(960px, calc(100% - 48px));
+  max-height: calc(100% - var(--top) - var(--sat) - var(--sab) - 34px);
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow);
+  display: flex; flex-direction: column; overflow: hidden;
+  opacity: 0; transform: translate(-50%, 16px);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s;
+}
+.program-card.is-open { opacity: 1; transform: translate(-50%, 0); }
+.program-head { padding: 26px 60px 10px 28px; }
+.program-head h2 { margin: 2px 0 0; font-family: var(--serif); font-weight: 700; font-size: 28px; line-height: 1.15; }
+.program-days {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 26px;
+  padding: 10px 28px 26px; overflow-y: auto;
+}
+.program-day { display: flex; flex-direction: column; }
+.program-day + .program-day { border-left: 1px solid var(--line); padding-left: 26px; }
+.program-day h3 {
+  display: flex; align-items: baseline; justify-content: center; gap: 7px; margin: 8px 0 14px;
+  padding: 8px 14px; border-radius: 999px; color: #fbf1dc; font-weight: 500; font-size: 13px;
+  background: linear-gradient(135deg, #b8423a, var(--red) 55%, #8a2622);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 6px 14px -8px rgba(120, 30, 20, 0.7);
+}
+.program-day h3 .day-name { font-family: var(--serif); font-weight: 700; font-size: 15px; letter-spacing: 0.01em; }
+.program-day ol { list-style: none; margin: 0; padding: 0; }
+.program-day li { display: flex; gap: 11px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.program-day li:last-child { border-bottom: 0; }
+.ora {
+  flex: none; min-width: 42px; padding-top: 1px; font-size: 13px; font-weight: 700;
+  color: var(--gold); font-variant-numeric: tabular-nums;
+}
+.voce { display: flex; flex-direction: column; gap: 3px; }
+.voce strong { font-size: 15px; font-weight: 600; line-height: 1.25; }
+.dett { font-size: 13px; color: var(--ink-soft); line-height: 1.35; }
+.luogo { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--ink-faint); }
+.luogo svg { width: 13px; height: 13px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.program-note {
+  margin: 16px 0 0; margin-top: auto; padding: 9px 12px; border-radius: 12px; background: #f6ead0;
+  font-size: 12.5px; font-style: italic; color: #8a6a24; text-align: center;
+}
+
 /* ---------- caricamento ---------- */
 .loader {
   position: absolute; inset: 0; z-index: 50; background: var(--bg);
@@ -236,6 +285,15 @@ svg { display: block; }
   }
   .panel.is-open, .list.is-open { transform: none; }
   .list { max-height: 70%; }
+  .program-card {
+    left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 82%;
+    border-radius: 22px 22px 0 0; transform: translateY(100%); padding-bottom: env(safe-area-inset-bottom);
+  }
+  .program-card.is-open { transform: none; }
+  .program-head { padding: 10px 56px 6px 20px; }
+  .program-head h2 { font-size: 23px; }
+  .program-days { grid-template-columns: 1fr; gap: 0; padding: 6px 20px 20px; }
+  .program-day + .program-day { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 14px; }
   .sheet-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: rgba(43, 34, 27, 0.18); margin: 10px auto 0; flex: none; }
   .panel-head { padding: 14px 56px 12px 18px; gap: 14px; }
   .medal { width: 48px; height: 48px; font-size: 19px; }

@@ -1,0 +1,95 @@
+{
+  "_nota": "Programma dell'intrattenimento, ricavato dalla locandina 2026. Separato dal codice: per aggiornarlo basta questo file. 'giorni' va in ordine cronologico, come gli 'eventi' dentro ogni giornata. Campi di ogni voce: 'ora', 'titolo', 'dettaglio' (facoltativo) e 'luogo' (facoltativo). 'nota' compare in corsivo in fondo alla giornata.",
+  "edizione": "10ª edizione · 18-20 dicembre 2026",
+  "titolo": "Programma intrattenimento",
+  "giorni": [
+    {
+      "id": "venerdi-18",
+      "giorno": "Venerdì",
+      "data": "18 dicembre",
+      "eventi": [
+        {
+          "ora": "19:00",
+          "titolo": "Sfilata dei Bambini",
+          "dettaglio": "Angioletti delle scuole"
+        },
+        {
+          "ora": "20:00",
+          "titolo": "Vitularte",
+          "dettaglio": "Gruppo itinerante di musica popolare"
+        },
+        {
+          "ora": "20:30",
+          "titolo": "Luca Rossi",
+          "dettaglio": "Tammorra Solo Tour",
+          "luogo": "Palco Piazza Croce"
+        }
+      ],
+      "nota": "Gli zampognari accompagneranno l'intera serata"
+    },
+    {
+      "id": "sabato-19",
+      "giorno": "Sabato",
+      "data": "19 dicembre",
+      "eventi": [
+        {
+          "ora": "19:00",
+          "titolo": "Alunni dell'IAC Benedetto Croce",
+          "luogo": "Palco Piazza Croce"
+        },
+        {
+          "ora": "20:00",
+          "titolo": "Arianova",
+          "dettaglio": "Gruppo itinerante di musica popolare"
+        },
+        {
+          "ora": "20:00",
+          "titolo": "Cor e Vient",
+          "dettaglio": "Gruppo itinerante di musica popolare"
+        },
+        {
+          "ora": "21:30",
+          "titolo": "Lello Traisci",
+          "dettaglio": "Note e Canti Natalizi della Tradizione",
+          "luogo": "Palco Piazza Croce"
+        }
+      ],
+      "nota": "Gli zampognari accompagneranno l'intera serata"
+    },
+    {
+      "id": "domenica-20",
+      "giorno": "Domenica",
+      "data": "20 dicembre",
+      "eventi": [
+        {
+          "ora": "11:30",
+          "titolo": "Joseph Martone",
+          "dettaglio": "Endeavours",
+          "luogo": "Palco Piazza Croce"
+        },
+        {
+          "ora": "17:00",
+          "titolo": "La Barca di Teseo",
+          "dettaglio": "Gruppo itinerante di musica popolare"
+        },
+        {
+          "ora": "19:00",
+          "titolo": "Germogli",
+          "dettaglio": "Gruppo itinerante di musica popolare"
+        },
+        {
+          "ora": "20:00",
+          "titolo": "Coro Gospel Eyael",
+          "dettaglio": "Gruppo itinerante"
+        },
+        {
+          "ora": "21:00",
+          "titolo": "Roberto Colella",
+          "dettaglio": "Ce sta sempe na via",
+          "luogo": "Piazza Croce"
+        }
+      ],
+      "nota": "Gli zampognari accompagneranno l'intera serata"
+    }
+  ]
+}
