@@ -125,6 +125,37 @@ export function bench(b: Builder, pos: V3, rotY: number) {
   })
 }
 
+/**
+ * Arco di benvenuto a cavallo della strada: due pali in legno, trave con festone
+ * di luci e stella dorata in cima. Asse X locale = larghezza della strada.
+ */
+export function archway(b: Builder, pos: V3, rotY: number, span: number) {
+  b.at(pos, rotY, () => {
+    const h = 4.5, half = span / 2
+    for (const s of [-1, 1]) {
+      const x = s * half
+      b.boxOn(M.stone(C.stoneDark), [0.52, 0.42, 0.52], [x, 0, 0])
+      b.cyl(M.wood(C.woodDark), 0.12, 0.15, h, 8, [x, 0.42 + h / 2, 0])
+      b.box(M.wood(C.wood), [0.46, 0.14, 0.46], [x, h + 0.42, 0])
+      // mensola di raccordo con la trave
+      b.box(M.wood(C.woodDark), [0.7, 0.12, 0.14], [x - s * 0.35, h + 0.18, 0], [0, 0, s * 0.5])
+      b.add(M.foliage(C.pine), new THREE.TorusGeometry(0.3, 0.1, 5, 12), [x, 2.3, 0.22])
+      b.sphere(M.matte(C.red), 0.08, [x, 2.0, 0.3], 0, [1.4, 0.8, 0.6])
+    }
+    const y = h + 0.62
+    b.box(M.wood(C.wood), [span + 0.5, 0.26, 0.3], [0, y, 0])
+    b.box(M.wood(C.woodDark), [span + 0.6, 0.08, 0.38], [0, y + 0.17, 0])
+    garland(b, [
+      [-half, y - 0.16, 0.18], [-half * 0.5, y - 0.62, 0.22], [0, y - 0.76, 0.22],
+      [half * 0.5, y - 0.62, 0.22], [half, y - 0.16, 0.18],
+    ], 0.1)
+    b.at([0, y + 1.0, 0], 0, () => {
+      b.extrude(M.gold(), starShape(0.58, 0.25), 0.1, [0, 0, -0.05], [0, 0, 0], 0.03)
+      b.box(M.wood(C.woodDark), [0.1, 0.5, 0.1], [0, -0.62, 0])
+    })
+  })
+}
+
 /** Pupazzo di neve con cilindro, sciarpa rossa e naso di carota. */
 export function snowman(b: Builder, pos: V3, rotY = 0) {
   b.at(pos, rotY, () => {

@@ -2,8 +2,8 @@ import * as THREE from 'three'
 import { Builder, type BuiltPart, type V3, seeded } from './build/builder'
 import { C, M, MURI, PORTONI } from './build/materials'
 import { STAND_BODY, STAND_FOOTPRINT, STAND_MODELS, fillerEave, fillerHouse } from './build/houses'
-import { bench, bicycle, bigTree, brazier, church, hedge, kiosk, lamp, lightString, pine, shrub, snowman } from './build/decor'
-import { gifts } from './build/props'
+import { archway, bench, bicycle, bigTree, brazier, church, hedge, kiosk, lamp, lightString, pine, shrub, snowman } from './build/decor'
+import { gifts, potTree } from './build/props'
 import {
   type Lato, type Lotto, type Postazione, type Strada, LATO_NORMALE, PUNTI, STRADE, axisPoint, computeLayout, lati, rotFromNormal,
 } from './layout'
@@ -322,6 +322,13 @@ export function buildScene(): SceneData {
     stem = stem ? union(stem, rect) : rect
   }
 
+  // ---- archi di benvenuto alle due testate della strada principale
+  const main0 = STRADE.find(isBar)!
+  for (const p of [2.6, main0.len - 2.6]) {
+    const ax = axisPoint(main0, p)
+    archway(b, [ax[0], 0.15, ax[1]], Math.atan2(-main0.dir[1], main0.dir[0]) + Math.PI / 2, main0.larghezza - 0.8)
+  }
+
   // ---- lampioni e luminarie
   const rnd = seeded(77)
   for (const s of STRADE) {
@@ -341,11 +348,15 @@ export function buildScene(): SceneData {
         if (blockedP(lato, q) || q > s.len - 1) continue
         const ax = axisPoint(s, q)
         lamp(b, [ax[0] - n[0] * (road / 2 + 0.32), 0.15, ax[1] - n[1] * (road / 2 + 0.32)])
-        // un braciere ogni tre lampioni, sul bordo del marciapiede
-        if (flames++ % 3 === 1 && q + 1.8 < s.len - 1) {
+        // ai piedi dei lampioni, a rotazione: braciere acceso, pacchi regalo, abete in vaso
+        if (q + 1.8 < s.len - 1) {
           const bx = axisPoint(s, q + 1.8)
-          brazier(b, [bx[0] - n[0] * (road / 2 + 0.3), 0.15, bx[1] - n[1] * (road / 2 + 0.3)], Math.round(q * 7) + 3)
+          const at: V3 = [bx[0] - n[0] * (road / 2 + 0.3), 0.15, bx[1] - n[1] * (road / 2 + 0.3)]
+          if (flames % 3 === 1) brazier(b, at, Math.round(q * 7) + 3)
+          else if (flames % 3 === 2) gifts(b, at, 3, 0.95, Math.round(q * 11) + 5)
+          else potTree(b, at, 0.95)
         }
+        flames++
       }
     })
     // luminarie tra le facciate opposte
@@ -430,6 +441,9 @@ export function buildScene(): SceneData {
       // un abete su quattro è addobbato: punti di colore anche dietro le case
       if (r < 0.42) pine(b, [px, 0, pz], 2.2 + veg() * 2.2, Math.floor(veg() * 100), veg() < 0.25)
       else if (r < 0.66) shrub(b, [px, 0, pz], 0.45 + veg() * 0.35, Math.floor(veg() * 100))
+      else if (r < 0.672) potTree(b, [px, 0, pz], 0.9 + veg() * 0.3)
+      else if (r < 0.682) snowman(b, [px, 0, pz], veg() * 6)
+      else if (r < 0.692) gifts(b, [px, 0, pz], 3, 1, Math.floor(veg() * 100))
     }
 
   const all = [barR, stemR].reduce(union)

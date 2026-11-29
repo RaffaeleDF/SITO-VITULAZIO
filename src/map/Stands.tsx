@@ -124,6 +124,7 @@ function Marker({ s }: { s: StandRender }) {
   const invalidate = useThree((st) => st.invalidate)
   const ref = useRef<THREE.Group>(null)
   const pop = useRef(1)
+  const night = useMap((st) => st.night)
   const event = s.stand.categoria === 'evento'
   const assoc = s.stand.categoria === 'associazione'
   const face = selected ? C.gold : assoc ? C.goldDark : event ? '#24553d' : '#a8302b'
@@ -148,11 +149,18 @@ function Marker({ s }: { s: StandRender }) {
         <group ref={ref} {...h}>
           <mesh rotation={[Math.PI / 2, 0, 0]}>
             <cylinderGeometry args={[0.5, 0.5, 0.12, 40]} />
-            <meshStandardMaterial color={face} roughness={0.55} metalness={selected || assoc ? 0.6 : 0.05} />
+            {/* di notte il segnaposto si illumina da sé: la mappa resta leggibile */}
+            <meshStandardMaterial
+              color={face}
+              roughness={0.55}
+              metalness={selected || assoc ? 0.6 : 0.05}
+              emissive={face}
+              emissiveIntensity={night ? 0.5 : 0}
+            />
           </mesh>
           <mesh>
             <torusGeometry args={[0.5, 0.065, 10, 48]} />
-            <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} />
+            <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} emissive={C.gold} emissiveIntensity={night ? 0.35 : 0} />
           </mesh>
           <mesh position={[0, -0.64, 0]} rotation={[0, 0, Math.PI]}>
             <coneGeometry args={[0.12, 0.24, 12]} />

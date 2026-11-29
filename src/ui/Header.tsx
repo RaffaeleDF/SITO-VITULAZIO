@@ -5,6 +5,8 @@ import { Logo } from './Logo'
 export function Header() {
   const setListOpen = useMap((s) => s.setListOpen)
   const listOpen = useMap((s) => s.listOpen)
+  const night = useMap((s) => s.night)
+  const toggleNight = useMap((s) => s.toggleNight)
   const [menu, setMenu] = useState(false)
   const openList = () => {
     useMap.getState().select(null)
@@ -18,7 +20,28 @@ export function Header() {
         <a className="nav-link is-active" href="#" aria-current="page">Mappa</a>
         <button className="nav-link" type="button" onClick={openList} aria-expanded={listOpen}>Postazioni</button>
         <a className="nav-link is-soon" href="#" aria-disabled="true" title="In arrivo" onClick={(e) => e.preventDefault()}>Programma</a>
-        <a className="nav-link is-soon" href="#" aria-disabled="true" title="In arrivo" onClick={(e) => e.preventDefault()}>Info</a>
+        <button
+          className="nav-link nav-toggle"
+          type="button"
+          aria-pressed={night}
+          title={night ? 'Torna alla vista di giorno' : 'Guarda il borgo di notte'}
+          onClick={() => {
+            toggleNight()
+            setMenu(false)
+          }}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden>
+            {night ? (
+              <>
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" />
+              </>
+            ) : (
+              <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2z" />
+            )}
+          </svg>
+          {night ? 'Giorno' : 'Notte'}
+        </button>
       </nav>
       <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
         <svg viewBox="0 0 24 24" aria-hidden>

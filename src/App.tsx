@@ -22,8 +22,10 @@ export function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
+  const night = useMap((s) => s.night)
+
   return (
-    <div className="app">
+    <div className={`app ${night ? 'is-night' : ''}`}>
       <main className="map-stage" aria-label="Mappa 3D delle postazioni">
         <MapCanvas />
         <div className="vignette" aria-hidden />

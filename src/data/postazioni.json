@@ -147,14 +147,14 @@
       "id": "vico-del-vimini",
       "numero": 7,
       "nome": "Vico del Vimini",
-      "categoria": "enogastronomia",
+      "categoria": "evento",
       "posizione": {
         "strada": "via-roma",
         "lato": "sud",
         "progressiva": 61
       },
       "casetta": {
-        "modello": "casetta",
+        "modello": "evento",
         "muro": "salvia",
         "portone": "noce"
       },

@@ -54,7 +54,7 @@ function Village({ scene }: { scene: SceneData }) {
 }
 
 /** Plastico: strato di terreno con prato e base color crema, poggiati su un "tavolo". */
-function Plinth({ scene }: { scene: SceneData }) {
+function Plinth({ scene, night }: { scene: SceneData; night: boolean }) {
   const { soil, base, trim, mats } = useMemo(() => {
     const shape = outlineShape(scene.outline)
     const soil = new THREE.ExtrudeGeometry(shape, { depth: PLINTH_SOIL, bevelEnabled: false, curveSegments: 4 })
@@ -90,13 +90,17 @@ function Plinth({ scene }: { scene: SceneData }) {
       <mesh geometry={base} material={[mats.baseMat, mats.baseMat]} receiveShadow castShadow />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -H, 0]} receiveShadow>
         <planeGeometry args={[1400, 1400]} />
-        <meshStandardMaterial color={C.table} roughness={1} />
+        <meshStandardMaterial color={night ? TABLE.night : TABLE.day} roughness={1} />
       </mesh>
     </group>
   )
 }
 
-function Lights({ scene }: { scene: SceneData }) {
+/** Cielo e tavolo del plastico cambiano con l'ora del giorno. */
+const SKY = { day: C.table, night: '#0d1426' }
+const TABLE = { day: C.table, night: '#111a2e' }
+
+function Lights({ scene, night }: { scene: SceneData; night: boolean }) {
   const sun = useRef<THREE.DirectionalLight>(null)
   const { x0, x1, z0, z1 } = scene.bounds
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2
@@ -118,25 +122,25 @@ function Lights({ scene }: { scene: SceneData }) {
   }, [cx, cz, ext])
   return (
     <>
-      <hemisphereLight args={['#fff4e2', '#b3a385', 0.72]} />
+      <hemisphereLight args={night ? ['#41548a', '#0b1220', 0.55] : ['#fff4e2', '#b3a385', 0.72]} />
       <directionalLight
         ref={sun}
         position={[cx + dir.x * 150, dir.y * 150, cz + dir.z * 150]}
-        intensity={3.3}
-        color="#ffeed4"
+        intensity={night ? 0.8 : 3.3}
+        color={night ? '#b4c6ef' : '#ffeed4'}
         castShadow
         shadow-mapSize={quality === 'high' ? [4096, 4096] : [2048, 2048]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.035}
         shadow-radius={quality === 'high' ? 3 : 2}
       />
-      <directionalLight position={[cx + 80, 40, cz - 10]} intensity={0.45} color="#e9eefc" />
+      <directionalLight position={[cx + 80, 40, cz - 10]} intensity={night ? 0.12 : 0.45} color={night ? '#7f94cf' : '#e9eefc'} />
     </>
   )
 }
 
 /** Scena statica: le ombre vengono calcolate una sola volta. */
-function StaticRendering() {
+function StaticRendering({ night }: { night: boolean }) {
   const gl = useThree((s) => s.gl)
   const scene = useThree((s) => s.scene)
   const setReady = useMap((s) => s.setReady)
@@ -145,7 +149,6 @@ function StaticRendering() {
     const pmrem = new THREE.PMREMGenerator(gl)
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
     scene.environment = env
-    scene.environmentIntensity = 0.4
     gl.shadowMap.autoUpdate = false
     gl.shadowMap.needsUpdate = true
     return () => {
@@ -153,6 +156,10 @@ function StaticRendering() {
       pmrem.dispose()
     }
   }, [gl, scene])
+  // di notte l'ambiente riflesso quasi si spegne: restano accese solo finestre e luminarie
+  useEffect(() => {
+    scene.environmentIntensity = night ? 0.1 : 0.4
+  }, [scene, night])
   useFrame(() => {
     frames.current++
     if (frames.current === 2) setReady()
@@ -166,21 +173,23 @@ function StaticRendering() {
   return null
 }
 
-function Effects() {
+function Effects({ night }: { night: boolean }) {
   const high = quality === 'high'
   return (
     <EffectComposer multisampling={0} frameBufferType={THREE.HalfFloatType}>
-      <N8AO aoRadius={1.4} distanceFalloff={0.8} intensity={high ? 4 : 3.2} color="#2b1d12" quality={high ? 'medium' : 'performance'} halfRes={!high} />
-      <Bloom mipmapBlur intensity={0.7} luminanceThreshold={1.35} luminanceSmoothing={0.2} radius={0.55} />
+      <N8AO aoRadius={1.4} distanceFalloff={0.8} intensity={night ? 2.4 : high ? 4 : 3.2} color={night ? '#070c18' : '#2b1d12'} quality={high ? 'medium' : 'performance'} halfRes={!high} />
+      {/* di notte la soglia del bloom scende: si accendono lanterne, vetrine e luminarie */}
+      <Bloom mipmapBlur intensity={night ? 1.45 : 0.7} luminanceThreshold={night ? 0.42 : 1.35} luminanceSmoothing={night ? 0.32 : 0.2} radius={night ? 0.72 : 0.55} />
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
-      <BrightnessContrast brightness={-0.015} contrast={0.07} />
-      <HueSaturation saturation={0.02} />
+      <BrightnessContrast brightness={night ? 0.02 : -0.015} contrast={night ? 0.03 : 0.07} />
+      <HueSaturation saturation={night ? -0.04 : 0.02} />
       <SMAA />
     </EffectComposer>
   )
 }
 
 export function MapCanvas() {
+  const night = useMap((s) => s.night)
   const scene = useMemo(() => {
     const t0 = performance.now()
     const s = buildScene()
@@ -207,14 +216,14 @@ export function MapCanvas() {
         gl.toneMapping = THREE.NoToneMapping
       }}
     >
-      <color attach="background" args={[C.table]} />
-      <StaticRendering />
-      <Lights scene={scene} />
-      <Plinth scene={scene} />
+      <color attach="background" args={[night ? SKY.night : SKY.day]} />
+      <StaticRendering night={night} />
+      <Lights scene={scene} night={night} />
+      <Plinth scene={scene} night={night} />
       <Village scene={scene} />
       <Stands scene={scene} />
       <CameraRig scene={scene} />
-      <Effects />
+      <Effects night={night} />
     </Canvas>
   )
 }
