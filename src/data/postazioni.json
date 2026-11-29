@@ -238,10 +238,15 @@
         "Mostra fotografica d’autore"
       ],
       "foto": [
-        { "src": "foto/mostra/arco.jpg", "titolo": "Il vicolo sotto l’arco" },
-        { "src": "foto/mostra/corte.jpg", "titolo": "La corte con il limone" },
-        { "src": "foto/mostra/vico-35.jpg", "titolo": "Vico 35" },
-        { "src": "foto/mostra/sera.jpg", "titolo": "Il paese di sera" }
+        { "src": "foto/mostra/firenze.jpg", "titolo": "Vico Firenze" },
+        { "src": "foto/mostra/arezzo.jpg", "titolo": "Vico Arezzo" },
+        { "src": "foto/mostra/flacco.jpg", "titolo": "Vico Flacco" },
+        { "src": "foto/mostra/1.jpg", "titolo": "1" },
+        { "src": "foto/mostra/2.jpg", "titolo": "2" },
+        { "src": "foto/mostra/3.jpg", "titolo": "3" },
+        { "src": "foto/mostra/4.jpg", "titolo": "4" },
+        { "src": "foto/mostra/5.jpg", "titolo": "5" },
+        { "src": "foto/mostra/6.jpg", "titolo": "6" }
       ]
     },
     {
@@ -382,7 +387,7 @@
         "portone": "noce"
       },
       "modello3d": null,
-      "descrizione": "Ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
+      "descrizione": "Vitulazio ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
       "menu": []
     }
   ]
