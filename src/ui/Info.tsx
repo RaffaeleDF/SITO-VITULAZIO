@@ -39,13 +39,17 @@ export function Info() {
 
         <section>
           <h3>{info.beneficenza.titolo}</h3>
-          <div className="info-numero">
-            <strong>{info.beneficenza.numero}</strong>
-            <span>{info.beneficenza.etichetta}</span>
+          <div className="info-beneficenza">
+            <div className="info-numero">
+              <strong>{info.beneficenza.numero}</strong>
+              <span>{info.beneficenza.etichetta}</span>
+            </div>
+            <div className="info-testi">
+              {info.beneficenza.paragrafi.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
           </div>
-          {info.beneficenza.paragrafi.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
           <ul className="info-fondazioni">
             {info.beneficenza.fondazioni.map((f) => (
               <li key={f.nome}>

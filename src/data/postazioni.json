@@ -123,8 +123,8 @@
         "Laboratorio in midollino con Duo Creativo"
       ],
       "foto": [
-        { "src": "foto/midollino/stella.jpg", "titolo": "Orologio Piazza Croce" },
-        { "src": "foto/midollino/cestino.jpg", "titolo": "Vico Firenze" }
+        { "src": "foto/midollino/stella.jpg", "titolo": "Stella in midollino" },
+        { "src": "foto/midollino/cestino.jpg", "titolo": "Lavorazioni artigianali del midollino" }
       ]
       
     },
@@ -149,6 +149,10 @@
       "attivita": [
         "Incontro con Babbo Natale",
         "Foto ricordo dell’evento"
+      ],
+      "foto": [
+        { "src": "foto/babbo/babbo1.jpg", "titolo": "La casa di Babbo Natale" },
+        { "src": "foto/babbo/babbo2.jpg", "titolo": "La Poltrona dei desideri" }
       ]
     },
     {
@@ -194,6 +198,10 @@
       "menu": [],
        "attivita": [
         "Lavorazioni in vimini live"
+      ],
+        "foto": [
+        { "src": "foto/vimini/cesto.jpg", "titolo": "Cestino di vimini" },
+        { "src": "foto/vimini/vico.jpg", "titolo": "L'angolo' del vimini" }
       ]
     },
     {
@@ -376,8 +384,8 @@
         "Scene della Natività con i figuranti del paese"
       ],
       "foto": [
-        { "src": "foto/presepe/lavori.jpg"},
-        { "src": "foto/presepe/natività.jpg"}
+        { "src": "foto/presepe/lavori.jpg", "titolo": "L'angolo del bucato"},
+        { "src": "foto/presepe/natività.jpg", "titolo": "La culla di paglia"}
       ]
     },
     {
