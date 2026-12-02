@@ -9,8 +9,9 @@ npm run dev      # sviluppo su http://localhost:5173
 npm run build    # sito statico in dist/ (percorsi relativi, pubblicabile anche in una sottocartella)
 ```
 
-Parametro facoltativo: `?qualita=alta` oppure `?qualita=bassa` forza il livello grafico
-(di default è automatico: bassa qualità su schermi piccoli o dispositivi con pochi core).
+La qualità grafica è una sola, uguale su tutti i dispositivi: niente livelli né riduzioni
+automatiche. La scena è statica (ombre calcolate una volta sola, rendering solo su richiesta),
+quindi il costo per fotogramma resta basso anche su smartphone.
 
 ## Dove stanno i dati
 

@@ -121,7 +121,12 @@
       "menu": [],
       "attivita": [
         "Laboratorio in midollino con Duo Creativo"
+      ],
+      "foto": [
+        { "src": "foto/midollino/stella.jpg", "titolo": "Orologio Piazza Croce" },
+        { "src": "foto/midollino/cestino.jpg", "titolo": "Vico Firenze" }
       ]
+      
     },
     {
       "id": "casa-babbo-natale",
@@ -369,6 +374,10 @@
       "attivita": [
         "Presepe vivente nel cortile",
         "Scene della Natività con i figuranti del paese"
+      ],
+      "foto": [
+        { "src": "foto/presepe/lavori.jpg"},
+        { "src": "foto/presepe/natività.jpg"}
       ]
     },
     {
@@ -412,7 +421,7 @@
         "portone": "noce"
       },
       "modello3d": null,
-      "descrizione": "Vitulazio ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
+      "descrizione": "Vitulazio Ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
       "menu": []
     }
   ]

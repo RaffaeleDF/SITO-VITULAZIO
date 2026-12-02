@@ -505,14 +505,6 @@ export function balcony(b: Builder, w: number, depth: number, y: number) {
   }
 }
 
-/** Colonna in pietra con base e capitello. */
-export function column(b: Builder, pos: V3, h: number) {
-  const [x, y, z] = pos
-  b.boxOn(M.stone(C.stoneDark), [0.42, 0.18, 0.42], [x, y, z])
-  b.cyl(M.stone(), 0.14, 0.16, h - 0.4, 10, [x, y + 0.18 + (h - 0.4) / 2, z])
-  b.boxOn(M.stone(), [0.4, 0.22, 0.4], [x, y + h - 0.22, z])
-}
-
 /** Semplice porta di servizio per retri e case di contorno. */
 export function plainDoor(b: Builder, w: number, h: number, color: string) {
   b.box(M.trim(), [w + 0.24, h + 0.12, 0.06], [0, h / 2 + 0.06, 0.02])

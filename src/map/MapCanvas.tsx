@@ -12,16 +12,7 @@ import { FONT_LABELS, FONT_NUMBERS } from './fonts'
 import { PLINTH_BASE, PLINTH_SOIL, type SceneData, buildScene, outlineShape } from './scene'
 import { Stands } from './Stands'
 
-const quality = (() => {
-  if (typeof window === 'undefined') return 'high'
-  const q = new URLSearchParams(window.location.search).get('qualita')
-  if (q === 'bassa' || q === 'alta') return q === 'alta' ? 'high' : 'low'
-  const small = Math.min(window.innerWidth, window.innerHeight) < 700
-  const cores = navigator.hardwareConcurrency ?? 4
-  return small || cores <= 4 ? 'low' : 'high'
-})()
-
-function Village({ scene }: { scene: SceneData }) {
+function Village({ scene, night }: { scene: SceneData; night: boolean }) {
   return (
     <group>
       {scene.parts.map((p) => (
@@ -41,8 +32,9 @@ function Village({ scene }: { scene: SceneData }) {
           rotation={l.ground !== undefined ? [-Math.PI / 2, 0, l.ground] : [0, l.rotY, 0]}
           fontSize={l.size}
           letterSpacing={l.ground !== undefined ? 0.28 : 0}
-          color={l.color}
-          fillOpacity={l.ground !== undefined ? 0.85 : 1}
+          /* i nomi delle vie sono scritti sul selciato: di notte il bruno sparisce, servono chiari */
+          color={l.ground !== undefined && night ? '#eef3ff' : l.color}
+          fillOpacity={l.ground !== undefined ? (night ? 0.92 : 0.85) : 1}
           anchorX="center"
           anchorY="middle"
         >
@@ -129,10 +121,10 @@ function Lights({ scene, night }: { scene: SceneData; night: boolean }) {
         intensity={night ? 0.8 : 3.3}
         color={night ? '#b4c6ef' : '#ffeed4'}
         castShadow
-        shadow-mapSize={quality === 'high' ? [4096, 4096] : [2048, 2048]}
+        shadow-mapSize={[4096, 4096]}
         shadow-bias={-0.0004}
         shadow-normalBias={0.035}
-        shadow-radius={quality === 'high' ? 3 : 2}
+        shadow-radius={3}
       />
       <directionalLight position={[cx + 80, 40, cz - 10]} intensity={night ? 0.12 : 0.45} color={night ? '#7f94cf' : '#e9eefc'} />
     </>
@@ -174,10 +166,22 @@ function StaticRendering({ night }: { night: boolean }) {
 }
 
 function Effects({ night }: { night: boolean }) {
-  const high = quality === 'high'
   return (
     <EffectComposer multisampling={0} frameBufferType={THREE.HalfFloatType}>
-      <N8AO aoRadius={1.4} distanceFalloff={0.8} intensity={night ? 2.4 : high ? 4 : 3.2} color={night ? '#070c18' : '#2b1d12'} quality={high ? 'medium' : 'performance'} halfRes={!high} />
+      {/*
+       * L'occlusione ambientale è l'effetto più costoso della scena: a piena risoluzione
+       * da sola pesa più di tutto il resto messo insieme. `halfRes` la calcola a metà
+       * risoluzione e la riporta a dimensione piena tenendo conto della profondità:
+       * a schermo è indistinguibile, ma il tempo per fotogramma si dimezza.
+       */}
+      <N8AO
+        aoRadius={1.4}
+        distanceFalloff={0.8}
+        intensity={night ? 2.4 : 4}
+        color={night ? '#070c18' : '#2b1d12'}
+        quality="medium"
+        halfRes
+      />
       {/* di notte la soglia del bloom scende: si accendono lanterne, vetrine e luminarie */}
       <Bloom mipmapBlur intensity={night ? 1.45 : 0.7} luminanceThreshold={night ? 0.42 : 1.35} luminanceSmoothing={night ? 0.32 : 0.2} radius={night ? 0.72 : 0.55} />
       <ToneMapping mode={ToneMappingMode.NEUTRAL} />
@@ -208,7 +212,7 @@ export function MapCanvas() {
       orthographic
       shadows="percentage"
       frameloop="demand"
-      dpr={quality === 'high' ? [1, 2] : [1, 1.5]}
+      dpr={[1, 2]}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
       camera={{ near: 1, far: 2000, zoom: 8, position: [200, 200, 200] }}
       onPointerMissed={onMissed}
@@ -220,10 +224,12 @@ export function MapCanvas() {
       <StaticRendering night={night} />
       <Lights scene={scene} night={night} />
       <Plinth scene={scene} night={night} />
-      <Village scene={scene} />
+      <Village scene={scene} night={night} />
       <Stands scene={scene} />
       <CameraRig scene={scene} />
       <Effects night={night} />
     </Canvas>
   )
 }
+
+// diagnostica temporanea

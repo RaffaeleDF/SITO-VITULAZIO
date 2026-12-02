@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { Builder, type V3, seeded, starShape } from './builder'
 import { C, M, MURI } from './materials'
 import {
-  awning, balcony, band, banner, chimney, column, cornice, festoonRun, gableBody, gableRoof, garland, hipRoof,
+  awning, balcony, band, banner, chimney, cornice, festoonRun, gableBody, gableRoof, garland, hipRoof,
   pilasters, plainDoor, plaque, portone, quoins, signBoard, wallLantern, windowPart, wreath, zoccolo,
 } from './parts'
 import { crates, gifts, potTree } from './props'
@@ -20,12 +20,9 @@ import { pine, santa, sleigh } from './decor'
  *   'evento' / 'eventoCorte' -> attrazioni ed eventi (timpano alto sulla strada, tettoia, rosone, stendardi)
  *   'sede'                   -> sede dell'associazione (facciata civica con balcone e frontone)
  * 'babbo' resta il modello dedicato alla Casa di Babbo Natale, 'campanile' ai monumenti senza numero.
- * I modelli 'corte', 'timpano', 'bottega', 'torretta', 'portico', 'mostra' e 'oratorio' restano
- * disponibili (monumenti, varianti future) ma non sono più usati dagli stand.
+ * 'timpano' serve alle case senza numero messe a mano fra i 'monumenti'.
  */
-export type StandModel =
-  | 'casetta' | 'evento' | 'eventoCorte' | 'sede' | 'babbo' | 'campanile'
-  | 'corte' | 'timpano' | 'bottega' | 'torretta' | 'portico' | 'oratorio' | 'mostra'
+export type StandModel = 'casetta' | 'evento' | 'eventoCorte' | 'sede' | 'babbo' | 'timpano' | 'campanile'
 
 export interface HouseParams {
   wall: string
@@ -63,14 +60,8 @@ export const STAND_FOOTPRINT: Record<StandModel, Footprint> = {
   casetta: { x0: -3.4, x1: 3.4, d: 6.4 },
   evento: { x0: -3.6, x1: 3.6, d: 6.8 },
   eventoCorte: { x0: -8.6, x1: 3.6, d: 6.8 },
-  corte: { x0: -3.6, x1: 3.6, d: 6.6 },
   timpano: { x0: -3.0, x1: 3.0, d: 7.0 },
-  bottega: { x0: -3.3, x1: 3.3, d: 6.2 },
-  torretta: { x0: -2.8, x1: 2.8, d: 6.0 },
-  portico: { x0: -3.4, x1: 3.4, d: 6.4 },
   babbo: { x0: -9.0, x1: 3.3, d: 6.4 },
-  oratorio: { x0: -7.6, x1: 3.2, d: 8.6 },
-  mostra: { x0: -3.8, x1: 3.8, d: 6.6 },
   sede: { x0: -3.4, x1: 3.4, d: 7.0 },
   campanile: { x0: -2.1, x1: 2.1, d: 4.2 },
 }
@@ -80,14 +71,8 @@ export const STAND_BODY: Record<StandModel, { x0: number; x1: number; eave: numb
   casetta: { x0: -3.4, x1: 3.4, eave: 6.3 },
   evento: { x0: -3.6, x1: 3.6, eave: 5.9 },
   eventoCorte: { x0: -3.6, x1: 3.6, eave: 5.9 },
-  corte: { x0: -3.6, x1: 3.6, eave: 6.85 },
   timpano: { x0: -3.0, x1: 3.0, eave: 6.6 },
-  bottega: { x0: -3.3, x1: 3.3, eave: 4.45 },
-  torretta: { x0: -2.8, x1: 2.8, eave: 6.55 },
-  portico: { x0: -3.4, x1: 3.4, eave: 5.6 },
   babbo: { x0: -3.3, x1: 3.3, eave: 4.4 },
-  oratorio: { x0: -3.2, x1: 3.2, eave: 6.4 },
-  mostra: { x0: -3.8, x1: 3.8, eave: 6.9 },
   sede: { x0: -3.4, x1: 3.4, eave: 7.1 },
   campanile: { x0: -2.1, x1: 2.1, eave: 8.6 },
 }
@@ -109,31 +94,6 @@ function win(b: Builder, x: number, y: number, o: Parameters<typeof windowPart>[
 }
 
 // ---------------------------------------------------------------------------
-
-function corte(b: Builder, p: HouseParams): HouseInfo {
-  const w = 7.2, d = 6.6, G = 3.95, H = G + 2.9, pitch = deg(27)
-  gableBody(b, p.wall, w, d, H, pitch, 'x')
-  zoccolo(b, w, d, 0.55)
-  quoins(b, w, d, 0.55, H - 0.2)
-  band(b, w, d, G)
-  cornice(b, w, d, H, false)
-  const top = portone(b, { w: 2.3, h: 3.05, rise: 1.15, color: p.door, studs: true, lanterns: true, door: p.doorBuilder })
-  const pl = plaque(b, [0, top + 0.3, 0.02], 0.83, 0.47, p.enamel)
-  for (const s of [-1, 1]) win(b, s * 2.55, 1.8, { w: 0.85, h: 1.2, grille: true })
-  for (const x of [-2.2, 0, 2.2]) win(b, x, G + 1.35, { w: 0.85, h: 1.45, shutters: true, lit: x === 0, flowers: x !== 0 })
-  const ridge = gableRoof(b, { span: d, length: w, eaveY: H, pitch, axis: 'x', center: [0, -d / 2] })
-  chimney(b, [2.0, H + 0.6, -d * 0.74], 1.7, p.wall)
-  onBack(b, d, () => {
-    for (const x of [-2.2, 2.2]) win(b, x, 1.8, { w: 0.8, h: 1.1 })
-    for (const x of [-2.2, 0, 2.2]) win(b, x, G + 1.35, { w: 0.8, h: 1.35, shutters: true, lit: x === 2.2 })
-  })
-  for (const s of [-1, 1] as const)
-    onSide(b, s, w, d, () => {
-      win(b, 0, G + 1.35, { w: 0.75, h: 1.3, shutters: true })
-      win(b, 0, H + 0.75, { w: 0.5, h: 0.5, sill: false })
-    })
-  return { plaque: pl, plaqueSize: 0.38, top: ridge + 0.6 }
-}
 
 function timpano(b: Builder, p: HouseParams): HouseInfo {
   const w = 6.0, d = 7.0, G = 3.85, H = G + 2.75, pitch = deg(32)
@@ -169,104 +129,6 @@ function timpano(b: Builder, p: HouseParams): HouseInfo {
       win(b, 0, 1.8, { w: 0.78, h: 1.1, grille: true })
     })
   return { plaque: pl, plaqueSize: 0.35, top: ridge }
-}
-
-function bottega(b: Builder, p: HouseParams): HouseInfo {
-  const w = 6.6, d = 6.2, H = 4.45, pitch = deg(27)
-  zoccolo(b, w, d, 0.45)
-  b.boxOn(M.wall(p.wall), [w, H, d], [0, 0, -d / 2])
-  pilasters(b, w, d, 0.45, H - 0.3, C.trim)
-  cornice(b, w, d, H)
-  portone(b, { w: 2.3, h: 3.0, rise: 0, transom: true, color: p.door, door: p.doorBuilder, frameW: 0.26 })
-  // insegna in legno con la targa
-  b.box(M.wood(C.woodDark), [3.0, 0.52, 0.08], [0, 3.66, 0.05])
-  b.box(M.gold(), [3.06, 0.04, 0.1], [0, 3.94, 0.05])
-  b.box(M.gold(), [3.06, 0.04, 0.1], [0, 3.38, 0.05])
-  const pl = plaque(b, [0, 3.66, 0.1], 0.78, 0.45, p.enamel)
-  for (const s of [-1, 1]) {
-    b.at([s * 2.2, 1.6, 0], 0, () => {
-      windowPart(b, { w: 1.2, h: 1.7, lit: true, frame: p.door })
-      awning(b, 1.75, 0.85, 1.42, s < 0 ? C.red : C.pine, C.white)
-    })
-  }
-  const ridge = hipRoof(b, { w, d, eaveY: H, pitch, center: [0, -d / 2] })
-  chimney(b, [-1.9, H + 0.4, -d * 0.62], 1.3, p.wall)
-  onBack(b, d, () => {
-    for (const x of [-2.1, 2.1]) win(b, x, 1.9, { w: 0.85, h: 1.15, shutters: true })
-  })
-  for (const s of [-1, 1] as const) onSide(b, s, w, d, () => win(b, 0, 1.9, { w: 0.85, h: 1.15, shutters: true, lit: s > 0 }))
-  return { plaque: pl, plaqueSize: 0.35, top: ridge }
-}
-
-function torretta(b: Builder, p: HouseParams): HouseInfo {
-  const w = 5.6, d = 6.0, G = 3.7, H = G + 2.85, pitch = deg(30)
-  zoccolo(b, w, d, 0.5)
-  b.boxOn(M.wall(p.wall), [w, H, d], [0, 0, -d / 2])
-  quoins(b, w, d, 0.5, H - 0.3)
-  band(b, w, d, G - 0.05)
-  cornice(b, w, d, H)
-  portone(b, { w: 2.1, h: 2.85, rise: 1.05, color: p.door, door: p.doorBuilder, lanterns: false, studs: true })
-  balcony(b, 2.7, 0.9, G)
-  b.at([0, G + 1.12, 0], 0, () => windowPart(b, { w: 1.0, h: 2.0, shutters: true, lit: true, sill: false }))
-  const pl = plaque(b, [0, G + 0.6, 0.86], 0.78, 0.42, p.enamel)
-  garland(b, [[-1.35, G + 0.98, 0.88], [-0.7, G + 0.72, 0.92], [0, G + 0.66, 0.93], [0.7, G + 0.72, 0.92], [1.35, G + 0.98, 0.88]], 0.07)
-  for (const s of [-1, 1]) {
-    win(b, s * 1.9, 1.7, { w: 0.62, h: 1.05, grille: true })
-    win(b, s * 1.9, G + 1.3, { w: 0.62, h: 1.3, flowers: true })
-  }
-  const ridge = hipRoof(b, { w, d, eaveY: H, pitch, center: [0, -d / 2] })
-  chimney(b, [1.5, H + 0.6, -d * 0.66], 1.5, p.wall)
-  onBack(b, d, () => {
-    for (const x of [-1.5, 1.5]) win(b, x, G + 1.3, { w: 0.8, h: 1.35, shutters: true, lit: x < 0 })
-  })
-  for (const s of [-1, 1] as const)
-    onSide(b, s, w, d, () => {
-      win(b, 0, G + 1.3, { w: 0.78, h: 1.35, shutters: true })
-      win(b, 0, 1.75, { w: 0.7, h: 1.05, grille: true })
-    })
-  return { plaque: pl, plaqueSize: 0.33, top: ridge }
-}
-
-function portico(b: Builder, p: HouseParams): HouseInfo {
-  const w = 6.8, d = 6.4, H = 5.6, pitch = deg(30)
-  gableBody(b, p.wall, w, d, H, pitch, 'x')
-  zoccolo(b, w, d, 0.5)
-  pilasters(b, w, d, 0.5, H)
-  cornice(b, w, d, H, false)
-  portone(b, { w: 2.1, h: 2.8, rise: 1.05, color: p.door, door: p.doorBuilder, studs: true, keystone: true })
-  // portico su due colonne
-  const cz = 1.2, ch = 3.35
-  b.boxOn(M.stone(C.stoneDark), [4.3, 0.12, 1.5], [0, 0, 0.72])
-  for (const s of [-1, 1]) {
-    column(b, [s * 1.8, 0.12, cz], ch)
-    b.box(M.wood(C.woodDark), [0.22, 0.24, cz], [s * 1.8, 3.4, cz / 2])
-  }
-  b.box(M.wood(C.woodDark), [4.2, 0.3, 0.34], [0, 3.6, cz])
-  const slope = Math.atan2(0.45, 1.55)
-  b.box(M.roof(), [4.7, 0.14, Math.hypot(1.55, 0.45)], [0, 4.0, 0.76], [slope, 0, 0])
-  b.box(M.ridge(), [4.7, 0.12, 0.16], [0, 4.26, 0.04])
-  const pl = plaque(b, [0, 3.6, cz + 0.17], 0.73, 0.42, p.enamel)
-  garland(b, [[-2.0, 3.78, cz + 0.2], [-1.1, 3.42, cz + 0.26], [-0.45, 3.36, cz + 0.26]], 0.07)
-  garland(b, [[0.45, 3.36, cz + 0.26], [1.1, 3.42, cz + 0.26], [2.0, 3.78, cz + 0.2]], 0.07)
-  for (const s of [-1, 1]) {
-    win(b, s * 2.55, 1.75, { w: 0.68, h: 1.1, shutters: false, grille: true })
-    win(b, s * 1.55, 4.8, { w: 0.62, h: 0.62, lit: s > 0 })
-  }
-  const ridge = gableRoof(b, { span: d, length: w, eaveY: H, pitch, axis: 'x', center: [0, -d / 2] })
-  chimney(b, [-2.1, H + 0.5, -d * 0.72], 1.5, p.wall)
-  onBack(b, d, () => {
-    for (const x of [-2.2, 2.2]) win(b, x, 1.8, { w: 0.8, h: 1.1, shutters: true })
-    for (const x of [-1.4, 1.4]) win(b, x, 4.6, { w: 0.7, h: 0.8, lit: x > 0 })
-  })
-  for (const s of [-1, 1] as const)
-    onSide(b, s, w, d, () => {
-      win(b, 0, 1.8, { w: 0.78, h: 1.1, shutters: true })
-      b.at([0, H + 0.9, 0], 0, () => {
-        b.add(M.trim(), new THREE.TorusGeometry(0.3, 0.07, 6, 18), [0, 0, 0.04])
-        b.cyl(M.glass(false), 0.29, 0.29, 0.04, 18, [0, 0, 0], [HP, 0, 0])
-      })
-    })
-  return { plaque: pl, plaqueSize: 0.33, top: ridge }
 }
 
 function babbo(b: Builder, p: HouseParams): HouseInfo {
@@ -313,57 +175,6 @@ function babbo(b: Builder, p: HouseParams): HouseInfo {
   return { plaque: pl, plaqueSize: 0.35, top: ridge + 0.2 }
 }
 
-function oratorio(b: Builder, p: HouseParams): HouseInfo {
-  const w = 6.4, d = 8.6, H = 6.4, pitch = deg(28)
-  const apex = gableBody(b, p.wall, w, d, H, pitch, 'z')
-  zoccolo(b, w, d, 0.6)
-  pilasters(b, w, d, 0.6, H)
-  for (const s of [-1, 1]) b.box(M.trim(), [0.4, H - 0.6, 0.07], [s * 1.75, 0.6 + (H - 0.6) / 2, 0.035])
-  for (const z of [0, -d]) b.box(M.trim(), [w + 0.4, 0.24, 0.34], [0, H - 0.02, z])
-  for (const x of [-w / 2, w / 2]) b.box(M.trim(), [0.34, 0.24, d + 0.4], [x, H - 0.02, -d / 2])
-  const ridge = gableRoof(b, { span: w, length: d, eaveY: H + 0.1, pitch, axis: 'z', center: [0, -d / 2], gableOverhang: 0.4, color: C.roofAlt })
-  const top = portone(b, { w: 2.3, h: 3.35, rise: 1.15, color: p.door, door: p.doorBuilder, studs: true, wreath: true })
-  const pl = plaque(b, [0, top + 0.3, 0.02], 0.73, 0.4, p.enamel)
-  // rosone
-  b.at([0, 5.15, 0], 0, () => {
-    b.add(M.trim(), new THREE.TorusGeometry(0.64, 0.1, 6, 24), [0, 0, 0.05])
-    b.cyl(M.glass(true), 0.62, 0.62, 0.04, 24, [0, 0, 0], [HP, 0, 0])
-    for (let i = 0; i < 6; i++) b.box(M.trim(), [1.22, 0.04, 0.05], [0, 0, 0.05], [0, 0, (i * Math.PI) / 6])
-    b.cyl(M.trim(), 0.12, 0.12, 0.08, 12, [0, 0, 0.05], [HP, 0, 0])
-  })
-  // campanile a vela
-  b.at([0, apex - 0.3, -0.25], 0, () => {
-    const s = new THREE.Shape([
-      new THREE.Vector2(-0.8, 0), new THREE.Vector2(0.8, 0), new THREE.Vector2(0.8, 1.55),
-      new THREE.Vector2(0, 2.05), new THREE.Vector2(-0.8, 1.55),
-    ])
-    const hole = new THREE.Path()
-    hole.moveTo(-0.36, 0.45)
-    hole.lineTo(0.36, 0.45)
-    hole.lineTo(0.36, 1.05)
-    hole.absarc(0, 1.05, 0.36, 0, Math.PI, false)
-    hole.lineTo(-0.36, 0.45)
-    s.holes.push(hole)
-    b.extrude(M.wall(p.wall), s, 0.36, [0, 0, -0.18])
-    b.box(M.trim(), [1.75, 0.12, 0.46], [0, 0.4, 0])
-    b.cyl(M.matte(C.bronze), 0.08, 0.26, 0.42, 10, [0, 0.95, 0])
-    b.sphere(M.matte(C.bronze), 0.08, [0, 1.17, 0], 0)
-    b.box(M.gold(), [0.06, 0.5, 0.06], [0, 2.3, 0])
-    b.box(M.gold(), [0.3, 0.06, 0.06], [0, 2.4, 0])
-  })
-  for (const s of [-1, 1] as const)
-    onSide(b, s, w, d, () => {
-      for (const x of [-2.2, 2.2]) win(b, x, 3.4, { w: 0.72, h: 1.8, arch: true, lit: true, sill: true })
-    })
-  onBack(b, d, () => win(b, 0, 3.4, { w: 0.8, h: 1.6, arch: true, lit: true }))
-  // corte del presepe (verso -X locale)
-  b.at([-w / 2 - 2.35, 0, -2.0], 0, () => capanna(b))
-  // muretto della corte
-  b.boxOn(M.stone(), [4.3, 0.55, 0.3], [-w / 2 - 2.2, 0, -0.15])
-  b.boxOn(M.trim(), [4.4, 0.08, 0.36], [-w / 2 - 2.2, 0.55, -0.15])
-  return { plaque: pl, plaqueSize: 0.33, top: Math.max(apex + 1.9, ridge) }
-}
-
 /** Capanna del presepe con stella cometa. */
 function capanna(b: Builder) {
   const wood = M.wood(C.wood)
@@ -393,32 +204,6 @@ function figure(b: Builder, pos: V3, robe: string, veil: string) {
   b.cyl(M.matte(robe, true), 0.16, 0.3, 1.0, 8, [x, y + 0.5, z])
   b.sphere(M.matte(C.skin), 0.15, [x, y + 1.12, z], 1)
   b.cyl(M.matte(veil, true), 0.13, 0.2, 0.32, 8, [x, y + 1.17, z - 0.03])
-}
-
-function mostra(b: Builder, p: HouseParams): HouseInfo {
-  const w = 7.6, d = 6.6, G = 3.95, H = G + 2.95, pitch = deg(26)
-  zoccolo(b, w, d, 0.55)
-  b.boxOn(M.wall(p.wall), [w, H, d], [0, 0, -d / 2])
-  quoins(b, w, d, 0.55, H - 0.3)
-  band(b, w, d, G)
-  cornice(b, w, d, H)
-  const top = portone(b, { w: 2.4, h: 3.1, rise: 1.2, color: p.door, door: p.doorBuilder, studs: true, lanterns: true })
-  const pl = plaque(b, [0, top + 0.27, 0.02], 0.83, 0.45, p.enamel)
-  for (const s of [-1, 1]) win(b, s * 2.65, 1.8, { w: 0.9, h: 1.25, grille: true, lit: true })
-  for (const x of [-2.55, 0, 2.55]) win(b, x, G + 1.25, { w: 0.82, h: 1.3, arch: true, lit: true })
-  // stendardi
-  for (const s of [-1, 1]) banner(b, [s * 1.3, G + 0.35, 0.1], s < 0 ? C.redDark : C.pineDark)
-  const ridge = hipRoof(b, { w, d, eaveY: H, pitch, center: [0, -d / 2] })
-  chimney(b, [-2.3, H + 0.6, -d * 0.6], 1.4, p.wall)
-  onBack(b, d, () => {
-    for (const x of [-2.5, 2.5]) win(b, x, 1.8, { w: 0.85, h: 1.15 })
-    for (const x of [-2.5, 0, 2.5]) win(b, x, G + 1.3, { w: 0.82, h: 1.35, shutters: true, lit: x < 0 })
-  })
-  for (const s of [-1, 1] as const)
-    onSide(b, s, w, d, () => {
-      for (const x of [-1.6, 1.6]) win(b, x, G + 1.3, { w: 0.78, h: 1.35, shutters: true })
-    })
-  return { plaque: pl, plaqueSize: 0.35, top: ridge }
 }
 
 /**
@@ -703,8 +488,7 @@ function campanile(b: Builder, p: HouseParams): HouseInfo {
 }
 
 export const STAND_MODELS: Record<StandModel, (b: Builder, p: HouseParams) => HouseInfo> = {
-  casetta, evento, eventoCorte, sede, babbo, campanile,
-  corte, timpano, bottega, torretta, portico, oratorio, mostra,
+  casetta, evento, eventoCorte, sede, babbo, timpano, campanile,
 }
 
 // ---------------------------------------------------------------------------

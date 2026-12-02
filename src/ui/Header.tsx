@@ -7,13 +7,18 @@ export function Header() {
   const listOpen = useMap((s) => s.listOpen)
   const night = useMap((s) => s.night)
   const toggleNight = useMap((s) => s.toggleNight)
-  const programOpen = useMap((s) => s.programOpen)
-  const setProgramOpen = useMap((s) => s.setProgramOpen)
+  const overlay = useMap((s) => s.overlay)
+  const setOverlay = useMap((s) => s.setOverlay)
   const [menu, setMenu] = useState(false)
   const openList = () => {
     useMap.getState().select(null)
-    setProgramOpen(false)
+    setOverlay(null)
     setListOpen(!listOpen)
+    setMenu(false)
+  }
+  /** le finestre sopra la mappa si aprono e si richiudono dalla stessa voce di menu */
+  const toggle = (which: 'programma' | 'info') => () => {
+    setOverlay(overlay === which ? null : which)
     setMenu(false)
   }
   return (
@@ -22,16 +27,16 @@ export function Header() {
       <nav className={`nav ${menu ? 'is-open' : ''}`} aria-label="Navigazione principale">
         <a className="nav-link is-active" href="#" aria-current="page">Mappa</a>
         <button className="nav-link" type="button" onClick={openList} aria-expanded={listOpen}>Postazioni</button>
-        <button
-          className="nav-link"
-          type="button"
-          aria-expanded={programOpen}
-          onClick={() => {
-            setProgramOpen(!programOpen)
-            setMenu(false)
-          }}
-        >
+        <button className="nav-link" type="button" aria-expanded={overlay === 'programma'} onClick={toggle('programma')}>
           Programma
+        </button>
+        <button className="nav-link nav-icon" type="button" aria-expanded={overlay === 'info'} onClick={toggle('info')}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5.5" />
+            <path d="M12 7.6h.01" />
+          </svg>
+          Info
         </button>
         <button
           className="nav-link nav-toggle"

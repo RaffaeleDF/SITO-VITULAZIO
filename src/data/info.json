@@ -1,0 +1,53 @@
+{
+  "_nota": "Contenuti della finestra Info, ricavati dalla brochure della X edizione. Separati dal codice: per aggiornarli basta questo file.",
+  "edizione": "10ª edizione · 18-19-20 dicembre",
+  "titolo": "Natale ’Ndo Purton",
+  "occhiello": "Un viaggio nelle nostre tradizioni sociali e conviviali, riscoprendo i momenti di amicizia e condivisione vissuti dai nostri nonni.",
+  "storia": {
+    "titolo": "La nostra storia",
+    "paragrafi": [
+      "Nato nel 2017 dall’iniziativa di alcuni vitulatini, “Natale ’Ndo Purton” ha unito fin da subito diverse anime del territorio: l’associazione “Vitulaccio 89”, “Sport&Vita” e “Pro Loco Vitulatina”, “Vitula Focus” e “Club Napoli Vitulazio”.",
+      "Oggi l’iniziativa è portata avanti dall’associazione “Vitulazio Ieri e Oggi”, presieduta da Tommaso Scialdone, ed è animata dal lavoro instancabile di oltre 100 volontari vitulatini."
+    ]
+  },
+  "scopi": {
+    "titolo": "Scopi e missione",
+    "voci": [
+      {
+        "titolo": "Identità culturale",
+        "testo": "Incentivare la comunità locale a riscoprire la propria identità, riappropriandosi dei luoghi storici tanto amati dalla popolazione vitulatina"
+      },
+      {
+        "titolo": "Beneficenza",
+        "testo": "Donare un aiuto concreto ai più bisognosi. Quale occasione migliore della festa del Natale, momento di comunione e carità per eccellenza"
+      },
+      {
+        "titolo": "Aggregazione",
+        "testo": "Coinvolgere l’intera comunità in un progetto condiviso che, superando barriere e divisioni, unisce tutti sotto il magico spirito natalizio"
+      }
+    ]
+  },
+  "beneficenza": {
+    "titolo": "Il progetto di beneficenza",
+    "numero": "60+",
+    "etichetta": "famiglie aiutate ogni anno",
+    "paragrafi": [
+      "L’anima vera di “Natale ’Ndo Purton” è il suo spirito solidale: il lavoro dei volontari e il sostegno di chi partecipa trasformano la festa in un aiuto tangibile.",
+      "Ogni anno i fondi raccolti permettono di assistere oltre sessanta famiglie della nostra comunità e di quelle limitrofe, regalando loro serenità e vicinanza durante le festività natalizie."
+    ],
+    "fondazioni": [
+      { "nome": "Sindrome X Fragile", "testo": "Supporto alla ricerca e all’assistenza per la disabilità intellettiva" },
+      { "nome": "Fibrosi Cistica", "testo": "Contributi per la ricerca e il miglioramento delle cure dei pazienti" },
+      { "nome": "Fondazione Italiana Autismo", "testo": "Sostegno a progetti di inclusione e assistenza per le persone nello spettro autistico" },
+      { "nome": "Fondazione AIRC", "testo": "Finanziamento costante per supportare i ricercatori italiani nella cura del cancro" },
+      { "nome": "Associazioni locali", "testo": "Aiuto attivo a diverse realtà che operano sul nostro territorio" }
+    ]
+  },
+  "evento": {
+    "titolo": "Vivi la magia",
+    "paragrafi": [
+      "Il centro storico, da Via Roma a Piazza Croce, prende vita con un percorso enogastronomico illuminato e addobbato a festa.",
+      "Si assaporano i prodotti tipici cotti negli antichi forni comunali riaccesi per l’occasione, passeggiando tra spettacoli di musica popolare itinerante e gli scenari di un mercatino ispirato ai tempi passati. Per i più piccoli, la Casa di Babbo Natale, l’animazione dedicata e la suggestiva neve artificiale."
+    ]
+  }
+}

@@ -5,6 +5,7 @@ import { Header } from './ui/Header'
 import { Legend } from './ui/Legend'
 import { Loader } from './ui/Loader'
 import { MapControls } from './ui/MapControls'
+import { Info } from './ui/Info'
 import { Programme } from './ui/Programme'
 import { StandList } from './ui/StandList'
 import { StandPanel } from './ui/StandPanel'
@@ -16,7 +17,7 @@ export function App() {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
       const s = useMap.getState()
-      if (s.programOpen) s.setProgramOpen(false)
+      if (s.overlay) s.setOverlay(null)
       else if (s.listOpen) s.setListOpen(false)
       else if (s.selectedId) s.select(null)
     }
@@ -38,6 +39,7 @@ export function App() {
       <StandList />
       <StandPanel />
       <Programme />
+      <Info />
       <Loader />
     </div>
   )
