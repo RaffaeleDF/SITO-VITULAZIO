@@ -114,6 +114,8 @@ svg { display: block; }
 }
 .ctrl svg { width: 18px; height: 18px; }
 .ctrl-home { margin-top: 6px; color: var(--red); }
+/* suoni spenti: il pulsante resta leggibile ma si fa da parte */
+.ctrl-audio.is-off { color: var(--ink-faint); background: rgba(255, 251, 244, 0.72); }
 
 /* ---------- legenda ---------- */
 .legend {
@@ -311,6 +313,80 @@ svg { display: block; }
 }
 .info-fondazioni strong { font-family: var(--serif); font-size: 15px; color: var(--red); }
 
+/* ---------- muro degli sponsor ---------- */
+.sponsor-grazie { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-soft); }
+.sponsor-muro { padding: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; overflow: hidden auto; }
+/*
+ * Ogni fila è un contenitore che scorre per davvero: col dito il trascinamento
+ * e l'inerzia li fa il browser. Il movimento automatico lo dà Sponsor.tsx
+ * spostando scrollLeft, non un'animazione, altrimenti le due cose si
+ * contenderebbero la stessa posizione.
+ */
+.sponsor-fila {
+  overflow-x: auto; overflow-y: hidden; cursor: grab;
+  /* la barra di scorrimento qui sarebbe solo rumore: il movimento si vede già */
+  scrollbar-width: none; -ms-overflow-style: none;
+  /* solo orizzontale: il resto del gesto resta al foglio, che scorre in verticale */
+  touch-action: pan-x;
+  /* le file sfumano ai bordi invece di essere tagliate di netto */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.sponsor-fila::-webkit-scrollbar { display: none; }
+.sponsor-fila:active { cursor: grabbing; }
+/*
+ * Niente gap fra i loghi: lo spazio sta nel margine di ciascuno, così la
+ * traccia misura esattamente il doppio di una copia e il riavvolgimento a metà
+ * cade sul logo giusto. Con gap resterebbe mezzo spazio di troppo e a ogni giro
+ * si vedrebbe un salto.
+ */
+.sponsor-nastro { display: flex; width: max-content; }
+/* il colore di sfondo arriva dal logo stesso: lo scrive Sponsor.tsx */
+.sponsor-logo {
+  flex: none; margin: 0 10px 0 0; width: 168px; height: 90px; padding: 10px 14px;
+  display: grid; place-items: center; border: 0; border-radius: 12px; overflow: hidden; cursor: inherit;
+  /* contorno neutro: si vede sulle caselle chiare, sparisce su quelle scure */
+  box-shadow: inset 0 0 0 1px rgba(60, 38, 18, 0.13); transition: box-shadow 0.2s, transform 0.2s;
+}
+.sponsor-logo:hover, .sponsor-logo:focus-visible {
+  transform: translateY(-2px); box-shadow: 0 10px 22px -12px rgba(60, 38, 18, 0.55), inset 0 0 0 1px var(--gold);
+}
+.sponsor-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; pointer-events: none; }
+
+/* ---------- ingrandimento di un logo ---------- */
+.sponsor-zoom {
+  position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding: 28px;
+  background: rgba(30, 19, 10, 0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: sponsor-entra 0.25s ease-out;
+}
+@keyframes sponsor-entra { from { opacity: 0; } to { opacity: 1; } }
+.sponsor-zoom figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; max-width: 100%; }
+.sponsor-zoom img {
+  max-width: min(760px, 100%); max-height: 68vh; object-fit: contain;
+  border-radius: 16px; padding: 18px; box-shadow: var(--shadow);
+}
+.sponsor-zoom figcaption {
+  font-family: var(--serif); font-size: 21px; color: #fdf6e9; text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+.sponsor-zoom .panel-close { background: rgba(255, 251, 244, 0.9); color: var(--ink); }
+.sponsor-zoom .panel-close:hover { background: #fff; }
+
+/* chi ha chiesto meno movimento vede lo stesso muro, fermo e incolonnato */
+@media (prefers-reduced-motion: reduce) {
+  .sponsor-muro { padding: 16px 28px 24px; }
+  .sponsor-fila { overflow: visible; cursor: default; -webkit-mask-image: none; mask-image: none; }
+  .sponsor-nastro { width: auto; flex-wrap: wrap; justify-content: center; }
+  .sponsor-nastro [aria-hidden='true'] { display: none; }
+  .sponsor-logo { margin: 0 10px 10px 0; }
+  .sponsor-zoom { animation: none; }
+}
+
+/* su schermo largo le due frasi stanno su due righe, una per concetto */
+@media (min-width: 760px) {
+  .sponsor-grazie span { display: block; }
+}
+
 /* ---------- caricamento ---------- */
 .loader {
   position: absolute; inset: 0; z-index: 50; background: var(--bg);
@@ -364,6 +440,8 @@ svg { display: block; }
   .sheet-body { padding: 4px 20px 20px; }
   .info-scopi { grid-template-columns: 1fr; }
   .info-beneficenza { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .sponsor-logo { width: 126px; height: 70px; padding: 9px 12px; margin-right: 8px; }
+  .sponsor-grazie { font-size: 13.5px; }
   .program-days { grid-template-columns: 1fr; gap: 0; padding: 6px 20px 20px; }
   .program-day + .program-day { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 6px; margin-top: 14px; }
   .sheet-handle { display: block; width: 40px; height: 4px; border-radius: 4px; background: rgba(43, 34, 27, 0.18); margin: 10px auto 0; flex: none; }

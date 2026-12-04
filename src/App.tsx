@@ -7,6 +7,7 @@ import { Loader } from './ui/Loader'
 import { MapControls } from './ui/MapControls'
 import { Info } from './ui/Info'
 import { Programme } from './ui/Programme'
+import { Sponsor } from './ui/Sponsor'
 import { StandList } from './ui/StandList'
 import { StandPanel } from './ui/StandPanel'
 
@@ -40,6 +41,7 @@ export function App() {
       <StandPanel />
       <Programme />
       <Info />
+      <Sponsor />
       <Loader />
     </div>
   )

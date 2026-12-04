@@ -1,5 +1,6 @@
 /* Per capire quale postazione è selezionata, quale ha il mouse sopra e quali comandi deve eseguire la telecamera */
 import { create } from 'zustand'
+import { audioAttivo, play, setAudio } from '../audio/sound'
 
 export interface Insets {
   top: number
@@ -7,7 +8,7 @@ export interface Insets {
   bottom: number
 }
 
-export type Overlay = 'programma' | 'info' | null
+export type Overlay = 'programma' | 'info' | 'sponsor' | null
 
 export type CameraCommand =
   | { type: 'reset' }
@@ -23,6 +24,8 @@ interface MapState {
   overlay: Overlay
   /** vista notturna: luci basse, finestre e luminarie accese */
   night: boolean
+  /** feedback sonoro delle interazioni */
+  audio: boolean
   /** porzione di schermo coperta da intestazione e pannelli, in px */
   insets: Insets
   command: (CameraCommand & { n: number }) | null
@@ -32,6 +35,7 @@ interface MapState {
   setListOpen: (open: boolean) => void
   setOverlay: (o: Overlay) => void
   toggleNight: () => void
+  toggleAudio: () => void
   setInsets: (i: Insets) => void
   send: (c: CameraCommand) => void
 }
@@ -45,23 +49,49 @@ export const useMap = create<MapState>((set, get) => ({
   listOpen: false,
   overlay: null,
   night: false,
+  audio: audioAttivo(),
   insets: { top: 84, right: 0, bottom: 0 },
   command: null,
   select: (id) => {
+    const prima = get().selectedId
     set({ selectedId: id, listOpen: false })
-    if (id) get().send({ type: 'focus', id })
+    if (id) {
+      // con la scheda già aperta non si apre nulla: si scorre
+      play(prima ? 'passo' : 'apri')
+      get().send({ type: 'focus', id })
+    } else if (prima) play('chiudi')
   },
   hover: (id) => set({ hoveredId: id }),
   setReady: () => set({ ready: true }),
-  setListOpen: (listOpen) => set({ listOpen }),
+  setListOpen: (listOpen) => {
+    if (listOpen !== get().listOpen) play(listOpen ? 'apri' : 'chiudi')
+    set({ listOpen })
+  },
   // la finestra copre la mappa: aprendola si chiudono scheda ed elenco
-  setOverlay: (overlay) => set(overlay ? { overlay, listOpen: false, selectedId: null } : { overlay }),
-  toggleNight: () => set({ night: !get().night }),
+  setOverlay: (overlay) => {
+    if (overlay !== get().overlay) play(overlay ? 'apri' : 'chiudi')
+    set(overlay ? { overlay, listOpen: false, selectedId: null } : { overlay })
+  },
+  toggleNight: () => {
+    const night = !get().night
+    play(night ? 'notte' : 'giorno')
+    set({ night })
+  },
+  toggleAudio: () => {
+    const audio = !get().audio
+    setAudio(audio)
+    set({ audio })
+  },
   setInsets: (insets) => {
     const c = get().insets
     if (c.top !== insets.top || c.right !== insets.right || c.bottom !== insets.bottom) set({ insets })
   },
-  send: (c) => set({ command: { ...c, n: ++counter } }),
+  send: (c) => {
+    // il focus arriva da select, che ha già suonato per conto suo
+    if (c.type === 'zoom') play('tocco')
+    else if (c.type === 'reset') play('ritorno')
+    set({ command: { ...c, n: ++counter } })
+  },
 }))
 
 

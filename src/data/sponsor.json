@@ -1,0 +1,558 @@
+{
+  "_nota": "Generato da scripts/prepara-sponsor.mjs. I loghi stanno in public/sponsor.",
+  "voci": [
+    {
+      "id": "altieri",
+      "nome": "Altieri",
+      "file": "sponsor/altieri.webp",
+      "grande": "sponsor/grande/altieri.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "amico-bio",
+      "nome": "Amico Bio",
+      "file": "sponsor/amico-bio.webp",
+      "grande": "sponsor/grande/amico-bio.webp",
+      "sfondo": "#2c2827"
+    },
+    {
+      "id": "amp-biotec",
+      "nome": "AMP Biotec",
+      "file": "sponsor/amp-biotec.webp",
+      "grande": "sponsor/grande/amp-biotec.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "antica-sicopoli",
+      "nome": "Antica Sicopoli",
+      "file": "sponsor/antica-sicopoli.webp",
+      "grande": "sponsor/grande/antica-sicopoli.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "antincendio-pezzella",
+      "nome": "Antincendio Pezzella",
+      "file": "sponsor/antincendio-pezzella.webp",
+      "grande": "sponsor/grande/antincendio-pezzella.webp",
+      "sfondo": "#fbd628"
+    },
+    {
+      "id": "aquamadre",
+      "nome": "Aquamadre",
+      "file": "sponsor/aquamadre.webp",
+      "grande": "sponsor/grande/aquamadre.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "autobella",
+      "nome": "Autobella",
+      "file": "sponsor/autobella.webp",
+      "grande": "sponsor/grande/autobella.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "avenia-fotografi",
+      "nome": "Avenia Fotografi",
+      "file": "sponsor/avenia-fotografi.webp",
+      "grande": "sponsor/grande/avenia-fotografi.webp",
+      "sfondo": "#241e20"
+    },
+    {
+      "id": "bip-autoricambi",
+      "nome": "BIP Autoricambi",
+      "file": "sponsor/bip-autoricambi.webp",
+      "grande": "sponsor/grande/bip-autoricambi.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "bmc",
+      "nome": "BMC",
+      "file": "sponsor/bmc.webp",
+      "grande": "sponsor/grande/bmc.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "bovenzi-assicurazioni",
+      "nome": "Bovenzi Assicurazioni",
+      "file": "sponsor/bovenzi-assicurazioni.webp",
+      "grande": "sponsor/grande/bovenzi-assicurazioni.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "cardillo",
+      "nome": "Cardillo",
+      "file": "sponsor/cardillo.webp",
+      "grande": "sponsor/grande/cardillo.webp",
+      "sfondo": "#ddd9d4"
+    },
+    {
+      "id": "casapiu-immobiliare",
+      "nome": "Casapiù Immobiliare",
+      "file": "sponsor/casapiu-immobiliare.webp",
+      "grande": "sponsor/grande/casapiu-immobiliare.webp",
+      "sfondo": "#32131c"
+    },
+    {
+      "id": "casolaro-ottica",
+      "nome": "Casolaro Ottica",
+      "file": "sponsor/casolaro-ottica.webp",
+      "grande": "sponsor/grande/casolaro-ottica.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "ceramiche-taddeo",
+      "nome": "Ceramiche Taddeo",
+      "file": "sponsor/ceramiche-taddeo.webp",
+      "grande": "sponsor/grande/ceramiche-taddeo.webp",
+      "sfondo": "#5c564c"
+    },
+    {
+      "id": "cmf",
+      "nome": "CMF",
+      "file": "sponsor/cmf.webp",
+      "grande": "sponsor/grande/cmf.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "crispino",
+      "nome": "Crispino",
+      "file": "sponsor/crispino.webp",
+      "grande": "sponsor/grande/crispino.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "deco-giudicianni",
+      "nome": "Decò Giudicianni",
+      "file": "sponsor/deco-giudicianni.webp",
+      "grande": "sponsor/grande/deco-giudicianni.webp",
+      "sfondo": "#1d333e"
+    },
+    {
+      "id": "dental-refresh",
+      "nome": "Dental Refresh",
+      "file": "sponsor/dental-refresh.webp",
+      "grande": "sponsor/grande/dental-refresh.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "di-lillo-gas",
+      "nome": "Di Lillo Gas",
+      "file": "sponsor/di-lillo-gas.webp",
+      "grande": "sponsor/grande/di-lillo-gas.webp",
+      "sfondo": "#424341"
+    },
+    {
+      "id": "ditta-giovanni-maesta",
+      "nome": "Ditta Giovanni Maestà",
+      "file": "sponsor/ditta-giovanni-maesta.webp",
+      "grande": "sponsor/grande/ditta-giovanni-maesta.webp",
+      "sfondo": "#fefefc"
+    },
+    {
+      "id": "e-city",
+      "nome": "E-City",
+      "file": "sponsor/e-city.webp",
+      "grande": "sponsor/grande/e-city.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "eden-multiservice",
+      "nome": "Eden Multiservice",
+      "file": "sponsor/eden-multiservice.webp",
+      "grande": "sponsor/grande/eden-multiservice.webp",
+      "sfondo": "#9aa7b9"
+    },
+    {
+      "id": "edilizia-pezzulo-pietro",
+      "nome": "Edilizia Pezzulo Pietro",
+      "file": "sponsor/edilizia-pezzulo-pietro.webp",
+      "grande": "sponsor/grande/edilizia-pezzulo-pietro.webp",
+      "sfondo": "#fefefe"
+    },
+    {
+      "id": "english-cafe",
+      "nome": "English Cafè",
+      "file": "sponsor/english-cafe.webp",
+      "grande": "sponsor/grande/english-cafe.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "euro-ferramenta",
+      "nome": "Euro Ferramenta",
+      "file": "sponsor/euro-ferramenta.webp",
+      "grande": "sponsor/grande/euro-ferramenta.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "farmacia-anfora-malaguti",
+      "nome": "Farmacia Anfora Malaguti",
+      "file": "sponsor/farmacia-anfora-malaguti.webp",
+      "grande": "sponsor/grande/farmacia-anfora-malaguti.webp",
+      "sfondo": "#f0f1f5"
+    },
+    {
+      "id": "farmacia-di-stasio",
+      "nome": "Farmacia Di Stasio",
+      "file": "sponsor/farmacia-di-stasio.webp",
+      "grande": "sponsor/grande/farmacia-di-stasio.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "fiat-amica",
+      "nome": "Fiat Amica",
+      "file": "sponsor/fiat-amica.webp",
+      "grande": "sponsor/grande/fiat-amica.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "formamentis",
+      "nome": "Formamentis",
+      "file": "sponsor/formamentis.webp",
+      "grande": "sponsor/grande/formamentis.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "freaks-out",
+      "nome": "Freaks Out",
+      "file": "sponsor/freaks-out.webp",
+      "grande": "sponsor/grande/freaks-out.webp",
+      "sfondo": "#020305"
+    },
+    {
+      "id": "frutta-e-verdura",
+      "nome": "Frutta e Verdura",
+      "file": "sponsor/frutta-e-verdura.webp",
+      "grande": "sponsor/grande/frutta-e-verdura.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "gaetano-scialdone",
+      "nome": "Gaetano Scialdone",
+      "file": "sponsor/gaetano-scialdone.webp",
+      "grande": "sponsor/grande/gaetano-scialdone.webp",
+      "sfondo": "#1f2033"
+    },
+    {
+      "id": "grafica-sammaritana",
+      "nome": "Grafica Sammaritana",
+      "file": "sponsor/grafica-sammaritana.webp",
+      "grande": "sponsor/grande/grafica-sammaritana.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "gruppo-alfa-laboratorio-analisi",
+      "nome": "Gruppo Alfa Laboratorio Analisi",
+      "file": "sponsor/gruppo-alfa-laboratorio-analisi.webp",
+      "grande": "sponsor/grande/gruppo-alfa-laboratorio-analisi.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "gruppo-fibrino",
+      "nome": "Gruppo Fibrino",
+      "file": "sponsor/gruppo-fibrino.webp",
+      "grande": "sponsor/grande/gruppo-fibrino.webp",
+      "sfondo": "#b0e50e"
+    },
+    {
+      "id": "guste",
+      "nome": "Guste",
+      "file": "sponsor/guste.webp",
+      "grande": "sponsor/grande/guste.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "il-centro-del-risparmio",
+      "nome": "Il Centro del Risparmio",
+      "file": "sponsor/il-centro-del-risparmio.webp",
+      "grande": "sponsor/grande/il-centro-del-risparmio.webp",
+      "sfondo": "#4a3f2f"
+    },
+    {
+      "id": "il-ritrovo-dei-golosi",
+      "nome": "Il Ritrovo dei Golosi",
+      "file": "sponsor/il-ritrovo-dei-golosi.webp",
+      "grande": "sponsor/grande/il-ritrovo-dei-golosi.webp",
+      "sfondo": "#171319"
+    },
+    {
+      "id": "km-zero",
+      "nome": "Km Zero",
+      "file": "sponsor/km-zero.webp",
+      "grande": "sponsor/grande/km-zero.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "la-delizia",
+      "nome": "La Delizia",
+      "file": "sponsor/la-delizia.webp",
+      "grande": "sponsor/grande/la-delizia.webp",
+      "sfondo": "#d7d9d0"
+    },
+    {
+      "id": "la-lampo",
+      "nome": "La Lampo",
+      "file": "sponsor/la-lampo.webp",
+      "grande": "sponsor/grande/la-lampo.webp",
+      "sfondo": "#5c5d57"
+    },
+    {
+      "id": "la-quercia",
+      "nome": "La Quercia",
+      "file": "sponsor/la-quercia.webp",
+      "grande": "sponsor/grande/la-quercia.webp",
+      "sfondo": "#0d3537"
+    },
+    {
+      "id": "la-regina-dei-mazzoni",
+      "nome": "La Regina dei Mazzoni",
+      "file": "sponsor/la-regina-dei-mazzoni.webp",
+      "grande": "sponsor/grande/la-regina-dei-mazzoni.webp",
+      "sfondo": "#a5a0a3"
+    },
+    {
+      "id": "logistica-di-aiezza-angelica",
+      "nome": "Logistica di Aiezza Angelica",
+      "file": "sponsor/logistica-di-aiezza-angelica.webp",
+      "grande": "sponsor/grande/logistica-di-aiezza-angelica.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "macarita-cafe",
+      "nome": "Macarita Cafè",
+      "file": "sponsor/macarita-cafe.webp",
+      "grande": "sponsor/grande/macarita-cafe.webp",
+      "sfondo": "#fffefc"
+    },
+    {
+      "id": "magic-school",
+      "nome": "Magic School",
+      "file": "sponsor/magic-school.webp",
+      "grande": "sponsor/grande/magic-school.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "mangimi-fusco",
+      "nome": "Mangimi Fusco",
+      "file": "sponsor/mangimi-fusco.webp",
+      "grande": "sponsor/grande/mangimi-fusco.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "matrice",
+      "nome": "Matrice",
+      "file": "sponsor/matrice.webp",
+      "grande": "sponsor/grande/matrice.webp",
+      "sfondo": "#bf1529"
+    },
+    {
+      "id": "megasoundi-benincasa",
+      "nome": "Megasoundi Benincasa",
+      "file": "sponsor/megasoundi-benincasa.webp",
+      "grande": "sponsor/grande/megasoundi-benincasa.webp",
+      "sfondo": "#e7e8e9"
+    },
+    {
+      "id": "molino-mozzillo",
+      "nome": "Molino Mozzillo",
+      "file": "sponsor/molino-mozzillo.webp",
+      "grande": "sponsor/grande/molino-mozzillo.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "mordimi",
+      "nome": "Mordimi",
+      "file": "sponsor/mordimi.webp",
+      "grande": "sponsor/grande/mordimi.webp",
+      "sfondo": "#fed413"
+    },
+    {
+      "id": "mr-rolly",
+      "nome": "Mr. Rolly",
+      "file": "sponsor/mr-rolly.webp",
+      "grande": "sponsor/grande/mr-rolly.webp",
+      "sfondo": "#4b1d19"
+    },
+    {
+      "id": "multiservice-de-cristofaro",
+      "nome": "Multiservice De Cristofaro",
+      "file": "sponsor/multiservice-de-cristofaro.webp",
+      "grande": "sponsor/grande/multiservice-de-cristofaro.webp",
+      "sfondo": "#e8e8e8"
+    },
+    {
+      "id": "new-energy",
+      "nome": "New Energy",
+      "file": "sponsor/new-energy.webp",
+      "grande": "sponsor/grande/new-energy.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "osteria-da-tonino",
+      "nome": "Osteria da Tonino",
+      "file": "sponsor/osteria-da-tonino.webp",
+      "grande": "sponsor/grande/osteria-da-tonino.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "pane-e-piu",
+      "nome": "Pane e Più",
+      "file": "sponsor/pane-e-piu.webp",
+      "grande": "sponsor/grande/pane-e-piu.webp",
+      "sfondo": "#f7f7f9"
+    },
+    {
+      "id": "parafarmacia-muscianese",
+      "nome": "Parafarmacia Muscianese",
+      "file": "sponsor/parafarmacia-muscianese.webp",
+      "grande": "sponsor/grande/parafarmacia-muscianese.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "parente-service",
+      "nome": "Parente Service",
+      "file": "sponsor/parente-service.webp",
+      "grande": "sponsor/grande/parente-service.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "patronato-inpal",
+      "nome": "Patronato INPAL",
+      "file": "sponsor/patronato-inpal.webp",
+      "grande": "sponsor/grande/patronato-inpal.webp",
+      "sfondo": "#fefefe"
+    },
+    {
+      "id": "pizzeria-chellalla",
+      "nome": "Pizzeria Chellalla",
+      "file": "sponsor/pizzeria-chellalla.webp",
+      "grande": "sponsor/grande/pizzeria-chellalla.webp",
+      "sfondo": "#f4f5f0"
+    },
+    {
+      "id": "pizzeria-maida",
+      "nome": "Pizzeria Maida",
+      "file": "sponsor/pizzeria-maida.webp",
+      "grande": "sponsor/grande/pizzeria-maida.webp",
+      "sfondo": "#817f66"
+    },
+    {
+      "id": "pizzeria-re-basilico",
+      "nome": "Pizzeria Re Basilico",
+      "file": "sponsor/pizzeria-re-basilico.webp",
+      "grande": "sponsor/grande/pizzeria-re-basilico.webp",
+      "sfondo": "#ebe7dc"
+    },
+    {
+      "id": "planet-win",
+      "nome": "Planet Win",
+      "file": "sponsor/planet-win.webp",
+      "grande": "sponsor/grande/planet-win.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "polisportiva-piramid",
+      "nome": "Polisportiva Piramid",
+      "file": "sponsor/polisportiva-piramid.webp",
+      "grande": "sponsor/grande/polisportiva-piramid.webp",
+      "sfondo": "#c2c7cb"
+    },
+    {
+      "id": "ref-group",
+      "nome": "REF Group",
+      "file": "sponsor/ref-group.webp",
+      "grande": "sponsor/grande/ref-group.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "ristorante-russocenter",
+      "nome": "Ristorante Russocenter",
+      "file": "sponsor/ristorante-russocenter.webp",
+      "grande": "sponsor/grande/ristorante-russocenter.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "rossi-gioielli",
+      "nome": "Rossi Gioielli",
+      "file": "sponsor/rossi-gioielli.webp",
+      "grande": "sponsor/grande/rossi-gioielli.webp",
+      "sfondo": "#828181"
+    },
+    {
+      "id": "sa-fa",
+      "nome": "Sa.Fa.",
+      "file": "sponsor/sa-fa.webp",
+      "grande": "sponsor/grande/sa-fa.webp",
+      "sfondo": "#f3f2f0"
+    },
+    {
+      "id": "salzillo-infissi",
+      "nome": "Salzillo Infissi",
+      "file": "sponsor/salzillo-infissi.webp",
+      "grande": "sponsor/grande/salzillo-infissi.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "studio-kines",
+      "nome": "Studio Kines",
+      "file": "sponsor/studio-kines.webp",
+      "grande": "sponsor/grande/studio-kines.webp",
+      "sfondo": "#ecf5f9"
+    },
+    {
+      "id": "studio-legale-fusco",
+      "nome": "Studio Legale Fusco",
+      "file": "sponsor/studio-legale-fusco.webp",
+      "grande": "sponsor/grande/studio-legale-fusco.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "tabacchi-papale",
+      "nome": "Tabacchi Papale",
+      "file": "sponsor/tabacchi-papale.webp",
+      "grande": "sponsor/grande/tabacchi-papale.webp",
+      "sfondo": "#b6a181"
+    },
+    {
+      "id": "the-orange-music",
+      "nome": "The Orange Music",
+      "file": "sponsor/the-orange-music.webp",
+      "grande": "sponsor/grande/the-orange-music.webp",
+      "sfondo": "#000000"
+    },
+    {
+      "id": "timeout",
+      "nome": "Timeout",
+      "file": "sponsor/timeout.webp",
+      "grande": "sponsor/grande/timeout.webp",
+      "sfondo": "#ffffff"
+    },
+    {
+      "id": "tubitech",
+      "nome": "Tubitech",
+      "file": "sponsor/tubitech.webp",
+      "grande": "sponsor/grande/tubitech.webp",
+      "sfondo": "#e5e8ed"
+    },
+    {
+      "id": "umberto-merola",
+      "nome": "Umberto Merola",
+      "file": "sponsor/umberto-merola.webp",
+      "grande": "sponsor/grande/umberto-merola.webp",
+      "sfondo": "#39815f"
+    },
+    {
+      "id": "viale-magico",
+      "nome": "Viale Magico",
+      "file": "sponsor/viale-magico.webp",
+      "grande": "sponsor/grande/viale-magico.webp",
+      "sfondo": "#c2c4bf"
+    },
+    {
+      "id": "volturnia-scavi",
+      "nome": "Volturnia Scavi",
+      "file": "sponsor/volturnia-scavi.webp",
+      "grande": "sponsor/grande/volturnia-scavi.webp",
+      "sfondo": "#3f994c"
+    }
+  ]
+}

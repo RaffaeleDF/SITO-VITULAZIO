@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { play } from '../audio/sound'
 import { useMap } from '../state/store'
 import { Logo } from './Logo'
 
@@ -17,7 +18,7 @@ export function Header() {
     setMenu(false)
   }
   /** le finestre sopra la mappa si aprono e si richiudono dalla stessa voce di menu */
-  const toggle = (which: 'programma' | 'info') => () => {
+  const toggle = (which: 'programma' | 'info' | 'sponsor') => () => {
     setOverlay(overlay === which ? null : which)
     setMenu(false)
   }
@@ -29,6 +30,9 @@ export function Header() {
         <button className="nav-link" type="button" onClick={openList} aria-expanded={listOpen}>Postazioni</button>
         <button className="nav-link" type="button" aria-expanded={overlay === 'programma'} onClick={toggle('programma')}>
           Programma
+        </button>
+        <button className="nav-link" type="button" aria-expanded={overlay === 'sponsor'} onClick={toggle('sponsor')}>
+          Sponsor
         </button>
         <button className="nav-link nav-icon" type="button" aria-expanded={overlay === 'info'} onClick={toggle('info')}>
           <svg viewBox="0 0 24 24" aria-hidden>
@@ -61,7 +65,7 @@ export function Header() {
           {night ? 'Giorno' : 'Notte'}
         </button>
       </nav>
-      <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
+      <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { play(menu ? 'chiudi' : 'apri'); setMenu(!menu) }}>
         <svg viewBox="0 0 24 24" aria-hidden>
           {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
         </svg>
