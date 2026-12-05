@@ -30,6 +30,7 @@ export const C = {
   shutter: '#52785a',
   shutterDark: '#3f6347',
   gold: '#caa24c',
+  arancio: '#c96a1c',
   goldDark: '#021f77',
   goldDeep: '#5d4718',
   iron: '#2f3633',

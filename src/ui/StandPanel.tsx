@@ -25,6 +25,7 @@ const useIsMobile = () => {
 export function StandPanel() {
   const selectedId = useMap((s) => s.selectedId)
   const select = useMap((s) => s.select)
+  const setOverlay = useMap((s) => s.setOverlay)
   const setInsets = useMap((s) => s.setInsets)
   const mobile = useIsMobile()
   const ref = useRef<HTMLElement>(null)
@@ -63,7 +64,7 @@ export function StandPanel() {
 
   const go = (d: number) => {
     const n = POSTAZIONI.length
-    select(POSTAZIONI[(index + d + n) % n].id)
+    select(POSTAZIONI[(index + d + n) % n].id, true)
   }
 
   const p = shown
@@ -90,9 +91,20 @@ export function StandPanel() {
             <span className="draft">Il ricavato sarà interamente devoluto in beneficenza!</span>
             <p className="desc">{p.descrizione}</p>
             {p.categoria !== 'enogastronomia' ? (
-              /* eventi e associazione: al posto del menu, cosa si fa e qualche immagine */
-              <section className="menu" aria-label="Attività">
-                <h3>Attività</h3>
+              /* eventi, associazione e spettacoli: al posto del menu, cosa si fa e qualche immagine */
+              <section className="menu" aria-label={p.pulsanti?.length ? 'Collegamenti' : 'Attività'}>
+                <h3>{p.pulsanti?.length ? 'Scopri di più' : 'Attività'}</h3>
+                {/* associazione e spettacoli: niente elenco di attività, si va dritti alle finestre */}
+                {(p.pulsanti?.length ?? 0) > 0 && (
+                  <div className="scheda-link">
+                    {p.pulsanti!.map((b) => (
+                      <button key={b.apre} type="button" className="vai" onClick={() => setOverlay(b.apre)}>
+                        {b.etichetta}
+                        <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {(p.attivita?.length ?? 0) > 0 && (
                   <ul className="attivita">
                     {p.attivita!.map((a, i) => (
@@ -110,7 +122,7 @@ export function StandPanel() {
                     ))}
                   </div>
                 )}
-                {!p.attivita?.length && !p.foto?.length && (
+                {!p.attivita?.length && !p.foto?.length && !p.pulsanti?.length && (
                   <div className="menu-empty">
                     <ul aria-hidden>
                       <li><span className="ph" style={{ width: '58%' }} /></li>

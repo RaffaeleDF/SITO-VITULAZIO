@@ -64,14 +64,16 @@
       "portone": "noce"
     },
     {
-      "id": "campanile",
-      "nome": "Campanile",
-      "modello": "campanile",
+      "id": "cartellone",
+      "nome": "I nostri sponsor",
+      "modello": "cartellone",
       "strada": "via-roma",
-      "lato": "sud",
-      "progressiva": 37.8,
-      "muro": "sabbia",
-      "portone": "noce"
+      "lato": "nord",
+      "progressiva": 42.5,
+      "muro": "avorio",
+      "portone": "noce",
+      "apre": "sponsor",
+      "icona": "stella"
     }
   ]
 }

@@ -5,7 +5,7 @@ import { STAND_BODY, STAND_FOOTPRINT, STAND_MODELS, fillerEave, fillerHouse } fr
 import { archway, bench, bicycle, bigTree, brazier, church, hedge, kiosk, lamp, lightString, pine, shrub, snowman } from './build/decor'
 import { gifts, potTree } from './build/props'
 import {
-  type Lato, type Lotto, type Postazione, type Strada, LATO_NORMALE, PUNTI, STRADE, axisPoint, computeLayout, lati, rotFromNormal,
+  type Lato, type Lotto, type Postazione, type Richiamo, type Strada, LATO_NORMALE, PUNTI, STRADE, axisPoint, computeLayout, isBlu, lati, rotFromNormal,
 } from './layout'
 
 /*
@@ -45,15 +45,27 @@ export interface Label {
 
 export interface HitBox {
   id?: string
+  /** richiamo: il volume non apre una scheda ma una finestra */
+  apre?: Richiamo
   center: V3
   size: V3
   rotY: number
+}
+
+/** Palco e cartellone: un segnaposto e un clic che porta a una finestra. */
+export interface RichiamoRender {
+  id: string
+  nome: string
+  apre: Richiamo
+  icona: 'nota' | 'stella'
+  marker: V3
 }
 
 export interface SceneData {
   parts: BuiltPart[]
   hitBoxes: HitBox[]
   stands: StandRender[]
+  richiami: RichiamoRender[]
   labels: Label[]
   outline: [number, number][]
   bounds: { x0: number; x1: number; z0: number; z1: number }
@@ -154,11 +166,12 @@ function buildStreet(b: Builder, s: Strada, blockers: Rect[]) {
   })
 }
 
-function hitBox(origin: [number, number], rotY: number, x0: number, x1: number, z0: number, z1: number, h: number, id?: string): HitBox {
+function hitBox(origin: [number, number], rotY: number, x0: number, x1: number, z0: number, z1: number, h: number, id?: string, apre?: Richiamo): HitBox {
   const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2
   const c = Math.cos(rotY), sn = Math.sin(rotY)
   return {
     id,
+    apre,
     center: [origin[0] + cx * c + cz * sn, h / 2, origin[1] - cx * sn + cz * c],
     size: [x1 - x0, h, z1 - z0],
     rotY,
@@ -197,6 +210,7 @@ export function buildScene(): SceneData {
   const b = new Builder()
   const blockers: Rect[] = []
   const stands: StandRender[] = []
+  const richiami: RichiamoRender[] = []
   const labels: Label[] = []
   const fitPoints: V3[] = []
   const hitBoxes: HitBox[] = []
@@ -251,7 +265,7 @@ export function buildScene(): SceneData {
           const info = STAND_MODELS[model](b, {
             wall: (MURI as Record<string, string>)[st.casetta.muro] ?? st.casetta.muro,
             door: (PORTONI as Record<string, string>)[st.casetta.portone] ?? st.casetta.portone,
-            enamel: st.categoria === 'evento' ? C.pineDark : st.categoria === 'associazione' ? C.goldDeep : C.redDark,
+            enamel: st.categoria === 'evento' ? C.pineDark : isBlu(st.categoria) ? C.goldDeep : C.redDark,
             doorBuilder: door,
             // il numero della postazione sceglie le varianti decorative della casetta
             seed: st.numero,
@@ -277,8 +291,18 @@ export function buildScene(): SceneData {
           numbered: false,
         }).top
       })
-      hitBoxes.push(hitBox(l.origin, l.rotY, fp.x0, fp.x1, -fp.d, 0, top))
+      hitBoxes.push(hitBox(l.origin, l.rotY, fp.x0, fp.x1, -fp.d, 0, top, undefined, m.apre))
       fitPoints.push([l.origin[0], top, l.origin[1]])
+      if (m.apre) {
+        richiami.push({
+          id: m.id,
+          nome: m.nome,
+          apre: m.apre,
+          icona: m.icona ?? 'stella',
+          // come le casette: il segnaposto sta sopra il proprio ingombro, non sulla strada
+          marker: [l.origin[0] - l.normal[0] * fp.d * 0.42, top + 1.5, l.origin[1] - l.normal[1] * fp.d * 0.42],
+        })
+      }
     } else if (l.kind === 'filler') {
       const f = l.filler!
       rect = worldRect(l.origin, l.rotY, -f.w / 2, f.w / 2, -f.d, 0.3)
@@ -455,7 +479,7 @@ export function buildScene(): SceneData {
     }
 
   const all = [barR, stemR].reduce(union)
-  return { parts: b.build(), hitBoxes, stands, labels, outline, bounds: all, fitPoints }
+  return { parts: b.build(), hitBoxes, stands, richiami, labels, outline, bounds: all, fitPoints }
 }
 
 /** Contorno a T (unione di due rettangoli, il secondo appoggiato sul lato nord del primo) con angoli arrotondati. */

@@ -6,7 +6,7 @@ import {
   pilasters, plainDoor, plaque, portone, quoins, signBoard, wallLantern, windowPart, wreath, zoccolo,
 } from './parts'
 import { crates, gifts, potTree } from './props'
-import { pine, santa, sleigh } from './decor'
+import { bench, brazier, pine } from './decor'
 
 /*
  * Modelli di casetta.
@@ -19,10 +19,12 @@ import { pine, santa, sleigh } from './decor'
  *   'casetta'                -> stand enogastronomici (tetto a padiglione, bottega con tende e insegna)
  *   'evento' / 'eventoCorte' -> attrazioni ed eventi (timpano alto sulla strada, tettoia, rosone, stendardi)
  *   'sede'                   -> sede dell'associazione (facciata civica con balcone e frontone)
- * 'babbo' resta il modello dedicato alla Casa di Babbo Natale, 'campanile' ai monumenti senza numero.
+ * 'campanile' serve ai monumenti e, con i colori giusti, alla Casa di Babbo Natale.
+ * 'palco' e 'cartellone' non sono edifici: sono i due richiami che aprono una finestra.
  * 'timpano' serve alle case senza numero messe a mano fra i 'monumenti'.
  */
-export type StandModel = 'casetta' | 'evento' | 'eventoCorte' | 'sede' | 'babbo' | 'timpano' | 'campanile'
+export type StandModel =
+  | 'casetta' | 'evento' | 'eventoCorte' | 'sede' | 'timpano' | 'campanile' | 'palco' | 'cartellone'
 
 export interface HouseParams {
   wall: string
@@ -61,9 +63,10 @@ export const STAND_FOOTPRINT: Record<StandModel, Footprint> = {
   evento: { x0: -3.6, x1: 3.6, d: 6.8 },
   eventoCorte: { x0: -8.6, x1: 3.6, d: 6.8 },
   timpano: { x0: -3.0, x1: 3.0, d: 7.0 },
-  babbo: { x0: -9.0, x1: 3.3, d: 6.4 },
   sede: { x0: -3.4, x1: 3.4, d: 7.0 },
   campanile: { x0: -2.1, x1: 2.1, d: 4.2 },
+  palco: { x0: -9.3, x1: 4.0, d: 5.8 },
+  cartellone: { x0: -2.9, x1: 2.9, d: 1.4 },
 }
 
 /** Parte edificata (senza cortili) e quota di gronda: servono per agganciare le luminarie. */
@@ -72,9 +75,10 @@ export const STAND_BODY: Record<StandModel, { x0: number; x1: number; eave: numb
   evento: { x0: -3.6, x1: 3.6, eave: 5.9 },
   eventoCorte: { x0: -3.6, x1: 3.6, eave: 5.9 },
   timpano: { x0: -3.0, x1: 3.0, eave: 6.6 },
-  babbo: { x0: -3.3, x1: 3.3, eave: 4.4 },
   sede: { x0: -3.4, x1: 3.4, eave: 7.1 },
   campanile: { x0: -2.1, x1: 2.1, eave: 8.6 },
+  palco: { x0: -3.7, x1: 3.7, eave: 4.2 },
+  cartellone: { x0: -2.6, x1: 2.6, eave: 3.9 },
 }
 
 export const fillerEave = (f: FillerSpec) => (f.floors === 2 ? 5.9 : 3.5)
@@ -131,48 +135,149 @@ function timpano(b: Builder, p: HouseParams): HouseInfo {
   return { plaque: pl, plaqueSize: 0.35, top: ridge }
 }
 
-function babbo(b: Builder, p: HouseParams): HouseInfo {
-  const w = 6.6, d = 6.4, H = 4.4, pitch = deg(40)
-  const apex = gableBody(b, p.wall, w, d, H, pitch, 'z')
-  zoccolo(b, w, d, 0.5, C.stone)
-  pilasters(b, w, d, 0.5, H, C.white)
-  for (const z of [0, -d]) b.box(M.trim(C.white), [w + 0.36, 0.2, 0.3], [0, H - 0.04, z])
-  const ridge = gableRoof(b, { span: w, length: d, eaveY: H + 0.06, pitch, axis: 'z', center: [0, -d / 2], snow: true, barge: C.white })
-  const top = portone(b, { w: 2.1, h: 2.85, rise: 1.05, color: p.door, door: p.doorBuilder, lanterns: true, festoon: true, studs: true })
-  const pl = plaque(b, [0, top + 0.32, 0.02], 0.78, 0.45, p.enamel)
-  for (const s of [-1, 1]) win(b, s * 2.15, 1.75, { w: 0.72, h: 1.15, shutters: false, lit: true, flowers: true })
-  const gableWin = (z: number, flip: boolean) =>
-    b.at([0, H + (apex - H) * 0.38, z], flip ? Math.PI : 0, () => windowPart(b, { w: 0.8, h: 0.95, arch: true, lit: true, shutters: true, shutterColor: C.red }))
-  gableWin(0, false)
-  gableWin(-d, true)
-  // abeti in vaso ai lati del portone
-  for (const s of [-1, 1]) potTree(b, [s * 1.95, 0, 0.6], 0.85)
-  gifts(b, [1.35, 0, 0.75], 3, 0.8)
-  const ch = H + 1.6
-  chimney(b, [1.7, ch, -d * 0.7], 1.5, p.wall)
-  b.boxOn(M.matte(C.white), [0.84, 0.14, 0.84], [1.7, ch + 1.62, -d * 0.7])
-  onBack(b, d, () => {
-    for (const s of [-1, 1]) win(b, s * 1.6, 1.8, { w: 0.82, h: 1.15, shutters: true, shutterColor: C.red, lit: true })
-    garland(b, [[-2.6, H - 0.35, 0.1], [-1.3, H - 0.75, 0.16], [0, H - 0.85, 0.18], [1.3, H - 0.75, 0.16], [2.6, H - 0.35, 0.1]], 0.08)
-  })
-  for (const s of [-1, 1] as const)
-    onSide(b, s, w, d, () => {
-      for (const x of [-1.5, 1.5]) win(b, x, 1.8, { w: 0.8, h: 1.1, shutters: true, shutterColor: C.red, lit: x * s > 0 })
+// ---------------------------------------------------------------------------
+// Richiami: non sono postazioni e non hanno numero né portone. Al clic aprono
+// una finestra, quindi devono dire da soli a cosa servono, senza targa.
+
+/**
+ * Palco della musica: pedana con gradini sulla strada, fondale con la stella,
+ * tettoia a capanna, casse e microfono. Apre il programma.
+ */
+function palco(b: Builder, p: HouseParams): HouseInfo {
+  const w = 7.2, d = 4.4, floor = 0.78, H = 3.0
+  const fondale = -d + 0.3
+
+  // pedana: cassa scura, tavolato chiaro, due gradini verso la strada
+  b.boxOn(M.wood(C.woodDark), [w, floor, d], [0, 0, -d / 2])
+  b.boxOn(M.wood(C.wood), [w - 0.26, floor + 0.06, d - 0.26], [0, 0, -d / 2])
+  for (const i of [0, 1]) b.boxOn(M.stone(), [3.0, floor * (0.5 + i * 0.5), 0.44], [0, 0, 0.68 - i * 0.44])
+  b.box(M.gold(), [w, 0.07, 0.07], [0, floor + 0.04, 0.02])
+
+  /*
+   * Sul lato sud della strada la mappa mostra il retro degli edifici, quindi un
+   * fondale pieno nasconderebbe proprio la pedana. Resta un parapetto basso, e
+   * sopra solo una cimasa stretta con la stella: da dietro si vede il palco, da
+   * davanti continua a essere un fondale.
+   */
+  const hP = 1.05, hC = 2.6
+  b.box(M.wall(p.wall), [w - 0.5, hP, 0.2], [0, floor + hP / 2, fondale])
+  b.box(M.trim(), [w - 0.36, 0.12, 0.3], [0, floor + hP, fondale])
+  b.box(M.wall(p.wall), [2.8, hC - hP, 0.2], [0, floor + (hP + hC) / 2, fondale])
+  b.box(M.trim(), [3.0, 0.14, 0.3], [0, floor + hC, fondale])
+  for (const sz of [0.12, -0.12] as const)
+    b.at([0, floor + hP + (hC - hP) * 0.48, fondale + sz], 0, () => {
+      b.extrude(M.gold(), starShape(0.5, 0.22), 0.07, [0, 0, 0], [0, 0, 0], 0.02)
     })
-  // cortile con Babbo Natale e la slitta (lato -X locale)
-  const fx = -w / 2 - 2.85
+  for (const sx of [-1, 1] as const) banner(b, [sx * 2.1, floor + 0.3, fondale + 0.11], sx > 0 ? C.red : C.pine)
+
+  /*
+   * La copertura sta solo sulla metà di fondo: dall'alto — ed è da lì che si
+   * guarda la mappa — il tavolato resta scoperto, ed è quello a far capire che
+   * è un palco e non l'ennesima casa col tetto.
+   */
+  const px = w / 2 - 0.3, pz = -1.35
+  for (const sx of [-1, 1] as const) {
+    b.boxOn(M.wood(C.woodDark), [0.2, H, 0.2], [sx * px, floor, pz])
+    b.box(M.wood(C.woodDark), [0.14, 0.14, 1.5], [sx * px, floor + H, pz + 0.6])
+  }
+  b.box(M.wood(C.woodDark), [w - 0.2, 0.18, 0.18], [0, floor + H, pz])
+  /*
+   * La tenda sporge verso la strada, non verso il fondale: dal lato da cui si
+   * guarda la mappa coprirebbe esattamente il tratto di tavolato che si vede
+   * scavalcando il parapetto, ed è l'unica cosa che dice "palco".
+   */
+  b.at([0, floor + H + 0.18, pz], 0, () => awning(b, w - 0.2, 1.35, 0.42))
+  festoonRun(b, px - 0.1, floor + H - 0.12, pz - 0.12)
+
+  // strumenti nel tratto scoperto, dove si vedono: casse ai lati e microfono
+  for (const sx of [-1, 1] as const) {
+    const x = sx * (w / 2 - 0.8)
+    b.boxOn(M.matte('#2b2622'), [0.6, 1.15, 0.48], [x, floor, -2.75], sx * 0.26)
+    for (const [y, r] of [[0.82, 0.19], [0.38, 0.12]] as const)
+      b.cyl(M.matte('#15120f'), r, r, 0.05, 14, [x + sx * 0.1, floor + y, -2.53], [HP, 0, sx * 0.26])
+  }
+  b.cyl(M.iron(), 0.24, 0.28, 0.05, 16, [0.5, floor + 0.03, -2.5])
+  b.rod(M.iron(), [0.5, floor, -2.5], [0.5, floor + 1.4, -2.5], 0.035, 6)
+  b.sphere(M.matte('#2b2622'), 0.11, [0.5, floor + 1.5, -2.45], 1, [1, 1.5, 1])
+
+  // una chitarra appoggiata al parapetto, e abeti ai lati della pedana
+  b.at([-1.6, floor + 0.05, fondale + 0.42], 0, () => {
+    b.cyl(M.wood('#a8622f'), 0.3, 0.3, 0.1, 18, [0, 0.32, 0], [0.22, 0, 0.1])
+    b.box(M.wood(C.woodDark), [0.1, 1.0, 0.07], [0.1, 0.95, 0], [0.22, 0, 0.1])
+  })
+  for (const sx of [-1, 1] as const) potTree(b, [sx * (w / 2 + 0.7), 0, -0.6], 0.95)
+  gifts(b, [w / 2 + 0.7, 0, -1.9], 3, 0.8, 17)
+
+  /*
+   * Platea di fianco al palco, verso le progressive alte. Occupa lo spazio che
+   * teneva il cortile della vecchia Casa di Babbo Natale: senza, il tratto fino
+   * alla postazione successiva si riempirebbe di una casa di contorno in piu'.
+   */
+  const fx = -w / 2 - 2.9
   b.boxOn(M.planar('#e8dfcf', 'slab', 3), [5.4, 0.06, 5.6], [fx, 0, -2.8])
+  for (const x of [fx - 1.3, fx + 0.9]) bench(b, [x, 0.06, -2.6], HP)
+  brazier(b, [fx - 2.0, 0.06, -0.85], 5)
+  pine(b, [fx + 0.4, 0.06, -4.9], 2.5, 12, true)
   for (const s of [-1, 1]) {
     b.boxOn(M.stone(), [0.3, 0.6, 0.3], [fx + s * 2.6, 0, -0.1])
     b.sphere(M.gold(), 0.09, [fx + s * 2.6, 0.7, -0.1], 1)
   }
+  b.box(M.trim(C.white), [5.2, 0.06, 0.06], [fx, 0.42, -0.1])
   for (let i = 0; i < 9; i++) b.boxOn(M.trim(C.white), [0.07, 0.5, 0.07], [fx - 2.6 + 0.4 + i * 0.6, 0, -5.5])
   b.box(M.trim(C.white), [5.2, 0.06, 0.06], [fx, 0.42, -5.5])
-  santa(b, [fx + 0.7, 0.06, -2.1], -2.5)
-  sleigh(b, [fx - 1.2, 0.06, -3.9], 2.6)
-  pine(b, [fx + 1.8, 0.06, -4.6], 2.6, 5, true)
-  gifts(b, [fx - 0.6, 0.06, -1.1], 4, 0.9, 31)
-  return { plaque: pl, plaqueSize: 0.35, top: ridge + 0.2 }
+
+  /*
+   * La targa va sulla fascia della pedana, verso la strada: il numero lo disegna
+   * Stands.tsx sempre rivolto come la facciata, quindi su una superficie girata
+   * in un altro verso resterebbe nascosto dentro il palco.
+   */
+  const pl = plaque(b, [2.45, floor * 0.52, 0.03], 0.7, 0.4, p.enamel)
+  return { plaque: pl, plaqueSize: 0.35, top: floor + H + 1.1 }
+}
+
+/**
+ * Cartellone degli sponsor: tavola su due montanti, cornice dorata, tettuccio e
+ * i riquadri dei loghi appena accennati. Apre la finestra degli sponsor.
+ */
+function cartellone(b: Builder, p: HouseParams): HouseInfo {
+  const w = 5.4, h = 2.9, base = 1.2
+  const cy = base + h / 2
+
+  // basamenti e montanti
+  for (const s of [-1, 1] as const) {
+    const x = s * (w / 2 - 0.4)
+    b.boxOn(M.stone(C.stoneDark), [0.58, 0.5, 0.62], [x, 0, -0.3])
+    b.boxOn(M.wood(C.woodDark), [0.3, base + h - 0.2, 0.3], [x, 0.45, -0.3])
+    b.sphere(M.gold(), 0.1, [x, base + h + 0.3, -0.3], 1)
+  }
+
+  // tavola con cornice
+  signBoard(b, w, h, [0, cy, -0.18], C.woodDark)
+  b.box(M.matte(p.wall), [w - 0.34, h - 0.32, 0.06], [0, cy, -0.12])
+
+  /*
+   * I riquadri dei loghi: non si leggerebbero comunque a questa scala, quindi
+   * sono solo macchie chiare che fanno capire che la tavola è piena di marchi.
+   */
+  const rnd = seeded(7)
+  const cols = 4, rows = 3
+  const cw = (w - 0.9) / cols, ch = (h - 0.95) / rows
+  for (let r = 0; r < rows; r++)
+    for (let c = 0; c < cols; c++) {
+      const x = -((cols - 1) * cw) / 2 + c * cw
+      const y = cy + 0.1 + ((rows - 1) * ch) / 2 - r * ch
+      b.box(M.matte(rnd() > 0.5 ? C.white : '#f3e6cd'), [cw * 0.78, ch * 0.62, 0.03], [x, y, -0.085])
+    }
+  // riga del titolo, in alto
+  b.box(M.gold(), [w - 0.9, 0.12, 0.04], [0, cy + h / 2 - 0.3, -0.085])
+
+  // tettuccio spiovente e due lanterne
+  b.box(M.roof(C.roofAlt), [w + 0.5, 0.14, 0.95], [0, base + h + 0.2, -0.42], [deg(16), 0, 0])
+  b.box(M.trim(), [w + 0.56, 0.08, 0.12], [0, base + h + 0.08, 0.02])
+  for (const s of [-1, 1] as const) wallLantern(b, [s * (w / 2 - 0.95), base + h - 0.35, -0.08])
+  garland(b, [[-w / 2 + 0.3, base + h + 0.05, 0.02], [0, base + h - 0.3, 0.06], [w / 2 - 0.3, base + h + 0.05, 0.02]], 0.07)
+
+  return { plaque: [0, base + h + 0.4, 0], plaqueSize: 0.35, top: base + h + 0.6 }
 }
 
 /** Capanna del presepe con stella cometa. */
@@ -488,7 +593,7 @@ function campanile(b: Builder, p: HouseParams): HouseInfo {
 }
 
 export const STAND_MODELS: Record<StandModel, (b: Builder, p: HouseParams) => HouseInfo> = {
-  casetta, evento, eventoCorte, sede, babbo, timpano, campanile,
+  casetta, evento, eventoCorte, sede, timpano, campanile, palco, cartellone,
 }
 
 // ---------------------------------------------------------------------------

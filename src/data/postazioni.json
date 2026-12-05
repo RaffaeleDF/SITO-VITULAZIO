@@ -10,7 +10,6 @@
         "strada": "via-roma",
         "lato": "sud",
         "progressiva": 8
-        
       },
       "casetta": {
         "modello": "casetta",
@@ -20,9 +19,18 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-          { "nome": "Cuoppo di castagne", "tipo": "piatto" },
-          { "nome": "Caciotta di formaggio", "tipo": "strada" },
-          { "nome": "Vin Brulé", "tipo": "bevanda" }
+        {
+          "nome": "Cuoppo di castagne",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Caciotta di formaggio",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vin Brulé",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
@@ -43,12 +51,26 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-          { "nome": "Braciola", "tipo": "piatto" },
-          { "nome": "Braciola di cotica", "tipo": "piatto" },
-          { "nome": "Strangolapreti (gnocchi)", "tipo": "piatto" },
-          { "nome": "Vino", "tipo": "bevanda" },
-          { "nome": "Acqua", "tipo": "bevanda" }
-
+        {
+          "nome": "Braciola",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Braciola di cotica",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Strangolapreti (gnocchi)",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
@@ -69,11 +91,26 @@
       "modello3d": null,
       "descrizione": "Descrizione provvisoria della postazione.",
       "menu": [
-        { "nome": "Guanti", "tipo": "strada" },
-        { "nome": "Zippuli", "tipo": "strada" },
-        { "nome": "Pizza figliata", "tipo": "strada" },
-        { "nome": "Struffoli", "tipo": "strada" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Guanti",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Zippuli",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Pizza figliata",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Struffoli",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
@@ -94,11 +131,26 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Pettole e fagioli", "tipo": "piatto" },
-        { "nome": "Panorra (pane cotto, fagioli e broccoli)", "tipo": "piatto" },
-        { "nome": "Fagioli nel pignato", "tipo": "strada" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Pettole e fagioli",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Panorra (pane cotto, fagioli e broccoli)",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Fagioli nel pignato",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
@@ -123,10 +175,15 @@
         "Laboratorio in midollino con Duo Creativo"
       ],
       "foto": [
-        { "src": "foto/midollino/stella.jpg", "titolo": "Stella in midollino" },
-        { "src": "foto/midollino/cestino.jpg", "titolo": "Lavorazioni artigianali del midollino" }
+        {
+          "src": "foto/midollino/stella.jpg",
+          "titolo": "Stella in midollino"
+        },
+        {
+          "src": "foto/midollino/cestino.jpg",
+          "titolo": "Lavorazioni artigianali del midollino"
+        }
       ]
-      
     },
     {
       "id": "casa-babbo-natale",
@@ -136,10 +193,10 @@
       "posizione": {
         "strada": "via-roma",
         "lato": "sud",
-        "progressiva": 43.5
+        "progressiva": 37.8
       },
       "casetta": {
-        "modello": "babbo",
+        "modello": "campanile",
         "muro": "rosa",
         "portone": "rosso"
       },
@@ -151,13 +208,44 @@
         "Foto ricordo dell’evento"
       ],
       "foto": [
-        { "src": "foto/babbo/babbo1.jpg", "titolo": "La casa di Babbo Natale" },
-        { "src": "foto/babbo/babbo2.jpg", "titolo": "La Poltrona dei desideri" }
+        {
+          "src": "foto/babbo/babbo1.jpg",
+          "titolo": "La casa di Babbo Natale"
+        },
+        {
+          "src": "foto/babbo/babbo2.jpg",
+          "titolo": "La Poltrona dei desideri"
+        }
+      ]
+    },
+    {
+      "id": "palco",
+      "numero": 7,
+      "nome": "Palco della musica",
+      "categoria": "spettacolo",
+      "posizione": {
+        "strada": "via-roma",
+        "lato": "sud",
+        "progressiva": 43.5
+      },
+      "casetta": {
+        "modello": "palco",
+        "muro": "#2f6047",
+        "portone": "noce"
+      },
+      "modello3d": null,
+      "descrizione": "Il cuore sonoro della festa: su questo palco si alternano i gruppi di musica popolare, i cori e gli spettacoli che accompagnano le tre serate. Qui sotto trovi chi suona e a che ora.",
+      "menu": [],
+      "pulsanti": [
+        {
+          "etichetta": "Guarda il programma",
+          "apre": "programma"
+        }
       ]
     },
     {
       "id": "vico-modena",
-      "numero": 7,
+      "numero": 8,
       "nome": "Vico Modena",
       "categoria": "enogastronomia",
       "posizione": {
@@ -173,14 +261,23 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Caciocavallo impiccato", "tipo": "strada" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Caciocavallo impiccato",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
       "id": "vico-del-vimini",
-      "numero": 8,
+      "numero": 9,
       "nome": "Vico del Vimini",
       "categoria": "evento",
       "posizione": {
@@ -196,17 +293,23 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [],
-       "attivita": [
+      "attivita": [
         "Lavorazioni in vimini live"
       ],
-        "foto": [
-        { "src": "foto/vimini/cesto.jpg", "titolo": "Cestino di vimini" },
-        { "src": "foto/vimini/vico.jpg", "titolo": "L'angolo del vimini" }
+      "foto": [
+        {
+          "src": "foto/vimini/cesto.jpg",
+          "titolo": "Cestino di vimini"
+        },
+        {
+          "src": "foto/vimini/vico.jpg",
+          "titolo": "L'angolo del vimini"
+        }
       ]
     },
     {
       "id": "vico-flacco",
-      "numero": 9,
+      "numero": 10,
       "nome": "Vico Flacco",
       "categoria": "enogastronomia",
       "posizione": {
@@ -222,15 +325,27 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Cuzzetiello con polpette", "tipo": "strada" },
-        { "nome": "Cuzzetiello con salsiccia e broccoli", "tipo": "strada" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Cuzzetiello con polpette",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Cuzzetiello con salsiccia e broccoli",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
       "id": "vico-cuccari",
-      "numero": 10,
+      "numero": 11,
       "nome": "Vico Cuccari",
       "categoria": "enogastronomia",
       "posizione": {
@@ -246,14 +361,23 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Cuoppo di alici fritte", "tipo": "strada" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Cuoppo di alici fritte",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
       "id": "vico-gesuiti",
-      "numero": 11,
+      "numero": 12,
       "nome": "Vico Gesuiti — Il mio viaggio a Vitulazio",
       "categoria": "evento",
       "posizione": {
@@ -273,23 +397,88 @@
         "Mostra fotografica d’autore"
       ],
       "foto": [
-        { "src": "foto/mostra/orologio.jpg", "titolo": "Orologio Piazza Croce" },
-        { "src": "foto/mostra/firenze.jpg", "titolo": "Vico Firenze" },
-        { "src": "foto/mostra/arezzo.jpg", "titolo": "Vico Arezzo" },
-        { "src": "foto/mostra/flacco.jpg", "titolo": "Vico Flacco" },
-        { "src": "foto/mostra/stefano.jpg", "titolo": "Vico Santo Stefano" },
-        { "src": "foto/mostra/grosseto.jpg", "titolo": "Vico Grosseto" },
-        { "src": "foto/mostra/cuccari.jpg", "titolo": "Vico Cuccari" },
-        { "src": "foto/mostra/vincenzo.jpg", "titolo": "Vico San Vincenzo" },
-        { "src": "foto/mostra/bernardo.jpg", "titolo": "Vico San Bernardo" },
-        { "src": "foto/mostra/alfonso.jpg", "titolo": "Vico Sant’Alfonso" },
-        { "src": "foto/mostra/modena.jpg", "titolo": "Vico Modena" },
-        { "src": "foto/mostra/gesuiti.jpg", "titolo": "Vico Gesuiti" }
+        {
+          "src": "foto/mostra/orologio.jpg",
+          "titolo": "Orologio Piazza Croce"
+        },
+        {
+          "src": "foto/mostra/firenze.jpg",
+          "titolo": "Vico Firenze"
+        },
+        {
+          "src": "foto/mostra/arezzo.jpg",
+          "titolo": "Vico Arezzo"
+        },
+        {
+          "src": "foto/mostra/flacco.jpg",
+          "titolo": "Vico Flacco"
+        },
+        {
+          "src": "foto/mostra/stefano.jpg",
+          "titolo": "Vico Santo Stefano"
+        },
+        {
+          "src": "foto/mostra/grosseto.jpg",
+          "titolo": "Vico Grosseto"
+        },
+        {
+          "src": "foto/mostra/cuccari.jpg",
+          "titolo": "Vico Cuccari"
+        },
+        {
+          "src": "foto/mostra/vincenzo.jpg",
+          "titolo": "Vico San Vincenzo"
+        },
+        {
+          "src": "foto/mostra/bernardo.jpg",
+          "titolo": "Vico San Bernardo"
+        },
+        {
+          "src": "foto/mostra/alfonso.jpg",
+          "titolo": "Vico Sant’Alfonso"
+        },
+        {
+          "src": "foto/mostra/modena.jpg",
+          "titolo": "Vico Modena"
+        },
+        {
+          "src": "foto/mostra/gesuiti.jpg",
+          "titolo": "Vico Gesuiti"
+        }
+      ]
+    },
+    {
+      "id": "sede-associazione",
+      "numero": 13,
+      "nome": "Sede dell’Associazione",
+      "categoria": "associazione",
+      "posizione": {
+        "strada": "via-agnena",
+        "lato": "est",
+        "progressiva": 11
+      },
+      "casetta": {
+        "modello": "sede",
+        "muro": "avorio",
+        "portone": "noce"
+      },
+      "modello3d": null,
+      "descrizione": "Vitulazio Ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
+      "menu": [],
+      "pulsanti": [
+        {
+          "etichetta": "Chi siamo",
+          "apre": "info"
+        },
+        {
+          "etichetta": "I nostri sponsor",
+          "apre": "sponsor"
+        }
       ]
     },
     {
       "id": "vico-san-vincenzo",
-      "numero": 13,
+      "numero": 14,
       "nome": "Vico San Vincenzo",
       "categoria": "enogastronomia",
       "posizione": {
@@ -305,17 +494,35 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Pizza nel ruoto", "tipo": "strada" },
-        { "nome": "Pizzetta fritta", "tipo": "strada" },
-        { "nome": "Pizzetta di cavolfiori", "tipo": "strada" },
-        { "nome": "Pizza a portafoglio", "tipo": "strada" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Pizza nel ruoto",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Pizzetta fritta",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Pizzetta di cavolfiori",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Pizza a portafoglio",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
       "id": "vico-san-bernardo",
-      "numero": 14,
+      "numero": 15,
       "nome": "Vico San Bernardo",
       "categoria": "enogastronomia",
       "posizione": {
@@ -331,17 +538,35 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Pasta patate e provola", "tipo": "piatto" },
-        { "nome": "Patate e salsiccia", "tipo": "piatto" },
-        { "nome": "Trippa", "tipo": "piatto" },
-        { "nome": "Crocchè", "tipo": "strada" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Pasta patate e provola",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Patate e salsiccia",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Trippa",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Crocchè",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
       "id": "vico-san-francesco",
-      "numero": 15,
+      "numero": 16,
       "nome": "Vico San Francesco",
       "categoria": "enogastronomia",
       "posizione": {
@@ -357,13 +582,19 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Pizza a portafoglio", "tipo": "strada" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Pizza a portafoglio",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
     },
     {
       "id": "presepe-vivente",
-      "numero": 16,
+      "numero": 17,
       "nome": "Presepe Vivente — Oratorio San Francesco",
       "categoria": "evento",
       "posizione": {
@@ -384,13 +615,19 @@
         "Scene della Natività con i figuranti del paese"
       ],
       "foto": [
-        { "src": "foto/presepe/lavori.jpg", "titolo": "L'angolo del bucato"},
-        { "src": "foto/presepe/natività.jpg", "titolo": "La culla di paglia"}
+        {
+          "src": "foto/presepe/lavori.jpg",
+          "titolo": "L'angolo del bucato"
+        },
+        {
+          "src": "foto/presepe/natività.jpg",
+          "titolo": "La culla di paglia"
+        }
       ]
     },
     {
       "id": "vico-sant-alfonso",
-      "numero": 17,
+      "numero": 18,
       "nome": "Vico Sant’Alfonso",
       "categoria": "enogastronomia",
       "posizione": {
@@ -406,31 +643,27 @@
       "modello3d": null,
       "descrizione": "",
       "menu": [
-        { "nome": "Polenta con sugo di salsiccia", "tipo": "piatto" },
-        { "nome": "Arrosticini di pecora", "tipo": "strada" },
-        { "nome": "Soffritto", "tipo": "piatto" },
-        { "nome": "Vino", "tipo": "bevanda" },
-        { "nome": "Acqua", "tipo": "bevanda" }
+        {
+          "nome": "Polenta con sugo di salsiccia",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Arrosticini di pecora",
+          "tipo": "strada"
+        },
+        {
+          "nome": "Soffritto",
+          "tipo": "piatto"
+        },
+        {
+          "nome": "Vino",
+          "tipo": "bevanda"
+        },
+        {
+          "nome": "Acqua",
+          "tipo": "bevanda"
+        }
       ]
-    },
-    {
-      "id": "sede-associazione",
-      "numero": 12,
-      "nome": "Sede dell’Associazione",
-      "categoria": "associazione",
-      "posizione": {
-        "strada": "via-agnena",
-        "lato": "est",
-        "progressiva": 11
-      },
-      "casetta": {
-        "modello": "sede",
-        "muro": "avorio",
-        "portone": "noce"
-      },
-      "modello3d": null,
-      "descrizione": "Vitulazio Ieri e Oggi 2018 , un’Associazione  nata per custodire, promuovere e far vivere il nostro territorio attraverso cultura, volontariato e solidarietà. Da  anni curiamo con passione l'evento Natale 'ndo Purton,  che anima il cuore di Vitulazio tra tradizione, condivisione e beneficenza.",
-      "menu": []
     }
   ]
 }

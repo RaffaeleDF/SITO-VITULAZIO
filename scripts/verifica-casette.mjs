@@ -9,7 +9,14 @@ import fs from 'fs'
 const pc = JSON.parse(fs.readFileSync('src/data/percorso.json', 'utf8'))
 const ps = JSON.parse(fs.readFileSync('src/data/postazioni.json', 'utf8'))
 const src = fs.readFileSync('src/map/build/houses.ts', 'utf8')
-const table = src.split('STAND_FOOTPRINT: Record<StandModel, Footprint> = {')[1].split('}\n')[0]
+/*
+ * Ritaglia la sola tabella degli ingombri. Il taglio va fatto con \r?\n: qui i
+ * file hanno i fine riga di Windows, e cercando '}\n' la fine della tabella non
+ * si trovava mai — nel ritaglio finiva anche STAND_BODY, che ha le stesse
+ * chiavi, e vincendo l'ultima lettura ogni modello prendeva la misura del corpo
+ * invece dell'ingombro: cortili e platee sparivano dal conto.
+ */
+const table = src.split('STAND_FOOTPRINT: Record<StandModel, Footprint> = {')[1].split(/\}\r?\n/)[0]
 const FP = Object.fromEntries(
   [...table.matchAll(/(\w+): \{ x0: (-?[\d.]+), x1: (-?[\d.]+)/g)].map((m) => [m[1], [+m[2], +m[3]]]),
 )

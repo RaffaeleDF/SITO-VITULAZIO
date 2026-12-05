@@ -29,7 +29,8 @@ interface MapState {
   /** porzione di schermo coperta da intestazione e pannelli, in px */
   insets: Insets
   command: (CameraCommand & { n: number }) | null
-  select: (id: string | null) => void
+  /** scorrendo: si passa da una scheda all'altra coi tasti o con le frecce, non si apre nulla di nuovo */
+  select: (id: string | null, scorrendo?: boolean) => void
   hover: (id: string | null) => void
   setReady: () => void
   setListOpen: (open: boolean) => void
@@ -52,12 +53,12 @@ export const useMap = create<MapState>((set, get) => ({
   audio: audioAttivo(),
   insets: { top: 84, right: 0, bottom: 0 },
   command: null,
-  select: (id) => {
+  select: (id, scorrendo) => {
     const prima = get().selectedId
     set({ selectedId: id, listOpen: false })
     if (id) {
-      // con la scheda già aperta non si apre nulla: si scorre
-      play(prima ? 'passo' : 'apri')
+      // toccare una casetta suona la campanella; scorrere le schede no, sarebbe un carillon
+      play(scorrendo ? 'passo' : 'campana')
       get().send({ type: 'focus', id })
     } else if (prima) play('chiudi')
   },

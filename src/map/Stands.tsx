@@ -1,12 +1,14 @@
 import { Billboard, Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { useMap } from '../state/store'
+import { starShape } from './build/builder'
 import { C, getMaterial } from './build/materials'
 import { FONT_NUMBERS } from './fonts'
 import { GlbModel } from './GlbModel'
-import type { HitBox, SceneData, StandRender } from './scene'
+import { type Richiamo, isBlu } from './layout'
+import type { HitBox, RichiamoRender, SceneData, StandRender } from './scene'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const CLICK_TOLERANCE = 8
@@ -33,6 +35,24 @@ function handlers(id: string) {
       e.stopPropagation()
       if (e.delta > CLICK_TOLERANCE) return
       select(id)
+    },
+  }
+}
+
+/** Palco e cartellone non aprono una scheda: portano alla finestra che gli compete. */
+function apreFinestra(apre: Richiamo) {
+  return {
+    onPointerOver: (e: ThreeEvent<PointerEvent>) => {
+      e.stopPropagation()
+      document.body.style.cursor = 'pointer'
+    },
+    onPointerOut: () => {
+      document.body.style.cursor = ''
+    },
+    onClick: (e: ThreeEvent<MouseEvent>) => {
+      e.stopPropagation()
+      if (e.delta > CLICK_TOLERANCE) return
+      useMap.getState().setOverlay(apre)
     },
   }
 }
@@ -126,7 +146,7 @@ function Marker({ s }: { s: StandRender }) {
   const pop = useRef(1)
   const night = useMap((st) => st.night)
   const event = s.stand.categoria === 'evento'
-  const assoc = s.stand.categoria === 'associazione'
+  const assoc = isBlu(s.stand.categoria)
   const face = selected ? C.gold : assoc ? C.goldDark : event ? '#24553d' : '#a8302b'
   const ink = selected ? '#3a2614' : '#fbf1dc'
   const h = useMemo(() => handlers(id), [id])
@@ -175,6 +195,100 @@ function Marker({ s }: { s: StandRender }) {
   )
 }
 
+/**
+ * Segnaposto di un richiamo. Fuori è identico a quello dell'associazione — stessa
+ * faccia, stessa ghiera dorata — perché appartiene alla stessa famiglia; dentro,
+ * al posto del numero, c'è un simbolo: non è una postazione e non ne ha uno.
+ */
+function MarkerRichiamo({ r }: { r: RichiamoRender }) {
+  const camera = useThree((st) => st.camera) as THREE.OrthographicCamera
+  const width = useThree((st) => st.size.width)
+  const invalidate = useThree((st) => st.invalidate)
+  const ref = useRef<THREE.Group>(null)
+  const pop = useRef(1)
+  const [sopra, setSopra] = useState(false)
+  const night = useMap((st) => st.night)
+  const h = useMemo(() => apreFinestra(r.apre), [r.apre])
+  // gli sponsor hanno la loro voce in legenda, e quindi il loro colore
+  const face = r.apre === 'sponsor' ? C.arancio : C.goldDark
+
+  useFrame((_, dt) => {
+    const g = ref.current
+    if (!g) return
+    const base = width < 760 ? 25 : 31
+    const z = camera.zoom
+    const px = base * Math.min(1.45, Math.max(1, Math.pow(z / 12, 0.3)))
+    const target = sopra ? 1.18 : 1
+    pop.current += (target - pop.current) * Math.min(1, dt * 12)
+    if (Math.abs(target - pop.current) > 0.003) invalidate()
+    g.scale.setScalar((px / z) * pop.current)
+  })
+
+  return (
+    <group position={r.marker}>
+      <Billboard>
+        <group
+          ref={ref}
+          {...h}
+          onPointerOver={(e) => {
+            h.onPointerOver(e)
+            setSopra(true)
+          }}
+          onPointerOut={() => {
+            h.onPointerOut()
+            setSopra(false)
+          }}
+        >
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <cylinderGeometry args={[0.5, 0.5, 0.12, 40]} />
+            <meshStandardMaterial color={face} roughness={0.55} metalness={0.6} emissive={face} emissiveIntensity={night ? 0.5 : 0} />
+          </mesh>
+          <mesh>
+            <torusGeometry args={[0.5, 0.065, 10, 48]} />
+            <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} emissive={C.gold} emissiveIntensity={night ? 0.35 : 0} />
+          </mesh>
+          <mesh position={[0, -0.64, 0]} rotation={[0, 0, Math.PI]}>
+            <coneGeometry args={[0.12, 0.24, 12]} />
+            <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} />
+          </mesh>
+          {r.icona === 'nota' ? <NotaMusicale /> : <Stella />}
+        </group>
+      </Billboard>
+    </group>
+  )
+}
+
+/** Croma stilizzata: testa inclinata, gambo e bandierina. */
+function NotaMusicale() {
+  const oro = <meshStandardMaterial color="#fbf1dc" roughness={0.45} />
+  return (
+    <group position={[0, 0.02, 0.075]} scale={0.46}>
+      <mesh position={[-0.28, -0.36, 0]} rotation={[0, 0, 0.42]}>
+        <cylinderGeometry args={[0.36, 0.36, 0.1, 20]} />
+        {oro}
+      </mesh>
+      <mesh position={[0.03, 0.18, 0]}>
+        <boxGeometry args={[0.13, 1.16, 0.1]} />
+        {oro}
+      </mesh>
+      <mesh position={[0.3, 0.6, 0]} rotation={[0, 0, -0.38]}>
+        <boxGeometry args={[0.13, 0.62, 0.1]} />
+        {oro}
+      </mesh>
+    </group>
+  )
+}
+
+/** Stella a cinque punte, la stessa che sta in cima al campanile. */
+function Stella() {
+  const geo = useMemo(() => new THREE.ExtrudeGeometry(starShape(0.34, 0.15), { depth: 0.08, bevelEnabled: false }), [])
+  return (
+    <mesh geometry={geo} position={[0, 0.02, 0.075]}>
+      <meshStandardMaterial color="#fbf1dc" roughness={0.45} />
+    </mesh>
+  )
+}
+
 /** Volumi invisibili: rendono cliccabile l'intera casetta e fanno da schermo per ciò che sta dietro. */
 function HitBoxes({ boxes }: { boxes: HitBox[] }) {
   const mat = useMemo(() => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, colorWrite: false }), [])
@@ -189,7 +303,13 @@ function HitBoxes({ boxes }: { boxes: HitBox[] }) {
   return (
     <>
       {boxes.map((b, i) => (
-        <mesh key={i} position={b.center} rotation={[0, b.rotY, 0]} material={mat} {...(b.id ? handlers(b.id) : block)}>
+        <mesh
+          key={i}
+          position={b.center}
+          rotation={[0, b.rotY, 0]}
+          material={mat}
+          {...(b.id ? handlers(b.id) : b.apre ? apreFinestra(b.apre) : block)}
+        >
           <boxGeometry args={b.size} />
         </mesh>
       ))}
@@ -206,6 +326,9 @@ export function Stands({ scene }: { scene: SceneData }) {
           <Stand s={s} />
           <Marker s={s} />
         </group>
+      ))}
+      {scene.richiami.map((r) => (
+        <MarkerRichiamo key={r.id} r={r} />
       ))}
     </>
   )

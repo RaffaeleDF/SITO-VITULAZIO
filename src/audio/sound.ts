@@ -13,7 +13,7 @@
  */
 
 /** nomi degli eventi sonori; la gerarchia è nella tabella PRIORITA */
-export type SoundName = 'tocco' | 'passo' | 'apri' | 'chiudi' | 'ritorno' | 'giorno' | 'notte'
+export type SoundName = 'tocco' | 'passo' | 'apri' | 'campana' | 'chiudi' | 'ritorno' | 'giorno' | 'notte'
 
 const F3 = 174.61
 const F4 = 349.23
@@ -21,7 +21,9 @@ const A4 = 440.0
 const C5 = 523.25
 const D5 = 587.33
 const F5 = 698.46
+const G5 = 784.0
 const A5 = 880.0
+const C6 = 1046.5
 
 interface Nota {
   hz: number
@@ -70,6 +72,22 @@ const CATALOGO: Record<SoundName, Ricetta> = {
     note: [
       { hz: F4, t: 0, dur: 0.42, gain: 1 },
       { hz: C5, t: 0.045, dur: 0.5, gain: 0.78 },
+    ],
+  },
+  /*
+   * Aprire la scheda di una casetta: una campanella vera, quinta e ottava sopra
+   * la fondamentale, con la coda lunga che lascia la stanza addobbata. È il
+   * suono che si sente più spesso girando la mappa, quindi è l'unico a cui vale
+   * la pena dare una coda: è il Natale del sito.
+   */
+  campana: {
+    gain: 0.3,
+    detune: 6,
+    pausa: 60,
+    note: [
+      { hz: C5, t: 0, dur: 0.95, gain: 1 },
+      { hz: G5, t: 0.055, dur: 0.62, gain: 0.58 },
+      { hz: C6, t: 0.11, dur: 0.46, gain: 0.32 },
     ],
   },
   // la stessa quarta al contrario e più breve: si richiude
@@ -246,6 +264,7 @@ if (typeof window !== 'undefined') {
 const PRIORITA: Record<SoundName, number> = {
   notte: 5,
   giorno: 5,
+  campana: 4,
   apri: 3,
   ritorno: 3,
   chiudi: 2,

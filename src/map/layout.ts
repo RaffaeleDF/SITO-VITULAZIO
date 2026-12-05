@@ -8,7 +8,17 @@ import { type FillerSpec, STAND_FOOTPRINT, type StandModel, fillerSpec } from '.
  */
 
 export type Lato = 'nord' | 'sud' | 'est' | 'ovest'
-export type Categoria = 'enogastronomia' | 'evento' | 'associazione'
+
+/** Finestra che si apre da un pulsante o da un richiamo: sono le voci del menu. */
+export type Richiamo = 'programma' | 'sponsor' | 'info'
+export type Categoria = 'enogastronomia' | 'evento' | 'associazione' | 'spettacolo'
+
+/**
+ * Associazione e spettacoli sono la stessa famiglia in mappa — stesso blu, stessa
+ * scheda con i pulsanti al posto del menu — ma restano due categorie distinte
+ * perché la scheda ne scrive il nome ("Associazione" / "Spettacolo").
+ */
+export const isBlu = (c: Categoria) => c === 'associazione' || c === 'spettacolo'
 
 /** Icona mostrata accanto alla voce: piatto (da mangiare seduti), bevanda, cibo di strada. */
 export type TipoVoce = 'piatto' | 'bevanda' | 'strada'
@@ -38,8 +48,16 @@ export interface Postazione {
   menu: VoceMenu[]
   /** eventi e associazione: cosa si fa in questa postazione */
   attivita?: string[]
+  /** associazione e spettacoli: al posto delle attività, i collegamenti alle finestre */
+  pulsanti?: Pulsante[]
   /** eventi e associazione: immagini mostrate in fondo alla scheda */
   foto?: Foto[]
+}
+
+/** Pulsante dentro la scheda che porta a una delle finestre. */
+export interface Pulsante {
+  etichetta: string
+  apre: Richiamo
 }
 
 export interface Strada {
@@ -78,7 +96,12 @@ export const STRADE: Strada[] = percorso.strade.map((s) => {
 
 export const PUNTI: PuntoInteresse[] = percorso.puntiDiInteresse as PuntoInteresse[]
 
-/** Edificio senza numero (es. il campanile) allineato su una strada come le casette. */
+/**
+ * Edificio senza numero allineato su una strada come le casette.
+ * Con `apre` diventa un richiamo: prende un segnaposto e al clic apre una
+ * finestra invece di una scheda (il palco porta al programma, il cartellone
+ * agli sponsor).
+ */
 export interface Monumento {
   id: string
   nome: string
@@ -88,6 +111,9 @@ export interface Monumento {
   progressiva: number
   muro: string
   portone: string
+  apre?: Richiamo
+  /** simbolo disegnato dentro il segnaposto, al posto del numero */
+  icona?: 'nota' | 'stella'
 }
 
 export const MONUMENTI: Monumento[] = ((percorso as { monumenti?: unknown[] }).monumenti ?? []) as Monumento[]
