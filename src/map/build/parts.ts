@@ -309,6 +309,15 @@ export function gableBody(b: Builder, wall: string, w: number, d: number, H: num
   return apex
 }
 
+/*
+ * Sporto di gronda verso le case vicine. In fila le case stanno a 0,30 m l'una
+ * dall'altra (GAP in layout.ts): con lo sporto pieno su ogni lato le falde si
+ * sovrapporrebbero di oltre mezzo metro e i tetti si taglierebbero a vicenda.
+ * Verso la strada e sul retro non c'e' niente da urtare, e li lo sporto resta
+ * intero: e' anche l'unico che si vede dall'alto.
+ */
+const SPORTO_LATERALE = 0.12
+
 export interface GableRoofOpts {
   span: number
   length: number
@@ -326,8 +335,11 @@ export interface GableRoofOpts {
 
 /** Tetto a capanna con spessore, colmo, tegole e bordi di finitura. */
 export function gableRoof(b: Builder, o: GableRoofOpts) {
-  const ov = o.overhang ?? 0.42
-  const gov = o.gableOverhang ?? 0.32
+  // asse z: la campata e' la larghezza sulla strada, quindi il laterale e' 'overhang';
+  // asse x: il colmo corre lungo la strada e il laterale e' 'gableOverhang'
+  const lato = o.axis === 'z'
+  const ov = lato ? SPORTO_LATERALE : (o.overhang ?? 0.42)
+  const gov = lato ? (o.gableOverhang ?? 0.32) : SPORTO_LATERALE
   const th = o.thick ?? 0.2
   const t = Math.tan(o.pitch)
   const half = o.span / 2 + ov
@@ -382,7 +394,8 @@ export interface HipRoofOpts {
 export function hipRoof(b: Builder, o: HipRoofOpts) {
   const ov = o.overhang ?? 0.45
   const t = Math.tan(o.pitch)
-  const W = o.w + ov * 2, D = o.d + ov * 2
+  // w e' la larghezza sulla strada: li' lo sporto va contenuto, in profondita' no
+  const W = o.w + SPORTO_LATERALE * 2, D = o.d + ov * 2
   const y0 = o.eaveY - ov * t
   const h = (Math.min(W, D) / 2) * t
   const A: V3 = [-W / 2, y0, -D / 2], B: V3 = [W / 2, y0, -D / 2], Cc: V3 = [W / 2, y0, D / 2], Dd: V3 = [-W / 2, y0, D / 2]

@@ -6,7 +6,7 @@ import {
   pilasters, plainDoor, plaque, portone, quoins, signBoard, wallLantern, windowPart, wreath, zoccolo,
 } from './parts'
 import { crates, gifts, potTree } from './props'
-import { bench, brazier, pine } from './decor'
+import { pine, santa, sleigh } from './decor'
 
 /*
  * Modelli di casetta.
@@ -65,7 +65,7 @@ export const STAND_FOOTPRINT: Record<StandModel, Footprint> = {
   timpano: { x0: -3.0, x1: 3.0, d: 7.0 },
   sede: { x0: -3.4, x1: 3.4, d: 7.0 },
   campanile: { x0: -2.1, x1: 2.1, d: 4.2 },
-  palco: { x0: -9.3, x1: 4.0, d: 5.8 },
+  palco: { x0: -9.3, x1: 3.4, d: 5.8 },
   cartellone: { x0: -2.9, x1: 2.9, d: 1.4 },
 }
 
@@ -144,7 +144,7 @@ function timpano(b: Builder, p: HouseParams): HouseInfo {
  * tettoia a capanna, casse e microfono. Apre il programma.
  */
 function palco(b: Builder, p: HouseParams): HouseInfo {
-  const w = 7.2, d = 4.4, floor = 0.78, H = 3.0
+  const w = 6.6, d = 4.4, floor = 0.78, H = 3.0
   const fondale = -d + 0.3
 
   // pedana: cassa scura, tavolato chiaro, due gradini verso la strada
@@ -209,15 +209,17 @@ function palco(b: Builder, p: HouseParams): HouseInfo {
   gifts(b, [w / 2 + 0.7, 0, -1.9], 3, 0.8, 17)
 
   /*
-   * Platea di fianco al palco, verso le progressive alte. Occupa lo spazio che
-   * teneva il cortile della vecchia Casa di Babbo Natale: senza, il tratto fino
-   * alla postazione successiva si riempirebbe di una casa di contorno in piu'.
+   * Piazzola di fianco al palco, verso le progressive alte: Babbo Natale con la
+   * slitta e i regali, come nel cortile della casa che stava qui prima. Ne
+   * occupa anche lo spazio: senza, il tratto fino alla postazione successiva si
+   * riempirebbe di una casa di contorno in piu'.
    */
   const fx = -w / 2 - 2.9
   b.boxOn(M.planar('#e8dfcf', 'slab', 3), [5.4, 0.06, 5.6], [fx, 0, -2.8])
-  for (const x of [fx - 1.3, fx + 0.9]) bench(b, [x, 0.06, -2.6], HP)
-  brazier(b, [fx - 2.0, 0.06, -0.85], 5)
-  pine(b, [fx + 0.4, 0.06, -4.9], 2.5, 12, true)
+  santa(b, [fx + 0.7, 0.06, -2.1], -2.5)
+  sleigh(b, [fx - 1.2, 0.06, -3.9], 2.6)
+  pine(b, [fx + 1.8, 0.06, -4.6], 2.6, 5, true)
+  gifts(b, [fx - 0.6, 0.06, -1.1], 4, 0.9, 31)
   for (const s of [-1, 1]) {
     b.boxOn(M.stone(), [0.3, 0.6, 0.3], [fx + s * 2.6, 0, -0.1])
     b.sphere(M.gold(), 0.09, [fx + s * 2.6, 0.7, -0.1], 1)

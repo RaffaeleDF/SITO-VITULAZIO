@@ -214,6 +214,8 @@ export function buildScene(): SceneData {
   const labels: Label[] = []
   const fitPoints: V3[] = []
   const hitBoxes: HitBox[] = []
+  /* solo in sviluppo: serve a verificare che nessun edificio ne tocchi un altro */
+  const ingombri: { nome: string; strada: string; rect: Rect }[] = []
   let bar: Rect | null = null
   let stem: Rect | null = null
   const isBar = (s: Strada) => Math.abs(s.dir[0]) >= Math.abs(s.dir[1])
@@ -314,6 +316,14 @@ export function buildScene(): SceneData {
       b.at([l.origin[0], 0, l.origin[1]], l.rotY, () => garden(b, L, Math.round(l.p * 10)))
     }
     blockers.push(rect)
+    if (import.meta.env.DEV) {
+      const nome =
+        l.kind === 'stand' ? `#${l.stand!.numero} ${l.stand!.nome}`
+          : l.kind === 'landmark' ? l.monumento!.nome
+            : l.kind === 'filler' ? 'casa di contorno'
+              : 'giardinetto'
+      ingombri.push({ nome, strada: l.strada.nome, rect })
+    }
     if (isBar(l.strada)) bar = bar ? union(bar, rect) : rect
     else stem = stem ? union(stem, rect) : rect
     const top = l.kind === 'garden' ? 3.5 : 8.5
@@ -479,6 +489,9 @@ export function buildScene(): SceneData {
     }
 
   const all = [barR, stemR].reduce(union)
+  if (import.meta.env.DEV) {
+    ;(globalThis as unknown as Record<string, unknown>).__ingombri = ingombri
+  }
   return { parts: b.build(), hitBoxes, stands, richiami, labels, outline, bounds: all, fitPoints }
 }
 
