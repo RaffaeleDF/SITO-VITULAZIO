@@ -135,11 +135,14 @@ function Lights({ scene, night }: { scene: SceneData; night: boolean }) {
 function StaticRendering({ night }: { night: boolean }) {
   const gl = useThree((s) => s.gl)
   const scene = useThree((s) => s.scene)
+  const invalidate = useThree((s) => s.invalidate)
   const setReady = useMap((s) => s.setReady)
   const frames = useRef(0)
   useEffect(() => {
+    const t0 = performance.now()
     const pmrem = new THREE.PMREMGenerator(gl)
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+    if (import.meta.env.DEV) (globalThis as unknown as Record<string, unknown>).__envMs = Math.round(performance.now() - t0)
     scene.environment = env
     gl.shadowMap.autoUpdate = false
     gl.shadowMap.needsUpdate = true
@@ -152,9 +155,21 @@ function StaticRendering({ night }: { night: boolean }) {
   useEffect(() => {
     scene.environmentIntensity = night ? 0.1 : 0.4
   }, [scene, night])
+  /*
+   * Il velo di caricamento se ne va al secondo fotogramma, quando c'è davvero
+   * qualcosa di disegnato. Ma la scena rende su richiesta: dopo il primo
+   * fotogramma nessuno chiede il secondo, che arrivava due secondi più tardi
+   * per caso — e se nessuno toccava nulla non arrivava affatto, lasciando il
+   * velo lì per sempre. Il secondo fotogramma va chiesto.
+   */
   useFrame(() => {
     frames.current++
-    if (frames.current === 2) setReady()
+    if (import.meta.env.DEV && frames.current === 1) (globalThis as unknown as Record<string, unknown>).__frame1Ms = Math.round(performance.now())
+    if (frames.current === 1) invalidate()
+    if (frames.current === 2) {
+      setReady()
+      if (import.meta.env.DEV) (globalThis as unknown as Record<string, unknown>).__readyMs = Math.round(performance.now())
+    }
   })
   useEffect(() => {
     if (!import.meta.env.DEV) return

@@ -2,6 +2,7 @@ import { Billboard, Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
 import { Suspense, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
+import { play } from '../audio/sound'
 import { useMap } from '../state/store'
 import { starShape } from './build/builder'
 import { C, getMaterial } from './build/materials'
@@ -12,6 +13,16 @@ import type { HitBox, RichiamoRender, SceneData, StandRender } from './scene'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 const CLICK_TOLERANCE = 8
+
+/*
+ * I segnaposto sono tutti uguali: disco, ghiera e puntale. Dichiarandoli nel JSX
+ * ogni postazione si costruiva le proprie tre geometrie — una sessantina in tutto,
+ * tutte identiche, da creare e caricare sulla scheda video a ogni avvio. Qui se ne
+ * creano tre sole e le condividono tutti.
+ */
+const GEO_DISCO = new THREE.CylinderGeometry(0.5, 0.5, 0.12, 40)
+const GEO_GHIERA = new THREE.TorusGeometry(0.5, 0.065, 10, 48)
+const GEO_PUNTALE = new THREE.ConeGeometry(0.12, 0.24, 12)
 
 function useStandState(id: string) {
   const hovered = useMap((s) => s.hoveredId === id)
@@ -52,6 +63,9 @@ function apreFinestra(apre: Richiamo) {
     onClick: (e: ThreeEvent<MouseEvent>) => {
       e.stopPropagation()
       if (e.delta > CLICK_TOLERANCE) return
+      // la campanella delle postazioni: toccare il cartellone è lo stesso gesto.
+      // Vince sul suono di apertura della finestra perché ha priorità più alta.
+      play('campana')
       useMap.getState().setOverlay(apre)
     },
   }
@@ -167,8 +181,7 @@ function Marker({ s }: { s: StandRender }) {
     <group position={s.marker}>
       <Billboard>
         <group ref={ref} {...h}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.5, 0.5, 0.12, 40]} />
+          <mesh rotation={[Math.PI / 2, 0, 0]} geometry={GEO_DISCO}>
             {/* di notte il segnaposto si illumina da sé: la mappa resta leggibile */}
             <meshStandardMaterial
               color={face}
@@ -178,12 +191,10 @@ function Marker({ s }: { s: StandRender }) {
               emissiveIntensity={night ? 0.5 : 0}
             />
           </mesh>
-          <mesh>
-            <torusGeometry args={[0.5, 0.065, 10, 48]} />
+          <mesh geometry={GEO_GHIERA}>
             <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} emissive={C.gold} emissiveIntensity={night ? 0.35 : 0} />
           </mesh>
-          <mesh position={[0, -0.64, 0]} rotation={[0, 0, Math.PI]}>
-            <coneGeometry args={[0.12, 0.24, 12]} />
+          <mesh position={[0, -0.64, 0]} rotation={[0, 0, Math.PI]} geometry={GEO_PUNTALE}>
             <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} />
           </mesh>
           <Text font={FONT_NUMBERS} position={[0, 0.02, 0.075]} fontSize={0.46} color={ink} anchorX="center" anchorY="middle">
@@ -239,16 +250,13 @@ function MarkerRichiamo({ r }: { r: RichiamoRender }) {
             setSopra(false)
           }}
         >
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[0.5, 0.5, 0.12, 40]} />
+          <mesh rotation={[Math.PI / 2, 0, 0]} geometry={GEO_DISCO}>
             <meshStandardMaterial color={face} roughness={0.55} metalness={0.6} emissive={face} emissiveIntensity={night ? 0.5 : 0} />
           </mesh>
-          <mesh>
-            <torusGeometry args={[0.5, 0.065, 10, 48]} />
+          <mesh geometry={GEO_GHIERA}>
             <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} emissive={C.gold} emissiveIntensity={night ? 0.35 : 0} />
           </mesh>
-          <mesh position={[0, -0.64, 0]} rotation={[0, 0, Math.PI]}>
-            <coneGeometry args={[0.12, 0.24, 12]} />
+          <mesh position={[0, -0.64, 0]} rotation={[0, 0, Math.PI]} geometry={GEO_PUNTALE}>
             <meshStandardMaterial color={C.gold} roughness={0.3} metalness={0.85} />
           </mesh>
           {r.icona === 'nota' ? <NotaMusicale /> : <Stella />}

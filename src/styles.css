@@ -129,11 +129,16 @@ svg { display: block; }
   background: rgba(255, 251, 244, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: inset 0 0 0 1px var(--line);
 }
-.dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold-soft); display: inline-block; }
+/* lo spazio fra le voci lo dà il gap della riga, non un margine sul pallino:
+   così il pallino resta attaccato alla propria etichetta anche andando a capo */
+.legend-voce { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.legend-row { gap: 6px 14px; }
+.a-capo { display: none; }
+.dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 2px var(--gold-soft); display: inline-block; flex: none; }
 .dot-food { background: var(--red); }
-.dot-event { background: var(--green); margin-left: 10px; }
-.dot-assoc { background: var(--blu); margin-left: 10px; }
-.dot-sponsor { background: var(--arancio); margin-left: 10px; }
+.dot-event { background: var(--green); }
+.dot-assoc { background: var(--blu); }
+.dot-sponsor { background: var(--arancio); }
 .hint {
   display: table; margin: 8px 0 0; font-size: 12.5px; color: var(--ink-soft); padding: 6px 12px; border-radius: 999px;
   background: rgba(255, 251, 244, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.5s;
@@ -451,6 +456,8 @@ svg { display: block; }
   .sheet-head { padding: 10px 56px 6px 20px; }
   .sheet-head h2 { font-size: 23px; }
   .sheet-body { padding: 4px 20px 20px; }
+  /* un elemento a larghezza piena forza l'a capo: blu e arancio finiscono su una riga loro */
+  .a-capo { display: block; flex-basis: 100%; height: 0; }
   .info-scopi { grid-template-columns: 1fr; }
   .info-beneficenza { flex-direction: column; align-items: flex-start; gap: 14px; }
   .sponsor-logo { width: 126px; height: 70px; padding: 9px 12px; margin-right: 8px; }

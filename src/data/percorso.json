@@ -40,16 +40,6 @@
         -69.7
       ],
       "orientamento": "sud"
-    },
-    {
-      "id": "bagni-pubblici",
-      "nome": "Bagni pubblici",
-      "tipo": "servizi",
-      "posizione": [
-        14.2,
-        -29
-      ],
-      "orientamento": "sud"
     }
   ],
   "monumenti": [

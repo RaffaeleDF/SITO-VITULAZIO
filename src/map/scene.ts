@@ -272,7 +272,8 @@ export function buildScene(): SceneData {
             // il numero della postazione sceglie le varianti decorative della casetta
             seed: st.numero,
           })
-          render.plaque = { pos: b.toWorld(info.plaque), size: info.plaqueSize }
+          // il palco non ha targa: il suo numero lo porta solo il segnaposto
+          render.plaque = info.plaque ? { pos: b.toWorld(info.plaque), size: info.plaqueSize } : null
           render.marker[1] = info.top + 1.5
         })
         b.unlink(door)
