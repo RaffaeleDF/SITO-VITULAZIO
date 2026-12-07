@@ -268,7 +268,8 @@ function MarkerRichiamo({ r }: { r: RichiamoRender }) {
 
 /** Croma stilizzata: testa inclinata, gambo e bandierina. */
 function NotaMusicale() {
-  const oro = <meshStandardMaterial color="#fbf1dc" roughness={0.45} />
+  // non illuminato, come i numeri degli altri segnaposto: di notte resta chiaro
+  const oro = <meshBasicMaterial color="#fbf1dc" />
   return (
     <group position={[0, 0.02, 0.075]} scale={0.46}>
       <mesh position={[-0.28, -0.36, 0]} rotation={[0, 0, 0.42]}>
@@ -292,7 +293,8 @@ function Stella() {
   const geo = useMemo(() => new THREE.ExtrudeGeometry(starShape(0.34, 0.15), { depth: 0.08, bevelEnabled: false }), [])
   return (
     <mesh geometry={geo} position={[0, 0.02, 0.075]}>
-      <meshStandardMaterial color="#fbf1dc" roughness={0.45} />
+      {/* non illuminata, come i numeri degli altri segnaposto: di notte resta chiara */}
+      <meshBasicMaterial color="#fbf1dc" />
     </mesh>
   )
 }

@@ -25,6 +25,8 @@ export function Sheet({ open, onClose, titleId, closeLabel, children }: SheetPro
         role="dialog"
         aria-modal="false"
         aria-hidden={!open}
+        // chiusa resta nel DOM per l'animazione: inert la toglie dal Tab
+        inert={!open}
         aria-labelledby={titleId}
       >
         <div className="sheet-handle" aria-hidden />

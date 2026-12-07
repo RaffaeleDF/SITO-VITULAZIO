@@ -66,7 +66,7 @@ export const STAND_FOOTPRINT: Record<StandModel, Footprint> = {
   sede: { x0: -3.4, x1: 3.4, d: 7.0 },
   campanile: { x0: -2.1, x1: 2.1, d: 4.2 },
   palco: { x0: -9.3, x1: 3.4, d: 5.8 },
-  cartellone: { x0: -2.9, x1: 2.9, d: 2.9 },
+  cartellone: { x0: -1.15, x1: 1.15, d: 6.4 },
 }
 
 /** Parte edificata (senza cortili) e quota di gronda: servono per agganciare le luminarie. */
@@ -78,7 +78,7 @@ export const STAND_BODY: Record<StandModel, { x0: number; x1: number; eave: numb
   sede: { x0: -3.4, x1: 3.4, eave: 7.1 },
   campanile: { x0: -2.1, x1: 2.1, eave: 8.6 },
   palco: { x0: -3.7, x1: 3.7, eave: 4.2 },
-  cartellone: { x0: -1.6, x1: 1.6, eave: 3.2 },
+  cartellone: { x0: -1.0, x1: 1.0, eave: 2.8 },
 }
 
 export const fillerEave = (f: FillerSpec) => (f.floors === 2 ? 5.9 : 3.5)
@@ -263,14 +263,13 @@ function palco(b: Builder, p: HouseParams): HouseInfo {
  * i riquadri dei loghi appena accennati. Apre la finestra degli sponsor.
  */
 function cartellone(b: Builder, p: HouseParams): HouseInfo {
-  const w = 3.3, h = 1.95, base = 1.0
+  const w = 2.0, h = 1.35, base = 0.85
   /*
-   * Arretrato sul verde del suo lotto e girato di sghembo rispetto alla strada:
-   * sul filo della carreggiata, dritto e grande, sembrava piantato in mezzo al
-   * passaggio. L'ingombro dichiarato resta largo quanto prima, così la fila di
-   * case non si riorganizza attorno.
+   * Dentro il prato fra la casa 4 e via dell'Agnena, largo circa 2,4 m: dritto,
+   * parallelo alla strada e arretrato. Di sghembo e più grande finiva quasi sul
+   * marciapiede, e il suo lotto sconfinava nella carreggiata dell'Agnena.
    */
-  b.at([0.35, 0, -2.05], deg(34), () => {
+  b.at([0, 0, -2.8], 0, () => {
     // basamento e palo unico al centro
     b.boxOn(M.stone(C.stoneDark), [0.78, 0.42, 0.78], [0, 0, 0])
     b.boxOn(M.wood(C.woodDark), [0.32, base + h * 0.5, 0.32], [0, 0.38, 0])

@@ -7,7 +7,7 @@ export function StandList() {
   const setListOpen = useMap((s) => s.setListOpen)
   const select = useMap((s) => s.select)
   return (
-    <aside className={`list ${open ? 'is-open' : ''}`} aria-hidden={!open} aria-label="Elenco delle postazioni">
+    <aside className={`list ${open ? 'is-open' : ''}`} aria-hidden={!open} inert={!open} aria-label="Elenco delle postazioni">
       <div className="sheet-handle" aria-hidden />
       <div className="list-head">
         <h2>Postazioni</h2>

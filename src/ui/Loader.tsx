@@ -5,7 +5,7 @@ export function Loader() {
   return (
     <div className={`loader ${ready ? 'is-done' : ''}`} aria-hidden={ready} role="status">
       <img className="loader-logo" src="logo.png" alt="" width="512" height="512" />
-      <p>Prepariamo il villaggio…</p>
+      <p>Allestiamo il villaggio…</p>
     </div>
   )
 }

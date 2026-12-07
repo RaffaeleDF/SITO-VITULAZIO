@@ -65,7 +65,7 @@ function Logo({ v, copia, onApri }: { v: Voce; copia?: boolean; onApri: (v: Voce
   )
 }
 
-function Fila({ voci, verso, onApri }: { voci: Voce[]; verso: 1 | -1; onApri: (v: Voce) => void }) {
+function Fila({ voci, verso, attiva, onApri }: { voci: Voce[]; verso: 1 | -1; attiva: boolean; onApri: (v: Voce) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   /* in un ref e non in uno stato: cambiano a ogni fotogramma e non devono ridisegnare niente */
   const sopra = useRef(false)
@@ -75,7 +75,12 @@ function Fila({ voci, verso, onApri }: { voci: Voce[]; verso: 1 | -1; onApri: (v
 
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    /*
+     * Solo a finestra aperta: la finestra chiusa resta nel DOM, e quattro cicli
+     * che girano a ogni fotogramma per una fila invisibile consumerebbero
+     * batteria sul telefono per tutta la visita.
+     */
+    if (!el || !attiva) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let ultimo = performance.now()
@@ -108,7 +113,7 @@ function Fila({ voci, verso, onApri }: { voci: Voce[]; verso: 1 | -1; onApri: (v
       el.scrollLeft = pos
     })
     return () => cancelAnimationFrame(raf)
-  }, [verso])
+  }, [verso, attiva])
 
   /*
    * Col dito ci pensa il browser: la fila è un contenitore che scorre, quindi
@@ -228,7 +233,7 @@ export function Sponsor() {
         </header>
         <div className="sponsor-muro">
           {FILE_LOGHI.map((fila, i) => (
-            <Fila key={i} voci={fila} verso={i % 2 ? -1 : 1} onApri={apri} />
+            <Fila key={i} voci={fila} verso={i % 2 ? -1 : 1} attiva={open} onApri={apri} />
           ))}
         </div>
       </Sheet>

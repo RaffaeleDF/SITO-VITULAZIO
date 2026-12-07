@@ -5,8 +5,15 @@ export function MapControls() {
   const hidden = useMap((s) => s.listOpen)
   const audio = useMap((s) => s.audio)
   const toggleAudio = useMap((s) => s.toggleAudio)
+  // su desktop la scheda aperta occupa il lato destro: i pulsanti le si spostano accanto invece di finirci sotto
+  const right = useMap((s) => s.insets.right)
   return (
-    <div className={`controls ${hidden ? 'is-hidden' : ''}`} role="group" aria-label="Controlli della mappa">
+    <div
+      className={`controls ${hidden ? 'is-hidden' : ''}`}
+      style={right ? { transform: `translateX(-${right}px)` } : undefined}
+      role="group"
+      aria-label="Controlli della mappa"
+    >
       <button type="button" className="ctrl" aria-label="Avvicina" onClick={() => send({ type: 'zoom', factor: 1.45 })}>
         <svg viewBox="0 0 24 24" aria-hidden><path d="M12 5v14M5 12h14" /></svg>
       </button>

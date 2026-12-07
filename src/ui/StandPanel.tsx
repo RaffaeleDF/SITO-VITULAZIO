@@ -69,7 +69,8 @@ export function StandPanel() {
 
   const p = shown
   return (
-    <aside ref={ref} className={`panel ${open ? 'is-open' : ''}`} role="dialog" aria-modal="false" aria-hidden={!open} aria-labelledby="panel-title">
+    // inert: chiusa resta nel DOM per l'animazione, ma il Tab non deve finire sui suoi pulsanti invisibili
+    <aside ref={ref} className={`panel ${open ? 'is-open' : ''}`} role="dialog" aria-modal="false" aria-hidden={!open} inert={!open} aria-labelledby="panel-title">
       {p && (
         <>
           <div className="sheet-handle" aria-hidden />
@@ -116,7 +117,7 @@ export function StandPanel() {
                   <div className="gallery">
                     {p.foto!.map((f, i) => (
                       <figure key={i}>
-                        <img src={f.src} alt={f.titolo ?? `${p.nome}, immagine ${i + 1}`} loading="lazy" decoding="async" />
+                        <img src={f.src} alt={f.titolo ?? `${p.nome}, immagine ${i + 1}`} decoding="async" />
                         {f.titolo && <figcaption>{f.titolo}</figcaption>}
                       </figure>
                     ))}
@@ -166,7 +167,8 @@ export function StandPanel() {
               <svg viewBox="0 0 24 24" aria-hidden><path d="M15 5l-7 7 7 7" /></svg>
               Precedente
             </button>
-            <span className="count">{index + 1} di {POSTAZIONI.length}</span>
+            {/* dalla scheda mostrata, non dalla selezione: mentre si chiude scriverebbe "0 di N" */}
+            <span className="count">{POSTAZIONI.indexOf(p) + 1} di {POSTAZIONI.length}</span>
             <button type="button" className="step" onClick={() => go(1)} aria-label="Postazione successiva">
               Successiva
               <svg viewBox="0 0 24 24" aria-hidden><path d="M9 5l7 7-7 7" /></svg>
