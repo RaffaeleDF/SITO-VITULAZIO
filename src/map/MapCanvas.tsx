@@ -88,6 +88,9 @@ function Plinth({ scene, night }: { scene: SceneData; night: boolean }) {
   )
 }
 
+/** telefoni e tablet: il dito come puntatore principale */
+const TOUCH = window.matchMedia('(pointer: coarse)').matches
+
 /** Cielo e tavolo del plastico cambiano con l'ora del giorno. */
 const SKY = { day: C.table, night: '#0d1426' }
 const TABLE = { day: C.table, night: '#111a2e' }
@@ -194,7 +197,8 @@ function Effects({ night }: { night: boolean }) {
         distanceFalloff={0.8}
         intensity={night ? 2.4 : 4}
         color={night ? '#070c18' : '#2b1d12'}
-        quality="medium"
+        // 8 campioni e 4 passate di pulizia invece di 16 e 8: circa metà del costo dell'effetto
+        quality="performance"
         halfRes
       />
       {/* di notte la soglia del bloom scende: si accendono lanterne, vetrine e luminarie */}
@@ -227,7 +231,12 @@ export function MapCanvas() {
       orthographic
       shadows="percentage"
       frameloop="demand"
-      dpr={[1, 2]}
+      /*
+       * Sui dispositivi touch la risoluzione si ferma a 1,5 volte lo schermo invece
+       * di 2: quasi metà dei pixel da disegnare a ogni fotogramma, e su uno schermo
+       * piccolo la differenza di nitidezza non si vede. Il computer resta a 2.
+       */
+      dpr={[1, TOUCH ? 1.5 : 2]}
       gl={{ antialias: false, powerPreference: 'high-performance', stencil: false }}
       camera={{ near: 1, far: 2000, zoom: 8, position: [200, 200, 200] }}
       onPointerMissed={onMissed}
