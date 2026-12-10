@@ -241,6 +241,7 @@ function sveglia() {
     if (!AC) return false
     ctx = new AC()
     bus = catena(ctx)
+    contesti++
   }
   // resume() è asincrono: aspettare che lo stato diventi "running" vorrebbe dire
   // buttare via il primo suono dopo il caricamento. Un contesto sospeso non fa
@@ -278,6 +279,13 @@ let sorgente: AudioBufferSourceNode | null = null
 let volumeMusica: GainNode | null = null
 /** fino a questo istante del contesto è in corso l'entrata: niente scanso */
 let entrataFinoA = 0
+/** dove era arrivato il brano e quando: serve a riprenderlo dallo stesso punto in un contesto nuovo */
+let posizioneBase = 0
+let inizioMusica = 0
+/** punto da cui ripartire al prossimo avvio (0 = dall'inizio, con l'entrata lunga) */
+let riprendiDa = 0
+/** contesti creati dall'apertura della pagina: solo diagnostica */
+let contesti = 0
 
 /*
  * Scarica e decodifica il brano prima che serva. La decodifica usa un contesto
@@ -343,10 +351,44 @@ function avviaMusica() {
   s.buffer = bufferMusica
   s.loop = true
   s.connect(volumeMusica)
-  s.start()
+  // dopo un contesto ricreato si riprende da dove era rimasta, con un'entrata breve
+  const da = riprendiDa % bufferMusica.duration
+  const entrata = da > 0 ? 1.5 : ENTRATA
+  riprendiDa = 0
+  s.start(0, da)
   sorgente = s
-  entrataFinoA = c.currentTime + ENTRATA
-  dissolvi(MUSICA_VOLUME, ENTRATA)
+  posizioneBase = da
+  inizioMusica = c.currentTime
+  entrataFinoA = c.currentTime + entrata
+  dissolvi(MUSICA_VOLUME, entrata)
+}
+
+/*
+ * Telefono bloccato e poi riaperto: iOS interrompe il contesto audio della
+ * pagina, e al ritorno non lo lascia riprendere senza un gesto. A volte
+ * nemmeno col gesto: il contesto resta muto per sempre, e con lui suoni e
+ * musica, fino al ricaricamento. Allora non si insiste su quello: al primo
+ * gesto dopo il ritorno se ne crea uno nuovo, dentro il gesto, e la musica
+ * riparte dal punto in cui era.
+ */
+const IOS = typeof navigator !== 'undefined' && (/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+let daRicreare = false
+
+function ricrea() {
+  daRicreare = false
+  const vecchio = ctx
+  if (!vecchio) return
+  if (sorgente && bufferMusica) riprendiDa = posizioneBase + (vecchio.currentTime - inizioMusica)
+  try {
+    sorgente?.stop()
+  } catch {
+    /* già ferma */
+  }
+  void vecchio.close().catch(() => {})
+  ctx = null
+  bus = null
+  volumeMusica = null
+  sorgente = null
 }
 
 function fermaMusica(dur = USCITA) {
@@ -385,6 +427,8 @@ if (typeof window !== 'undefined') {
   const primo = (e: Event) => {
     // col dito la pressione non è un gesto valido; col mouse sì
     if (e.type === 'pointerdown' && (e as PointerEvent).pointerType !== 'mouse') return
+    // di ritorno dal blocco schermo, o interrotto da una chiamata: contesto nuovo
+    if (ctx && (daRicreare || (ctx.state as string) === 'interrupted')) ricrea()
     if (!sveglia() || !ctx) return
     const muto = ctx.createBufferSource()
     muto.buffer = ctx.createBuffer(1, 1, ctx.sampleRate)
@@ -416,9 +460,17 @@ if (typeof window !== 'undefined') {
       const c = ctx
       pausa = setTimeout(() => void c.suspend(), 350)
     } else {
-      void ctx.resume()
+      const c = ctx
+      void c.resume().catch(() => {})
       if (sorgente) dissolvi(MUSICA_VOLUME, 1.2)
       else avviaMusica()
+      /*
+       * Su iPhone il contesto si ricrea comunque al primo gesto: può dichiararsi
+       * acceso pur essendo muto, e non c'è modo di accorgersene. Altrove solo se
+       * non è ripartito da solo.
+       */
+      if (IOS) daRicreare = true
+      else setTimeout(() => ctx === c && c.state !== 'running' && (daRicreare = true), 500)
     }
   })
 }
@@ -490,11 +542,18 @@ export function setAudio(on: boolean) {
 if (import.meta.env.DEV) {
   const g = globalThis as unknown as Record<string, unknown>
   g.__suoni = () => Object.keys(CATALOGO)
+  // simula il contesto rotto che iOS lascia dopo il blocco schermo
+  g.__rompi = () => {
+    if (!ctx) return
+    ctx.resume = () => Promise.reject(new Error('rotto'))
+    void ctx.suspend()
+  }
   g.__diag = () => ({
     stato: ctx?.state ?? 'nessun contesto',
     attivo,
     voci,
     ultimo,
+    contesti,
     musica: { suona: !!sorgente, volume: volumeMusica ? +volumeMusica.gain.value.toFixed(3) : null, decodificata: !!bufferMusica, durata: bufferMusica?.duration },
   })
   g.__rendi = async (name: SoundName) => {
