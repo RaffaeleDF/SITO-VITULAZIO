@@ -6,7 +6,7 @@ import { Sheet } from './Sheet'
 
 /*
  * Muro degli sponsor: alcune file che scorrono piano in direzioni alternate.
- * Sono settantanove loghi — una griglia li renderebbe un elenco da scorrere,
+ * Sono circa duecento loghi — una griglia li renderebbe un elenco da scorrere,
  * mentre così passano tutti davanti senza che si debba fare niente.
  *
  * Le file sono contenitori che scorrono davvero, non animazioni: il movimento

@@ -16,8 +16,13 @@
  * Il WebP regge le linee nette e il testo dei loghi molto meglio del JPEG a
  * parità di peso, ed è supportato ovunque.
  *
+ * La cartella di origine può avere sottocartelle: si leggono tutte. I loghi
+ * già presenti in public/sponsor vengono cancellati prima, così la cartella
+ * di origine è l'unico elenco valido e un logo tolto non resta online.
+ *
  * Uso: node scripts/prepara-sponsor.mjs <cartella-origine>
- * Richiede: python con Pillow, pdftoppm (poppler).
+ * Richiede: python con Pillow, pdftoppm (poppler). Il percorso di python si
+ * può cambiare con la variabile d'ambiente PYTHON.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -25,7 +30,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const PY = 'D:/PYTHON/python'
+const PY = process.env.PYTHON ?? 'D:/PYTHON/python'
 const RADICE = path.resolve(fileURLToPath(import.meta.url), '../..')
 const USCITA = path.join(RADICE, 'public', 'sponsor')
 const ORIGINE = process.argv[2]
@@ -69,6 +74,39 @@ const CORREZIONI = {
   "CASAPIU' IMMOBILIARE": 'Casapiù Immobiliare',
   'PIZZERIA CHELLALLA': 'Pizzeria Chellalla',
   'INPAL': 'Patronato INPAL',
+  // nella cartella completa l'apostrofo finale è diventato "_"
+  'DECO_ GIUDICIANNI': 'Decò Giudicianni',
+  'CASAPIU_ IMMOBILIARE': 'Casapiù Immobiliare',
+  'DITTA GIOVANNI MAESTA_': 'Ditta Giovanni Maestà',
+  'DECO MARTINO': 'Decò Martino',
+  'A.S.D. OLYMPIA CLUB': 'A.S.D. Olympia Club',
+  'DE.GE. GLASS 2023 ok (2)': 'De.Ge. Glass',
+  'Dott. cinquegrana fronte': 'Dott. Cinquegrana',
+  'Posta_Centrale_con_indirizzo (1)': 'Posta Centrale',
+  'ANEM E PIZZ': "Anem e Pizz",
+  'ANTONIO E SILVANA': 'Antonio e Silvana',
+  'OLIO E BASILICO': 'Olio e Basilico',
+  'BODY AND SOUL': 'Body and Soul',
+  'MEAT AND BROTHERS': 'Meat and Brothers',
+  'BOUTIQUE DE LA FEMME': 'Boutique de la Femme',
+  'il fabbricante di gioielli': 'Il Fabbricante di Gioielli',
+  'IL PARADISO DI EVA': 'Il Paradiso di Eva',
+  'essenza di jo': 'Essenza di Jo',
+  'Peccati di Gola': 'Peccati di Gola',
+  'STUDIO LEGALE AVV RUSSO': 'Studio Legale Avv. Russo',
+  'bro.car': 'Bro.Car',
+  'csflm': 'CSFLM',
+  'MEGASOUNDI BENINCASA': 'Megasound di Benincasa',
+  'IMAGICSTUDIO': 'iMagic Studio',
+  'LOGO GY FRA GRE srls': 'Gy.Fra.Gre. Srls',
+  // apostrofi diventati "_" nei nomi dei file
+  'L_AQUILONE': "L'Aquilone",
+  'L_ISOLA CHE NON C_E_': "L'Isola che non c'è",
+  'panificio d_elena': "Panificio D'Elena",
+  'mm GIOIELLERIA di maria merolillo': 'MM Gioielleria di Maria Merolillo',
+  'DF ELETTRODOMESTICI': 'DF Elettrodomestici',
+  'js casa': 'JS Casa',
+  'LF LORENA FUSCO': 'LF Lorena Fusco',
 }
 
 /* Il nome di questo file è arrivato con la codifica rovinata: lo riconosco a parte. */
@@ -162,17 +200,30 @@ print('%d %d #%02x%02x%02x' % (im.size[0], im.size[1], mediana[0], mediana[1], m
 const tmp = mkdtempSync(path.join(tmpdir(), 'sponsor-'))
 const scriptPy = path.join(tmp, 'conv.py')
 writeFileSync(scriptPy, SCRIPT_PY)
-mkdirSync(USCITA, { recursive: true })
-mkdirSync(path.join(USCITA, 'grande'), { recursive: true })
+// si riparte da zero: solo i .webp generati, niente altro nella cartella
+for (const dir of [USCITA, path.join(USCITA, 'grande')]) {
+  mkdirSync(dir, { recursive: true })
+  for (const f of readdirSync(dir)) if (f.endsWith('.webp')) rmSync(path.join(dir, f))
+}
 
-const file = readdirSync(ORIGINE).filter((f) => /\.(jpe?g|png|pdf)$/i.test(f))
+const file = readdirSync(ORIGINE, { recursive: true })
+  .map(String)
+  .filter((f) => /\.(jpe?g|png|pdf)$/i.test(f))
+  .sort()
 const elenco = []
 const problemi = []
+const visti = new Map()
 
 for (const f of file) {
-  const base = f.replace(/\.(jpe?g|png|pdf)$/i, '').normalize('NFC')
+  const base = path.basename(f).replace(/\.(jpe?g|png|pdf)$/i, '').normalize('NFC')
   const nome = nomeLeggibile(base)
   const id = slug(nome)
+  // lo stesso sponsor in due sottocartelle: vale il primo, l'altro si segnala
+  if (visti.has(id)) {
+    problemi.push(`${f}: doppione di ${visti.get(id)}, saltato`)
+    continue
+  }
+  visti.set(id, f)
   const sorgente = path.join(ORIGINE, f)
   let ingresso = sorgente
 
