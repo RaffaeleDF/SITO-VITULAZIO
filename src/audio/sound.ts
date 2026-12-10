@@ -246,14 +246,181 @@ function sveglia() {
   // buttare via il primo suono dopo il caricamento. Un contesto sospeso non fa
   // avanzare currentTime, quindi quello che programmiamo adesso parte intatto
   // appena il contesto si apre.
-  if (ctx.state === 'suspended') void ctx.resume()
+  // "suspended" ovunque, "interrupted" su iOS (chiamata, altra app audio): si riprova sempre
+  if (ctx.state !== 'running' && ctx.state !== 'closed') void ctx.resume().catch(() => {})
   return ctx.state !== 'closed'
 }
 
+// ---------------------------------------------------------------------------
+// Musica di sottofondo
+
+/*
+ * Il brano sta sotto ai suoni, mai sopra: è l'atmosfera della festa, non una
+ * cosa da ascoltare. Il file è già normalizzato a -16 LUFS (vedi README), qui
+ * si decide solo quanto starne sotto.
+ *
+ * Suona da un AudioBuffer e non da un tag <audio>: il giro ricomincia senza il
+ * buco che lascia il loop di <audio>, e le dissolvenze sono precise al
+ * campione invece di dipendere da un timer.
+ */
+const MUSICA = 'audio/musica.mp3'
+/** circa -10 dB: i suoni delle interazioni restano in primo piano */
+const MUSICA_VOLUME = 0.32
+/** all'avvio entra piano: si accorge di lei chi la sta cercando, non la subisce */
+const ENTRATA = 4
+const USCITA = 0.8
+/** mentre suona un effetto la musica si scansa un poco, poi torna */
+const SCANSO = 0.55
+
+let preparazione: Promise<AudioBuffer> | null = null
+let bufferMusica: AudioBuffer | null = null
+let sorgente: AudioBufferSourceNode | null = null
+let volumeMusica: GainNode | null = null
+/** fino a questo istante del contesto è in corso l'entrata: niente scanso */
+let entrataFinoA = 0
+
+/*
+ * Scarica e decodifica il brano prima che serva. La decodifica usa un contesto
+ * offline, che i browser lasciano lavorare senza gesto dell'utente: così al
+ * primo tocco il brano è già un AudioBuffer pronto, e la riproduzione può
+ * partire dentro il gesto stesso, come chiedono iPhone e iPad.
+ */
+function preparaMusica() {
+  preparazione ??= fetch(MUSICA)
+    .then((r) => {
+      if (!r.ok) throw new Error(`musica: ${r.status}`)
+      return r.arrayBuffer()
+    })
+    .then((dati) => new OfflineAudioContext(2, 1, 44100).decodeAudioData(dati))
+    .then((b) => (bufferMusica = b))
+  // se la rete cade si riprova al gesto successivo invece di restare muti
+  preparazione.catch(() => (preparazione = null))
+  return preparazione
+}
+
+/** Porta il volume della musica a `verso` in `dur` secondi, ripartendo da dov'è adesso. */
+function dissolvi(verso: number, dur: number) {
+  if (!ctx || !volumeMusica) return
+  const g = volumeMusica.gain
+  const t = ctx.currentTime
+  const da = g.value
+  g.cancelScheduledValues(t)
+  /*
+   * Curva quadratica invece di una retta: l'orecchio sente il volume in modo
+   * logaritmico, e una rampa lineare sembra salire tutta all'inizio per poi
+   * restare piatta. Al quadrato la crescita si sente regolare.
+   */
+  const n = 32
+  const curva = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const k = i / (n - 1)
+    curva[i] = verso > da ? da + (verso - da) * k * k : verso + (da - verso) * (1 - k) * (1 - k)
+  }
+  g.setValueCurveAtTime(curva, t, dur)
+}
+
+/**
+ * Fa partire la musica. Sincrona di proposito: chiamata dal gesto dell'utente,
+ * start() avviene dentro il gesto. Solo se il brano non è ancora pronto (rete
+ * lenta) parte appena arriva, a contesto ormai sbloccato.
+ */
+function avviaMusica() {
+  if (!attivo || !ctx || sorgente || document.hidden) return
+  if (!bufferMusica) {
+    preparaMusica().then(avviaMusica, () => {
+      /* senza musica il sito funziona lo stesso: i suoni restano */
+    })
+    return
+  }
+  const c = ctx
+  if (!volumeMusica) {
+    // il volume passa sempre da qui: su iOS element.volume è di sola lettura
+    volumeMusica = c.createGain()
+    volumeMusica.gain.value = 0
+    volumeMusica.connect(c.destination)
+  }
+  const s = c.createBufferSource()
+  s.buffer = bufferMusica
+  s.loop = true
+  s.connect(volumeMusica)
+  s.start()
+  sorgente = s
+  entrataFinoA = c.currentTime + ENTRATA
+  dissolvi(MUSICA_VOLUME, ENTRATA)
+}
+
+function fermaMusica(dur = USCITA) {
+  const s = sorgente
+  if (!s || !ctx) return
+  sorgente = null
+  dissolvi(0, dur)
+  s.stop(ctx.currentTime + dur + 0.05)
+}
+
+/** Lo scanso: la musica cede spazio all'effetto appena partito e poi risale da sola. */
+function scansa(durataEffetto: number) {
+  if (!ctx || !volumeMusica || !sorgente || ctx.currentTime < entrataFinoA) return
+  const g = volumeMusica.gain
+  const t = ctx.currentTime
+  g.cancelScheduledValues(t)
+  g.setValueAtTime(g.value, t)
+  g.linearRampToValueAtTime(MUSICA_VOLUME * SCANSO, t + 0.06)
+  g.setTargetAtTime(MUSICA_VOLUME, t + Math.min(0.5, durataEffetto * 0.5), 0.4)
+}
+
 if (typeof window !== 'undefined') {
-  const primo = () => sveglia()
-  window.addEventListener('pointerdown', primo, { capture: true, once: true })
-  window.addEventListener('keydown', primo, { capture: true, once: true })
+  /*
+   * Ogni gesto valido sblocca l'audio e, la prima volta, fa partire la musica,
+   * dentro il gesto: un tocco qualsiasi sullo schermo, anche fuori dalle
+   * casette, un trascinamento della mappa, un click o un tasto.
+   *
+   * Su iPhone (Safari e Chrome, che lì usa lo stesso motore) valgono solo il
+   * rilascio del dito (touchend) e il click: la pressione e pointerup no, e un
+   * contesto creato lì nasce bloccato. In più WebKit può dichiarare il contesto
+   * "running" mentre è ancora muto. Per questo lo sblocco non si fida dello
+   * stato e si ripete a ogni gesto: costa un campione muto, ed è lo stesso
+   * effetto che ha il suono della campanella quando si tocca una casetta.
+   */
+  const eventi = ['pointerdown', 'touchend', 'click', 'keydown'] as const
+  const primo = (e: Event) => {
+    // col dito la pressione non è un gesto valido; col mouse sì
+    if (e.type === 'pointerdown' && (e as PointerEvent).pointerType !== 'mouse') return
+    if (!sveglia() || !ctx) return
+    const muto = ctx.createBufferSource()
+    muto.buffer = ctx.createBuffer(1, 1, ctx.sampleRate)
+    muto.connect(ctx.destination)
+    muto.start()
+    avviaMusica()
+  }
+  for (const e of eventi) window.addEventListener(e, primo, true)
+
+  // il brano si prepara appena la pagina ha finito di caricare il resto, così
+  // il primo tocco lo trova pronto e non lo contende alla mappa
+  window.addEventListener('load', () => {
+    if (!attivo) return
+    const ric = (window as unknown as { requestIdleCallback?: (f: () => void) => void }).requestIdleCallback
+    ;(ric ?? ((f: () => void) => setTimeout(f, 1500)))(() => void preparaMusica().catch(() => {}))
+  })
+
+  /*
+   * Scheda nascosta o telefono bloccato: la musica sfuma e il contesto si
+   * ferma, poi riprende dallo stesso punto. Un sito che continua a suonare da
+   * una scheda dimenticata è il modo più rapido per farsi chiudere.
+   */
+  let pausa: ReturnType<typeof setTimeout> | undefined
+  document.addEventListener('visibilitychange', () => {
+    if (!ctx) return
+    clearTimeout(pausa)
+    if (document.hidden) {
+      dissolvi(0, 0.3)
+      const c = ctx
+      pausa = setTimeout(() => void c.suspend(), 350)
+    } else {
+      void ctx.resume()
+      if (sorgente) dissolvi(MUSICA_VOLUME, 1.2)
+      else avviaMusica()
+    }
+  })
 }
 
 /*
@@ -292,6 +459,7 @@ function suona(name: SoundName) {
   const d = durata(r)
   setTimeout(() => voci--, d * 1000)
   emit(ctx, bus, r, ctx.currentTime + 0.001)
+  scansa(d)
 }
 
 /** Chiede un suono. La riproduzione avviene a fine del giro di eventi corrente. */
@@ -311,14 +479,24 @@ export function setAudio(on: boolean) {
     /* navigazione privata: la preferenza vale solo per questa sessione */
   }
   // riaccendendo si sente subito che cosa si è riacceso
-  if (on) play('tocco')
+  // un solo interruttore per suoni e musica: si accendono e si spengono insieme
+  if (on) {
+    play('tocco')
+    if (sveglia()) avviaMusica()
+  } else fermaMusica()
 }
 
 // banco di prova: rende una ricetta fuori tempo reale per misurarla (solo in sviluppo)
 if (import.meta.env.DEV) {
   const g = globalThis as unknown as Record<string, unknown>
   g.__suoni = () => Object.keys(CATALOGO)
-  g.__diag = () => ({ stato: ctx?.state ?? 'nessun contesto', attivo, voci, ultimo })
+  g.__diag = () => ({
+    stato: ctx?.state ?? 'nessun contesto',
+    attivo,
+    voci,
+    ultimo,
+    musica: { suona: !!sorgente, volume: volumeMusica ? +volumeMusica.gain.value.toFixed(3) : null, decodificata: !!bufferMusica, durata: bufferMusica?.duration },
+  })
   g.__rendi = async (name: SoundName) => {
     const r = CATALOGO[name]
     const sr = 48000

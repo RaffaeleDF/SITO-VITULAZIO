@@ -47,7 +47,6 @@ if (!ORIGINE) {
  * ("Farmacia Di Stasio"). Distinguerle a macchina non si può: si elencano.
  */
 const CORREZIONI = {
-  "DECO' GIUDICIANNI": 'Decò Giudicianni',
   'FRUTTA E VERDURA': 'Frutta e Verdura',
   'il centro del risparmio': 'Il Centro del Risparmio',
   'IL RITROVO DEI GOLOSI': 'Il Ritrovo dei Golosi',
@@ -64,16 +63,12 @@ const CORREZIONI = {
   'logo ecity vettoriale stampa (2)': 'E-City',
   'Ristorante Russocenter.pdf (1)': 'Ristorante Russocenter',
   'Guste colore': 'Guste',
-  'SA.FA.': 'Sa.Fa.',
   'BMC': 'BMC',
   'CMF': 'CMF',
   'KM ZERO': 'Km Zero',
   'AMP Biotec - Logo_01': 'AMP Biotec',
   'GRUPPO ALFA LAB. ANALISI': 'Gruppo Alfa Laboratorio Analisi',
-  'DITTA GIOVANNI MAESTA\u0027': 'Ditta Giovanni Maestà',
-  "CASAPIU' IMMOBILIARE": 'Casapiù Immobiliare',
   'PIZZERIA CHELLALLA': 'Pizzeria Chellalla',
-  'INPAL': 'Patronato INPAL',
   // nella cartella completa l'apostrofo finale è diventato "_"
   'DECO_ GIUDICIANNI': 'Decò Giudicianni',
   'CASAPIU_ IMMOBILIARE': 'Casapiù Immobiliare',

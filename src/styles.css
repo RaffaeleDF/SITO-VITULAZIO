@@ -93,7 +93,7 @@ svg { display: block; }
 .nav-toggle, .nav-icon { display: inline-flex; align-items: center; gap: 7px; }
 .nav-toggle svg, .nav-icon svg { width: 16px; height: 16px; }
 .nav-toggle[aria-pressed='true'] { color: var(--ink); background: rgba(255, 255, 255, 0.75); box-shadow: inset 0 0 0 1px var(--line); }
-.menu-btn { display: none; }
+.menu-btn, .notte-btn { display: none; }
 
 /* ---------- controlli ---------- */
 .controls {
@@ -110,7 +110,7 @@ svg { display: block; }
 }
 .ctrl:hover { background: #fff; transform: translateY(-1px); }
 .ctrl:active { transform: scale(0.95); }
-.ctrl svg, .panel-close svg, .menu-btn svg, .step svg, .where svg, .nav-toggle svg, .nav-icon svg {
+.ctrl svg, .panel-close svg, .menu-btn svg, .notte-btn svg, .step svg, .where svg, .nav-toggle svg, .nav-icon svg {
   fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
 }
 .ctrl svg { width: 18px; height: 18px; }
@@ -144,6 +144,25 @@ svg { display: block; }
   background: rgba(255, 251, 244, 0.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity 0.5s;
 }
 .hint.is-gone { opacity: 0; }
+
+/* firma dell'autore: in un angolo, sotto i pulsanti della mappa, senza chiedere attenzione */
+.credito {
+  position: absolute; z-index: 14; right: calc(24px + var(--sar)); bottom: calc(7px + var(--sab)); margin: 0;
+  font-size: 10.5px; letter-spacing: 0.03em; color: var(--ink-faint); opacity: 0.85; pointer-events: none;
+}
+.app.is-night .credito { color: #8a93ab; }
+
+/* avviso "ruota il telefono": nascosto ovunque tranne sui telefoni in orizzontale */
+.ruota { display: none; }
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .ruota {
+    position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; padding: 24px; background: var(--bg); color: var(--ink); text-align: center;
+  }
+  .ruota svg { width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ruota p { margin: 0; font-family: var(--serif); font-size: 18px; max-width: 22ch; }
+  .app.is-night .ruota { color: #f6efe3; }
+}
 
 /* ---------- pannello della postazione ---------- */
 .panel, .list {
@@ -431,6 +450,14 @@ svg { display: block; }
     background: rgba(255, 251, 244, 0.9); box-shadow: inset 0 0 0 1px var(--line);
   }
   .menu-btn svg { width: 20px; height: 20px; }
+  /* giorno/notte: stesso pulsante tondo del menu, alla sua sinistra; dal menu a tendina sparisce */
+  .notte-btn {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer;
+    margin: 0 8px 0 auto; color: var(--ink); background: rgba(255, 251, 244, 0.9); box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .notte-btn svg { width: 19px; height: 19px; }
+  .nav .nav-toggle { display: none; }
+  .app.is-night .notte-btn { color: #f3d98b; background: rgba(20, 29, 49, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
   .nav {
     position: absolute; top: calc(var(--top) + var(--sat) - 6px); right: max(12px, var(--sar)); flex-direction: column; align-items: stretch;
     background: var(--card); border-radius: 16px; padding: 8px; box-shadow: var(--shadow); min-width: 180px;
@@ -443,9 +470,11 @@ svg { display: block; }
   .nav-link { text-align: left; padding: 11px 14px; font-size: 15px; }
   .controls { right: max(16px, var(--sar)); bottom: calc(96px + var(--sab)); }
   .ctrl { width: 40px; height: 40px; }
-  .legend { left: max(16px, var(--sal)); right: max(16px, var(--sar)); bottom: calc(16px + var(--sab)); font-size: 12px; text-align: center; }
+  .legend { left: max(16px, var(--sal)); right: max(16px, var(--sar)); bottom: calc(18px + var(--sab)); font-size: 12px; text-align: center; }
   .legend-row { padding: 8px 12px; }
   .hint { margin: 6px auto 0; }
+  /* su telefono la legenda occupa il fondo: la firma sta sotto, centrata, nel margine che resta */
+  .credito { right: 0; left: 0; bottom: calc(1px + var(--sab)); text-align: center; font-size: 10px; }
   .panel, .list {
     /* 68%: con le gallerie degli eventi il 56% costringeva a scorrere troppo */
     left: 0; right: 0; bottom: 0; top: auto; width: auto; max-height: 68%;

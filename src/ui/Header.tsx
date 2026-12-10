@@ -22,6 +22,19 @@ export function Header() {
     setOverlay(overlay === which ? null : which)
     setMenu(false)
   }
+  // sole di notte (per tornare al giorno), luna di giorno
+  const iconaNotte = (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      {night ? (
+        <>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" />
+        </>
+      ) : (
+        <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2z" />
+      )}
+    </svg>
+  )
   return (
     <header className="topbar">
       <Logo />
@@ -52,19 +65,23 @@ export function Header() {
             setMenu(false)
           }}
         >
-          <svg viewBox="0 0 24 24" aria-hidden>
-            {night ? (
-              <>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2.8v2.2M12 19v2.2M2.8 12H5M19 12h2.2M5.5 5.5 7 7M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5" />
-              </>
-            ) : (
-              <path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2z" />
-            )}
-          </svg>
+          {iconaNotte}
           {night ? 'Giorno' : 'Notte'}
         </button>
       </nav>
+      {/* su telefono il giorno/notte sta fuori dal menu, a portata di pollice accanto al pulsante */}
+      <button
+        className="notte-btn"
+        type="button"
+        aria-pressed={night}
+        aria-label={night ? 'Torna alla vista di giorno' : 'Guarda il borgo di notte'}
+        onClick={() => {
+          toggleNight()
+          setMenu(false)
+        }}
+      >
+        {iconaNotte}
+      </button>
       <button className="menu-btn" type="button" aria-label="Menu" aria-expanded={menu} onClick={() => { play(menu ? 'chiudi' : 'apri'); setMenu(!menu) }}>
         <svg viewBox="0 0 24 24" aria-hidden>
           {menu ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}

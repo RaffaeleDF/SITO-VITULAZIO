@@ -45,6 +45,16 @@ Uno spazio libero diventa un giardinetto sotto i 4,4 m e una fila di case vuote 
 ~6,2 m). `node scripts/verifica-casette.mjs` stampa che cosa verrà generato su ogni lato: utile
 dopo aver cambiato una `progressiva` o la lunghezza di una strada.
 
+## Musica di sottofondo
+
+`public/audio/musica.mp3` parte al primo tocco della pagina (i browser non lasciano suonare
+nulla prima) con una dissolvenza, e segue l'interruttore dei suoni. Per sostituirla, preparare
+il nuovo brano con lo stesso volume e senza silenzi agli estremi:
+
+```
+ffmpeg -ss <inizio> -to <fine> -i canzone.mp3 -af "loudnorm=I=-16:TP=-1.5:LRA=7" -ar 44100 -c:a libmp3lame -b:a 112k -map_metadata -1 public/audio/musica.mp3
+```
+
 ## Sostituire una casetta con un modello GLB
 
 1. Esportare il modello con l'origine al centro della facciata, a quota 0, con la facciata
