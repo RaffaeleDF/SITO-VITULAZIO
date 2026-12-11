@@ -377,7 +377,7 @@
     },
     {
       "id": "vico-gesuiti",
-      "numero": 12,
+      "numero": 13,
       "nome": "Vico Gesuiti — Il mio viaggio a Vitulazio",
       "categoria": "evento",
       "posizione": {
@@ -449,7 +449,7 @@
     },
     {
       "id": "sede-associazione",
-      "numero": 13,
+      "numero": 12,
       "nome": "Sede dell’Associazione",
       "categoria": "associazione",
       "posizione": {

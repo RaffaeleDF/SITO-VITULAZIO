@@ -27,14 +27,14 @@
       "nome": "Altieri",
       "file": "sponsor/altieri.webp",
       "grande": "sponsor/grande/altieri.webp",
-      "sfondo": "#ffffff"
+      "sfondo": "#fffffe"
     },
     {
       "id": "ambulatorio-lattero",
       "nome": "Ambulatorio Lattero",
       "file": "sponsor/ambulatorio-lattero.webp",
       "grande": "sponsor/grande/ambulatorio-lattero.webp",
-      "sfondo": "#cae3e8"
+      "sfondo": "#e1e5e8"
     },
     {
       "id": "amico-bio",
@@ -111,7 +111,7 @@
       "nome": "Autolavaggio Altieri",
       "file": "sponsor/autolavaggio-altieri.webp",
       "grande": "sponsor/grande/autolavaggio-altieri.webp",
-      "sfondo": "#3560a5"
+      "sfondo": "#19529d"
     },
     {
       "id": "autolavaggio-f-lli-cafaro",
@@ -146,14 +146,14 @@
       "nome": "Bar Cristal",
       "file": "sponsor/bar-cristal.webp",
       "grande": "sponsor/grande/bar-cristal.webp",
-      "sfondo": "#ffffff"
+      "sfondo": "#0089fb"
     },
     {
       "id": "bellona-gas",
       "nome": "Bellona Gas",
       "file": "sponsor/bellona-gas.webp",
       "grande": "sponsor/grande/bellona-gas.webp",
-      "sfondo": "#d0d8d8"
+      "sfondo": "#ffffff"
     },
     {
       "id": "biocentro",
@@ -300,7 +300,7 @@
       "nome": "Crazy Cafe",
       "file": "sponsor/crazy-cafe.webp",
       "grande": "sponsor/grande/crazy-cafe.webp",
-      "sfondo": "#8b857f"
+      "sfondo": "#998175"
     },
     {
       "id": "crispino",
@@ -335,7 +335,7 @@
       "nome": "Decò Martino",
       "file": "sponsor/deco-martino.webp",
       "grande": "sponsor/grande/deco-martino.webp",
-      "sfondo": "#002331"
+      "sfondo": "#081f2e"
     },
     {
       "id": "del-ponte",
@@ -384,7 +384,7 @@
       "nome": "Ditta Antropoli Massimo",
       "file": "sponsor/ditta-antropoli-massimo.webp",
       "grande": "sponsor/grande/ditta-antropoli-massimo.webp",
-      "sfondo": "#a59684"
+      "sfondo": "#e8e0c7"
     },
     {
       "id": "ditta-giovanni-maesta",
@@ -398,14 +398,14 @@
       "nome": "Ditta Luiso Benedetto",
       "file": "sponsor/ditta-luiso-benedetto.webp",
       "grande": "sponsor/grande/ditta-luiso-benedetto.webp",
-      "sfondo": "#000000"
+      "sfondo": "#f2f2f2"
     },
     {
       "id": "dott-cinquegrana",
       "nome": "Dott. Cinquegrana",
       "file": "sponsor/dott-cinquegrana.webp",
       "grande": "sponsor/grande/dott-cinquegrana.webp",
-      "sfondo": "#2e303a"
+      "sfondo": "#c0b4a6"
     },
     {
       "id": "dott-ssa-stefania-criscione",
@@ -440,7 +440,7 @@
       "nome": "Eden Multiservice",
       "file": "sponsor/eden-multiservice.webp",
       "grande": "sponsor/grande/eden-multiservice.webp",
-      "sfondo": "#9aa7b9"
+      "sfondo": "#f3efe8"
     },
     {
       "id": "edilizia-pezzulo-pietro",
@@ -468,7 +468,7 @@
       "nome": "Essenza di Jo",
       "file": "sponsor/essenza-di-jo.webp",
       "grande": "sponsor/grande/essenza-di-jo.webp",
-      "sfondo": "#979694"
+      "sfondo": "#d7d6d2"
     },
     {
       "id": "euro-ferramenta",
@@ -566,7 +566,7 @@
       "nome": "Gaetano Scialdone",
       "file": "sponsor/gaetano-scialdone.webp",
       "grande": "sponsor/grande/gaetano-scialdone.webp",
-      "sfondo": "#1f2033"
+      "sfondo": "#101626"
     },
     {
       "id": "geo",
@@ -594,7 +594,7 @@
       "nome": "Gianni Lamberti Parrucchiere",
       "file": "sponsor/gianni-lamberti-parrucchiere.webp",
       "grande": "sponsor/grande/gianni-lamberti-parrucchiere.webp",
-      "sfondo": "#ffffff"
+      "sfondo": "#040706"
     },
     {
       "id": "giovanni-vinciguerra",
@@ -769,14 +769,14 @@
       "nome": "La Delizia",
       "file": "sponsor/la-delizia.webp",
       "grande": "sponsor/grande/la-delizia.webp",
-      "sfondo": "#d7d9d0"
+      "sfondo": "#ffffff"
     },
     {
       "id": "la-lampo",
       "nome": "La Lampo",
       "file": "sponsor/la-lampo.webp",
       "grande": "sponsor/grande/la-lampo.webp",
-      "sfondo": "#5c5d57"
+      "sfondo": "#ebe2d6"
     },
     {
       "id": "la-quercia",
@@ -790,7 +790,7 @@
       "nome": "La Regina dei Mazzoni",
       "file": "sponsor/la-regina-dei-mazzoni.webp",
       "grande": "sponsor/grande/la-regina-dei-mazzoni.webp",
-      "sfondo": "#a5a0a3"
+      "sfondo": "#ffffff"
     },
     {
       "id": "la-tammurriata",
@@ -818,7 +818,7 @@
       "nome": "Le Due Isole",
       "file": "sponsor/le-due-isole.webp",
       "grande": "sponsor/grande/le-due-isole.webp",
-      "sfondo": "#a0a4a2"
+      "sfondo": "#ffffff"
     },
     {
       "id": "lf-lorena-fusco",
@@ -839,7 +839,7 @@
       "nome": "Logistica di Aiezza Angelica",
       "file": "sponsor/logistica-di-aiezza-angelica.webp",
       "grande": "sponsor/grande/logistica-di-aiezza-angelica.webp",
-      "sfondo": "#ffffff"
+      "sfondo": "#eac898"
     },
     {
       "id": "logopedia-zeta",
@@ -860,7 +860,7 @@
       "nome": "Ma Beauty",
       "file": "sponsor/ma-beauty.webp",
       "grande": "sponsor/grande/ma-beauty.webp",
-      "sfondo": "#000000"
+      "sfondo": "#ffffff"
     },
     {
       "id": "macarita-cafe",
@@ -937,7 +937,7 @@
       "nome": "Megasound di Benincasa",
       "file": "sponsor/megasound-di-benincasa.webp",
       "grande": "sponsor/grande/megasound-di-benincasa.webp",
-      "sfondo": "#e7e8e9"
+      "sfondo": "#1a1818"
     },
     {
       "id": "mm-gioielleria-di-maria-merolillo",
@@ -972,7 +972,7 @@
       "nome": "Mozzillo Carrozzeria",
       "file": "sponsor/mozzillo-carrozzeria.webp",
       "grande": "sponsor/grande/mozzillo-carrozzeria.webp",
-      "sfondo": "#26261e"
+      "sfondo": "#2c2c20"
     },
     {
       "id": "mr-rolly",
@@ -986,7 +986,7 @@
       "nome": "Multiservice De Cristofaro",
       "file": "sponsor/multiservice-de-cristofaro.webp",
       "grande": "sponsor/grande/multiservice-de-cristofaro.webp",
-      "sfondo": "#e8e8e8"
+      "sfondo": "#ffffff"
     },
     {
       "id": "new-energy",
@@ -1049,7 +1049,7 @@
       "nome": "Pane e Più",
       "file": "sponsor/pane-e-piu.webp",
       "grande": "sponsor/grande/pane-e-piu.webp",
-      "sfondo": "#f7f7f9"
+      "sfondo": "#fefefe"
     },
     {
       "id": "panetteria-giordano",
@@ -1063,14 +1063,14 @@
       "nome": "Panificio D'Elena",
       "file": "sponsor/panificio-d-elena.webp",
       "grande": "sponsor/grande/panificio-d-elena.webp",
-      "sfondo": "#9f845d"
+      "sfondo": "#e0deda"
     },
     {
       "id": "panificio-ruotolo",
       "nome": "Panificio Ruotolo",
       "file": "sponsor/panificio-ruotolo.webp",
       "grande": "sponsor/grande/panificio-ruotolo.webp",
-      "sfondo": "#d8d7cd"
+      "sfondo": "#d9d8cb"
     },
     {
       "id": "parafarmacia-muscianese",
@@ -1098,7 +1098,7 @@
       "nome": "Peccati di Gola",
       "file": "sponsor/peccati-di-gola.webp",
       "grande": "sponsor/grande/peccati-di-gola.webp",
-      "sfondo": "#ffffff"
+      "sfondo": "#241f21"
     },
     {
       "id": "pezzulo-infissi",
@@ -1147,7 +1147,7 @@
       "nome": "Pizzeria Re Basilico",
       "file": "sponsor/pizzeria-re-basilico.webp",
       "grande": "sponsor/grande/pizzeria-re-basilico.webp",
-      "sfondo": "#ebe7dc"
+      "sfondo": "#eae7dc"
     },
     {
       "id": "planet-win",
@@ -1266,14 +1266,14 @@
       "nome": "Studio Legale Avv. Russo",
       "file": "sponsor/studio-legale-avv-russo.webp",
       "grande": "sponsor/grande/studio-legale-avv-russo.webp",
-      "sfondo": "#45321d"
+      "sfondo": "#a9b2b4"
     },
     {
       "id": "studio-legale-de-rosa",
       "nome": "Studio Legale De Rosa",
       "file": "sponsor/studio-legale-de-rosa.webp",
       "grande": "sponsor/grande/studio-legale-de-rosa.webp",
-      "sfondo": "#e2d8c4"
+      "sfondo": "#e3d8c1"
     },
     {
       "id": "studio-legale-fusco",
@@ -1308,7 +1308,7 @@
       "nome": "Tabacchi Papale",
       "file": "sponsor/tabacchi-papale.webp",
       "grande": "sponsor/grande/tabacchi-papale.webp",
-      "sfondo": "#b6a181"
+      "sfondo": "#f0c888"
     },
     {
       "id": "tacamatik",
