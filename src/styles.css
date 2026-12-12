@@ -513,3 +513,14 @@ svg { display: block; }
   .panel, .list, .loader, .controls { transition: none; }
   .loader-logo { animation: none; }
 }
+
+/* ---------- dispositivi senza grafica 3D (WebGL2 spento) ---------- */
+.no3d {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; padding: 0 24px; text-align: center; color: var(--ink-soft); font-size: 15px;
+}
+.no3d button {
+  padding: 11px 18px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 500;
+  color: var(--ink); background: #fff8ea; box-shadow: inset 0 0 0 1px var(--line);
+}
+.no3d button:hover { background: #fff; }

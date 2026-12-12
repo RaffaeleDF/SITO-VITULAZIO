@@ -13,7 +13,22 @@ import { StandPanel } from './ui/StandPanel'
 
 /* Compone la pagina: mappa 3D + strati dell'interfaccia */
 
+/*
+ * Alcuni computer vecchi hanno la grafica 3D del browser (WebGL2) spenta: la mappa
+ * resterebbe vuota senza spiegazioni. Lì si dice cosa succede e si apre la lista.
+ */
+const WEBGL2 = (() => {
+  try {
+    return !!document.createElement('canvas').getContext('webgl2')
+  } catch {
+    return false
+  }
+})()
+
 export function App() {
+  useEffect(() => {
+    if (!WEBGL2) useMap.getState().setReady()
+  }, [])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
@@ -31,7 +46,16 @@ export function App() {
   return (
     <div className={`app ${night ? 'is-night' : ''}`}>
       <main className="map-stage" aria-label="Mappa 3D delle postazioni">
-        <MapCanvas />
+        {WEBGL2 ? (
+          <MapCanvas />
+        ) : (
+          <div className="no3d" role="alert">
+            <p>Questo dispositivo non riesce a mostrare la mappa 3D.</p>
+            <button type="button" onClick={() => useMap.getState().setListOpen(true)}>
+              Vedi l’elenco delle postazioni
+            </button>
+          </div>
+        )}
         <div className="vignette" aria-hidden />
       </main>
       <Header />

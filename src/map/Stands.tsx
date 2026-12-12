@@ -1,6 +1,6 @@
 import { Billboard, Text } from '@react-three/drei'
 import { type ThreeEvent, useFrame, useThree } from '@react-three/fiber'
-import { Suspense, useMemo, useRef, useState } from 'react'
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import * as THREE from 'three'
 import { play } from '../audio/sound'
 import { useMap } from '../state/store'
@@ -27,6 +27,10 @@ const GEO_PUNTALE = new THREE.ConeGeometry(0.12, 0.24, 12)
 function useStandState(id: string) {
   const hovered = useMap((s) => s.hoveredId === id)
   const selected = useMap((s) => s.selectedId === id)
+  // la mappa ridisegna solo su richiesta: senza questo il mouse sopra una casetta
+  // cambiava lo stato ma la luce si accendeva solo se la scena era già in movimento
+  const invalidate = useThree((st) => st.invalidate)
+  useEffect(() => invalidate(), [hovered, selected, invalidate])
   return { hovered, selected }
 }
 
@@ -218,6 +222,7 @@ function MarkerRichiamo({ r }: { r: RichiamoRender }) {
   const ref = useRef<THREE.Group>(null)
   const pop = useRef(1)
   const [sopra, setSopra] = useState(false)
+  useEffect(() => invalidate(), [sopra, invalidate])
   const night = useMap((st) => st.night)
   const h = useMemo(() => apreFinestra(r.apre), [r.apre])
   // gli sponsor hanno la loro voce in legenda, e quindi il loro colore
