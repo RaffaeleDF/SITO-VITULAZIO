@@ -60,7 +60,7 @@ function Logo({ v, copia, onApri }: { v: Voce; copia?: boolean; onApri: (v: Voce
       onClick={() => onApri(v)}
       {...(copia ? { 'aria-hidden': true, tabIndex: -1 } : { 'aria-label': `Ingrandisci il logo di ${v.nome}` })}
     >
-      <img src={v.file} alt="" loading="lazy" decoding="async" />
+      <img src={v.file} alt={v.nome} loading="lazy" decoding="async" />
     </button>
   )
 }
