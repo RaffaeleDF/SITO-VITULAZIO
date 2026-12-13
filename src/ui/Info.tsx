@@ -13,7 +13,7 @@ export function Info() {
   return (
     <Sheet open={open} onClose={() => setOverlay(null)} titleId="info-title" closeLabel="Chiudi le informazioni">
       <header className="sheet-head">
-        <p className="kicker">{info.edizione}</p>
+        <p className="kicker" data-nosnippet>{info.edizione}</p>
         <h2 id="info-title">{info.titolo}</h2>
         <p className="info-occhiello">{info.occhiello}</p>
       </header>

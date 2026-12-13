@@ -46,44 +46,52 @@ export function App() {
 
   return (
     <div className={`app ${night ? 'is-night' : ''}`}>
-      <main className="map-stage" aria-label="Mappa 3D delle postazioni">
-        {WEBGL2 ? (
-          <MapCanvas />
-        ) : (
-          <div className="no3d" role="alert">
-            <p>Questo dispositivo non riesce a mostrare la mappa 3D.</p>
-            <button type="button" onClick={() => useMap.getState().setListOpen(true)}>
-              Vedi l’elenco delle postazioni
-            </button>
-          </div>
-        )}
-        <div className="vignette" aria-hidden />
-      </main>
-      <Header />
-      <Legend />
-      <MapControls />
-      <StandList />
-      <StandPanel />
-      <Programme />
-      <Info />
-      <Sponsor />
-      <Social />
-      {/* la firma dell'autore: in un angolo, in piccolo, come i crediti di un libro */}
-      <p className="credito">Sito realizzato da Raffaele Delle Fave</p>
       {/*
-        Telefono in orizzontale: un sito non può bloccare la rotazione (Safari
-        non lo permette affatto), quindi si chiede di girarlo. Lo mostra solo il
-        CSS, e solo sui telefoni: tablet e computer restano liberi.
+        data-nosnippet: Google non usa questi testi (elenchi, programma, sponsor) come
+        descrizione nei risultati di ricerca; restano comunque indicizzati. Resta libera
+        solo la finestra Info, con le frasi generiche sull'evento. display: contents
+        non crea un riquadro, quindi l'impaginazione non cambia.
       */}
-      <div className="ruota" role="alert">
-        <svg viewBox="0 0 48 48" aria-hidden>
-          <rect x="15" y="6" width="18" height="32" rx="3.5" />
-          <path d="M21.5 33h5" />
-          <path d="M38 22a14 14 0 0 1-6 11.5M38 22l-3.2 2.6M38 22l2.4 3.4" />
-        </svg>
-        <p>Ruota il telefono in verticale per vedere la mappa</p>
+      <div data-nosnippet style={{ display: 'contents' }}>
+        <main className="map-stage" aria-label="Mappa 3D delle postazioni">
+          {WEBGL2 ? (
+            <MapCanvas />
+          ) : (
+            <div className="no3d" role="alert">
+              <p>Questo dispositivo non riesce a mostrare la mappa 3D.</p>
+              <button type="button" onClick={() => useMap.getState().setListOpen(true)}>
+                Vedi l’elenco delle postazioni
+              </button>
+            </div>
+          )}
+          <div className="vignette" aria-hidden />
+        </main>
+        <Header />
+        <Legend />
+        <MapControls />
+        <StandList />
+        <StandPanel />
+        <Programme />
+        <Sponsor />
+        <Social />
+        {/* la firma dell'autore: in un angolo, in piccolo, come i crediti di un libro */}
+        <p className="credito">Sito realizzato da Raffaele Delle Fave</p>
+        {/*
+          Telefono in orizzontale: un sito non può bloccare la rotazione (Safari
+          non lo permette affatto), quindi si chiede di girarlo. Lo mostra solo il
+          CSS, e solo sui telefoni: tablet e computer restano liberi.
+        */}
+        <div className="ruota" role="alert">
+          <svg viewBox="0 0 48 48" aria-hidden>
+            <rect x="15" y="6" width="18" height="32" rx="3.5" />
+            <path d="M21.5 33h5" />
+            <path d="M38 22a14 14 0 0 1-6 11.5M38 22l-3.2 2.6M38 22l2.4 3.4" />
+          </svg>
+          <p>Ruota il telefono in verticale per vedere la mappa</p>
+        </div>
+        <Loader />
       </div>
-      <Loader />
+      <Info />
     </div>
   )
 }
