@@ -8,7 +8,7 @@ export interface Insets {
   bottom: number
 }
 
-export type Overlay = 'programma' | 'info' | 'sponsor' | null
+export type Overlay = 'programma' | 'info' | 'sponsor' | 'social' | null
 
 export type CameraCommand =
   | { type: 'reset' }

@@ -18,7 +18,7 @@ export function Header() {
     setMenu(false)
   }
   /** le finestre sopra la mappa si aprono e si richiudono dalla stessa voce di menu */
-  const toggle = (which: 'programma' | 'info' | 'sponsor') => () => {
+  const toggle = (which: 'programma' | 'info' | 'sponsor' | 'social') => () => {
     setOverlay(overlay === which ? null : which)
     setMenu(false)
   }
@@ -46,6 +46,9 @@ export function Header() {
         </button>
         <button className="nav-link" type="button" aria-expanded={overlay === 'sponsor'} onClick={toggle('sponsor')}>
           Sponsor
+        </button>
+        <button className="nav-link" type="button" aria-expanded={overlay === 'social'} onClick={toggle('social')}>
+          Social
         </button>
         <button className="nav-link nav-icon" type="button" aria-expanded={overlay === 'info'} onClick={toggle('info')}>
           <svg viewBox="0 0 24 24" aria-hidden>

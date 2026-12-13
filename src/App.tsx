@@ -6,6 +6,7 @@ import { Legend } from './ui/Legend'
 import { Loader } from './ui/Loader'
 import { MapControls } from './ui/MapControls'
 import { Info } from './ui/Info'
+import { Social } from './ui/Social'
 import { Programme } from './ui/Programme'
 import { Sponsor } from './ui/Sponsor'
 import { StandList } from './ui/StandList'
@@ -66,6 +67,7 @@ export function App() {
       <Programme />
       <Info />
       <Sponsor />
+      <Social />
       {/* la firma dell'autore: in un angolo, in piccolo, come i crediti di un libro */}
       <p className="credito">Sito realizzato da Raffaele Delle Fave</p>
       {/*
