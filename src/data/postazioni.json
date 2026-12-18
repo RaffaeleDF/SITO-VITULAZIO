@@ -176,11 +176,11 @@
       ],
       "foto": [
         {
-          "src": "foto/midollino/stella.jpg",
+          "src": "foto/midollino/stella.webp",
           "titolo": "Stella in midollino"
         },
         {
-          "src": "foto/midollino/cestino.jpg",
+          "src": "foto/midollino/cestino.webp",
           "titolo": "Lavorazioni artigianali del midollino"
         }
       ]
@@ -209,11 +209,11 @@
       ],
       "foto": [
         {
-          "src": "foto/babbo/babbo1.jpg",
+          "src": "foto/babbo/babbo1.webp",
           "titolo": "La casa di Babbo Natale"
         },
         {
-          "src": "foto/babbo/babbo2.jpg",
+          "src": "foto/babbo/babbo2.webp",
           "titolo": "La Poltrona dei desideri"
         }
       ]
@@ -298,11 +298,11 @@
       ],
       "foto": [
         {
-          "src": "foto/vimini/cesto.jpg",
+          "src": "foto/vimini/cesto.webp",
           "titolo": "Cestino di vimini"
         },
         {
-          "src": "foto/vimini/vico.jpg",
+          "src": "foto/vimini/vico.webp",
           "titolo": "L'angolo del vimini"
         }
       ]
@@ -398,51 +398,51 @@
       ],
       "foto": [
         {
-          "src": "foto/mostra/orologio.jpg",
+          "src": "foto/mostra/orologio.webp",
           "titolo": "Orologio Piazza Croce"
         },
         {
-          "src": "foto/mostra/firenze.jpg",
+          "src": "foto/mostra/firenze.webp",
           "titolo": "Vico Firenze"
         },
         {
-          "src": "foto/mostra/arezzo.jpg",
+          "src": "foto/mostra/arezzo.webp",
           "titolo": "Vico Arezzo"
         },
         {
-          "src": "foto/mostra/flacco.jpg",
+          "src": "foto/mostra/flacco.webp",
           "titolo": "Vico Flacco"
         },
         {
-          "src": "foto/mostra/stefano.jpg",
+          "src": "foto/mostra/stefano.webp",
           "titolo": "Vico Santo Stefano"
         },
         {
-          "src": "foto/mostra/grosseto.jpg",
+          "src": "foto/mostra/grosseto.webp",
           "titolo": "Vico Grosseto"
         },
         {
-          "src": "foto/mostra/cuccari.jpg",
+          "src": "foto/mostra/cuccari.webp",
           "titolo": "Vico Cuccari"
         },
         {
-          "src": "foto/mostra/vincenzo.jpg",
+          "src": "foto/mostra/vincenzo.webp",
           "titolo": "Vico San Vincenzo"
         },
         {
-          "src": "foto/mostra/bernardo.jpg",
+          "src": "foto/mostra/bernardo.webp",
           "titolo": "Vico San Bernardo"
         },
         {
-          "src": "foto/mostra/alfonso.jpg",
+          "src": "foto/mostra/alfonso.webp",
           "titolo": "Vico Sant’Alfonso"
         },
         {
-          "src": "foto/mostra/modena.jpg",
+          "src": "foto/mostra/modena.webp",
           "titolo": "Vico Modena"
         },
         {
-          "src": "foto/mostra/gesuiti.jpg",
+          "src": "foto/mostra/gesuiti.webp",
           "titolo": "Vico Gesuiti"
         }
       ]
@@ -612,11 +612,11 @@
       ],
       "foto": [
         {
-          "src": "foto/presepe/lavori.jpg",
+          "src": "foto/presepe/lavori.webp",
           "titolo": "L'angolo del bucato"
         },
         {
-          "src": "foto/presepe/nativita.jpg",
+          "src": "foto/presepe/nativita.webp",
           "titolo": "La culla di paglia"
         }
       ]

@@ -116,7 +116,8 @@ export function StandPanel() {
                 {(p.foto?.length ?? 0) > 0 && (
                   <div className="gallery">
                     {p.foto!.map((f, i) => (
-                      <figure key={i}>
+                      // la chiave è il file: cambiando postazione l'immagine si rifà da capo invece di mostrare la foto di prima finché arriva la nuova
+                      <figure key={f.src}>
                         <img src={f.src} alt={f.titolo ?? `${p.nome}, immagine ${i + 1}`} decoding="async" />
                         {f.titolo && <figcaption>{f.titolo}</figcaption>}
                       </figure>
