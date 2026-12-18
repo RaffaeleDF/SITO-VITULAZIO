@@ -423,13 +423,8 @@ svg { display: block; }
 .sponsor-zoom .panel-close { background: rgba(255, 251, 244, 0.9); color: var(--ink); }
 .sponsor-zoom .panel-close:hover { background: #fff; }
 
-/* chi ha chiesto meno movimento vede lo stesso muro, fermo e incolonnato */
+/* chi ha chiesto meno movimento vede le stesse file, ferme ma trascinabili (lo decide Sponsor.tsx) */
 @media (prefers-reduced-motion: reduce) {
-  .sponsor-muro { padding: 16px 28px 24px; }
-  .sponsor-fila { overflow: visible; cursor: default; -webkit-mask-image: none; mask-image: none; }
-  .sponsor-nastro { width: auto; flex-wrap: wrap; justify-content: center; }
-  .sponsor-nastro [aria-hidden='true'] { display: none; }
-  .sponsor-logo { margin: 0 10px 10px 0; }
   .sponsor-zoom { animation: none; }
 }
 

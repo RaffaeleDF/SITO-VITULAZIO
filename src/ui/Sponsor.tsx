@@ -65,7 +65,17 @@ function Logo({ v, copia, onApri }: { v: Voce; copia?: boolean; onApri: (v: Voce
   )
 }
 
-function Fila({ voci, verso, attiva, onApri }: { voci: Voce[]; verso: 1 | -1; attiva: boolean; onApri: (v: Voce) => void }) {
+interface FilaProps {
+  voci: Voce[]
+  verso: 1 | -1
+  attiva: boolean
+  /** l'ultima fila toccata resta ferma: si scorre col dito senza che il movimento automatico la contenda */
+  bloccata: boolean
+  onTocca: () => void
+  onApri: (v: Voce) => void
+}
+
+function Fila({ voci, verso, attiva, bloccata, onTocca, onApri }: FilaProps) {
   const ref = useRef<HTMLDivElement>(null)
   /* in un ref e non in uno stato: cambiano a ogni fotogramma e non devono ridisegnare niente */
   const sopra = useRef(false)
@@ -73,14 +83,29 @@ function Fila({ voci, verso, attiva, onApri }: { voci: Voce[]; verso: 1 | -1; at
   const fermoFino = useRef(0)
   const partenza = useRef({ x: 0, scroll: 0, mosso: false, mouse: false })
 
+  /*
+   * Si parte dall'inizio della seconda copia: si vede lo stesso primo logo, ma
+   * col dito si può tirare da entrambe le parti senza sbattere subito contro il bordo.
+   */
+  useEffect(() => {
+    const el = ref.current
+    if (el) el.scrollLeft = el.scrollWidth / 2
+  }, [])
+
   useEffect(() => {
     const el = ref.current
     /*
      * Solo a finestra aperta: la finestra chiusa resta nel DOM, e quattro cicli
      * che girano a ogni fotogramma per una fila invisibile consumerebbero
      * batteria sul telefono per tutta la visita.
+     *
+     * Ferma anche la fila toccata per ultima. Sul telefono, appena il dito
+     * trascina, il browser prende lo scorrimento e manda pointercancel: senza
+     * questo blocco il ciclo ripartiva mentre la fila correva ancora per
+     * inerzia, e i due si contendevano la posizione (lo "scatto").
      */
-    if (!el || !attiva) return
+    if (!el || !attiva || bloccata) return
+    // chi ha chiesto meno movimento vede le stesse file, ferme ma trascinabili
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let ultimo = performance.now()
@@ -106,14 +131,16 @@ function Fila({ voci, verso, attiva, onApri }: { voci: Voce[]; verso: 1 | -1; at
       /*
        * Il riavvolgimento va calcolato prima di scrivere: scrollLeft non scende
        * sotto zero, il browser lo blocca lì, e una fila che va all'indietro
-       * resterebbe ferma all'inizio per sempre.
+       * resterebbe ferma all'inizio per sempre. La posizione resta fra un quarto
+       * e tre quarti della traccia: così, quando la si prende col dito, c'è
+       * spazio da tirare da entrambe le parti prima del bordo.
        */
-      if (pos >= meta) pos -= meta
-      else if (pos < 0) pos += meta
+      if (pos >= meta * 1.5) pos -= meta
+      else if (pos < meta / 2) pos += meta
       el.scrollLeft = pos
     })
     return () => cancelAnimationFrame(raf)
-  }, [verso, attiva])
+  }, [verso, attiva, bloccata])
 
   /*
    * Col dito ci pensa il browser: la fila è un contenitore che scorre, quindi
@@ -123,6 +150,7 @@ function Fila({ voci, verso, attiva, onApri }: { voci: Voce[]; verso: 1 | -1; at
   const giu = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = ref.current
     if (!el) return
+    onTocca()
     inMano.current = true
     partenza.current = { x: e.clientX, scroll: el.scrollLeft, mosso: false, mouse: e.pointerType === 'mouse' }
   }
@@ -189,6 +217,7 @@ export function Sponsor() {
   const open = useMap((s) => s.overlay === 'sponsor')
   const setOverlay = useMap((s) => s.setOverlay)
   const [zoom, setZoom] = useState<Voce | null>(null)
+  const [ferma, setFerma] = useState<number | null>(null)
 
   const apri = (v: Voce) => {
     play('apri')
@@ -215,9 +244,12 @@ export function Sponsor() {
     return () => window.removeEventListener('keydown', onKey, true)
   })
 
-  // la finestra si chiude: non deve restare aperto un ingrandimento invisibile
+  // la finestra si chiude: non deve restare aperto un ingrandimento invisibile, e alla riapertura le file ripartono tutte
   useEffect(() => {
-    if (!open) setZoom(null)
+    if (!open) {
+      setZoom(null)
+      setFerma(null)
+    }
   }, [open])
 
   return (
@@ -233,7 +265,15 @@ export function Sponsor() {
         </header>
         <div className="sponsor-muro">
           {FILE_LOGHI.map((fila, i) => (
-            <Fila key={i} voci={fila} verso={i % 2 ? -1 : 1} attiva={open} onApri={apri} />
+            <Fila
+              key={i}
+              voci={fila}
+              verso={i % 2 ? -1 : 1}
+              attiva={open}
+              bloccata={ferma === i}
+              onTocca={() => setFerma(i)}
+              onApri={apri}
+            />
           ))}
         </div>
       </Sheet>
